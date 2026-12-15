@@ -1,51 +1,44 @@
-[13:30:13] INFO        =================================================================
-[13:30:13] INFO        Step 162: TEP Concordance / L1–L3 Independence — Independent κ_gal Recovery
-[13:30:13] INFO        =================================================================
-[13:30:13] INFO        Loading data...
-[13:30:13] INFO          UNCOVER: 2157, CEERS: 10156, COSMOS-Web: 50146
-[13:30:13] INFO        
-Scanning κ_gal grid (N=100, bootstrap N=200)...
-[13:30:13] INFO          Observable 1: Dust-t_eff Correlation (UNCOVER z>6, M*>8.5)
-[13:30:13] INFO            N = 227
-[13:30:14] INFO            Bootstrapping CI...
-[13:31:46] INFO    ✓       Best kappa_gal = 1.000e+05 [1.000e+05, 1.000e+05], rho = 0.379
-[13:31:46] INFO          Observable 2: AGB Threshold F1 (UNCOVER z>8)
-[13:31:46] INFO            N = 254, dust threshold = 0.150
-[13:31:48] INFO            Bootstrapping CI...
-[13:33:35] INFO    ✓       Best kappa_gal = 1.309e+06 [1.100e+06, 1.309e+06], F1 = 0.941
-[13:33:35] INFO          Observable 3: Mass-sSFR Inversion (UNCOVER M*>8.5)
-[13:33:35] INFO            N_low = 501, N_high = 139
-[13:33:35] INFO            Observed: rho_low = -0.191, rho_high = 0.024, delta_rho = 0.215
-[13:33:35] INFO            Bootstrapping CI...
-[13:33:37] INFO    ✓       Best kappa_gal = 1.175e+06 [5.990e+05, 1.669e+06], residual = 0.0002
-[13:33:37] INFO          Observable 4: Cross-Survey Dust-t_eff R2 (CEERS + COSMOS-Web z>7)
-[13:33:37] INFO            CEERS: N = 205
-[13:33:37] INFO            COSMOS-Web: N = 3824
-[13:34:08] INFO            Bootstrapping CI...
-[14:01:21] INFO    ✓       Best kappa_gal = 2.000e+06 [1.057e+06, 1.885e+06], mean R2 = 0.075
-[14:01:21] INFO          Observable 5: Anomalous Galaxy Resolution (all surveys z>7)
-[14:01:21] INFO            N = 9210 galaxies at z>7
-[14:01:21] INFO            N_impossible = 123
-[14:01:21] INFO            Bootstrapping CI...
-[14:01:21] INFO    ✓       Best kappa_gal = 2.000e+06 [2.000e+06, 2.000e+06], excess mass loss = 5.596
-[14:01:21] INFO        
+[21:55:31] INFO        =================================================================
+[21:55:31] INFO        Step 162: TEP Concordance / L1–L3 Independence — Independent κ_gal Recovery
+[21:55:31] INFO        =================================================================
+[21:55:31] INFO        Loading data...
+[21:55:31] INFO          UNCOVER: 2157, CEERS: 4721, COSMOS-Web: 49462
+[21:55:31] INFO        
+Scanning κ_gal grid (N=100, bootstrap N=50)...
+[21:55:31] INFO          Observable 1: Dust-t_eff Correlation (UNCOVER z>6, M*>8.5)
+[21:55:31] INFO            N = 227
+[21:55:31] INFO            Bootstrapping CI...
+[21:55:31] INFO    ✓       Best kappa_gal = 1.000e+05 [1.000e+05, 1.000e+05], rho = 0.382
+[21:55:31] INFO          Observable 2: AGB Threshold F1 (UNCOVER z>8)
+[21:55:31] INFO            N = 254, dust threshold = 0.150
+[21:55:31] INFO            Bootstrapping CI...
+[21:55:31] INFO    ✓       Best kappa_gal = 1.328e+06 [1.116e+06, 1.334e+06], F1 = 0.941
+[21:55:31] INFO          Observable 3: Mass-sSFR Inversion (UNCOVER M*>8.5)
+[21:55:31] INFO            N_low = 501, N_high = 139
+[21:55:31] INFO            Observed: rho_low = -0.191, rho_high = 0.024, delta_rho = 0.215
+[21:55:31] INFO            Bootstrapping CI...
+[21:55:33] INFO    ✓       Best kappa_gal = 1.000e+05 [1.000e+05, 1.000e+05], residual = 0.2416
+[21:55:33] INFO          Observable 4: Cross-Survey Dust-t_eff R2 (CEERS + COSMOS-Web z>7)
+[21:55:33] INFO            CEERS: N = 222
+[21:55:33] INFO            COSMOS-Web: N = 3707
+[21:55:33] INFO            Bootstrapping CI...
+[21:55:33] INFO    ✓       Best kappa_gal = 2.000e+06 [2.000e+06, 2.000e+06], mean R2 = 0.420
+[21:55:33] INFO          Observable 5: Anomalous Galaxy Resolution (all surveys z>7)
+[21:55:33] INFO            N = 8055 galaxies at z>7
+[21:55:33] INFO            N_impossible = 108
+[21:55:33] INFO            Bootstrapping CI...
+[21:55:33] INFO    ✓       Best kappa_gal = 2.000e+06 [2.000e+06, 2.000e+06], excess mass loss = 27.179
+[21:55:33] INFO        
 =================================================================
-[14:01:21] INFO        CONCORDANCE STATISTICS
-[14:01:21] INFO        =================================================================
-[14:01:21] INFO          Weighted mean κ_gal = 1.175e+06 ± 5.351e+05 mag
-[14:01:21] INFO          Concordance χ² = 0.00 (ndof = 0)
-[14:01:21] INFO          p(concordance) = 1.0000
-[14:01:21] INFO          Max pairwise tension = 0.00σ
-[14:01:21] INFO          Concordant (p > 0.05): True
-[14:01:21] INFO          Tension with external Cepheid κ_gal = 9.600e+05 ± 4.000e+05 mag: 0.32σ
-[14:01:21] INFO        
-  VERDICT: PASS: 1 informative observables are mutually concordant and consistent with the external Cepheid calibration (0.3σ tension)
-[14:01:21] INFO        
+[21:55:33] INFO        CONCORDANCE STATISTICS
+[21:55:33] INFO        =================================================================
+[21:55:33] INFO        No smooth observable identifies an interior coupling estimate on the tested grid.
+[21:55:33] INFO        
 Generating concordance figure...
-[14:01:22] INFO        Figure saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/figures/figure_162_l1_l3_independence.png
-[14:01:22] INFO        
+[21:55:33] INFO        Figure saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/figures/figure_162_l1_l3_independence.png
+[21:55:33] INFO        
 Results saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_162_l1_l3_independence.json
-[14:01:22] INFO        
+[21:55:33] INFO        
 =================================================================
-[14:01:22] INFO        HEADLINE: 1/5 informative observables recover κ_gal = 1.17e+06 ± 5.35e+05 (χ² = 0.0, p = 1.000, Cepheid tension = 0.3σ)
-[14:01:22] INFO        =================================================================
+[21:55:33] INFO        0 interior smooth profiles out of 5 checks.
+[21:55:33] INFO        =================================================================

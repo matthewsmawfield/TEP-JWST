@@ -1,21 +1,21 @@
-[17:21:35] INFO    ═══ =================================================================
-[17:21:35] INFO    ═══ STEP 117: TEP M*/M_dyn Correction — Real UNCOVER Data
-[17:21:35] INFO    ═══ =================================================================
-[17:21:35] INFO        Loaded local object-level kinematic table: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/data/interim/literature_kinematic_sample.json (N=5)
-[17:21:35] INFO        Direct object-level sample loaded as supplementary; matched regime-level fallback remains primary.
-[17:21:35] INFO        Direct object-level sample is marked authoritative for downstream beta propagation.
-[17:21:35] INFO    >>> Loaded UNCOVER TEP catalog: N = 2157
-[17:21:35] INFO    >>> Kinematic regime (z>4, log M*>9.5): N = 66
-[17:21:35] INFO        Mean Gamma_t: 1.000 ± 0.706
-[17:21:35] INFO        Mean mass correction factor: 0.974×
-[17:21:35] INFO        Mean Δlog M* (SED − TEP): -0.019 dex
-[17:21:35] INFO        Median Δlog M*: -0.043 dex
-[17:21:35] INFO          z=4–5,  logM*=9.5–10.5: N=30, mean Γ_t=0.85, mean corr=0.92× (Δlog M*=-0.04 dex)
-[17:21:35] INFO          z=5–7,  logM*>9.5: N=18, mean Γ_t=0.85, mean corr=0.92× (Δlog M*=-0.04 dex)
-[17:21:35] INFO          z>7,    logM*>9.5: N=18, mean Γ_t=1.41, mean corr=1.12× (Δlog M*=0.03 dex)
-[17:21:35] INFO        
+[23:01:26] INFO    ═══ =================================================================
+[23:01:26] INFO    ═══ STEP 117: TEP M*/M_dyn Correction — Real UNCOVER Data
+[23:01:26] INFO    ═══ =================================================================
+[23:01:26] INFO        Loaded local object-level kinematic table: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/data/interim/literature_kinematic_sample.json (N=5)
+[23:01:26] INFO        Direct object-level sample loaded as supplementary; matched regime-level fallback remains primary.
+[23:01:26] INFO        Direct object-level sample is marked authoritative for downstream beta propagation.
+[23:01:26] INFO    >>> Loaded UNCOVER TEP catalog: N = 2157
+[23:01:26] INFO    >>> Kinematic regime (z>4, log M*>9.5): N = 66
+[23:01:26] INFO        Mean Gamma_t: 1.000 ± 0.706
+[23:01:26] INFO        Mean mass correction factor: 0.974×
+[23:01:26] INFO        Mean Δlog M* (SED − TEP): -0.019 dex
+[23:01:26] INFO        Median Δlog M*: -0.043 dex
+[23:01:26] INFO          z=4–5,  logM*=9.5–10.5: N=30, mean Γ_t=0.85, mean corr=0.92× (Δlog M*=-0.04 dex)
+[23:01:26] INFO          z=5–7,  logM*>9.5: N=18, mean Γ_t=0.85, mean corr=0.92× (Δlog M*=-0.04 dex)
+[23:01:26] INFO          z>7,    logM*>9.5: N=18, mean Γ_t=1.41, mean corr=1.12× (Δlog M*=0.03 dex)
+[23:01:26] INFO        
 --- Model Prediction vs Published Tension ---
-[17:21:35] INFO        Published M*/M_dyn excess (de Graaff+24): ~0.15 dex
-[17:21:35] INFO        TEP mean reduction in this regime: 0.14 dex
-[17:21:35] ERROR   ✗   Resolution achieved: NO
-[17:21:35] INFO    ✓   Results saved to step_117_dynamical_mass_comparison.json
+[23:01:26] INFO        Published M*/M_dyn excess (de Graaff+24): ~0.15 dex
+[23:01:26] INFO        TEP mean reduction in this regime: 0.14 dex
+[23:01:26] ERROR   ✗   Resolution achieved: NO
+[23:01:26] INFO    ✓   Results saved to step_117_dynamical_mass_comparison.json

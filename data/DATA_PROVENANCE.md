@@ -25,8 +25,9 @@ This document tracks all external data sources used in the TEP-JWST analysis.
 
 | Column | Description | Units |
 |--------|-------------|-------|
-| `z_50` | Median photometric redshift | - |
-| `mstar_50` | Median stellar mass | log(M☉) |
+| `z_50` | Posterior-median photometric redshift for selection and response | - |
+| `z_ml` | Maximum-likelihood redshift retained for comparison | - |
+| `mstar_50` | Posterior-median stellar mass with magnification included in the SPS fit | log(M☉) |
 | `mwa_50` | Mass-weighted age | Gyr |
 | `use_phot` | Photometry quality flag | 0/1 |
 
@@ -46,6 +47,23 @@ N_highz = 2,710 (z > 7, use_phot = 1, valid ages)
 | Mass-weighted age range | 15.8 – 444.9 Myr |
 | **Mass-Age Correlation** | **ρ = -0.041, p = 0.033** |
 | Interpretation | **NO positive correlation** |
+
+### Audit deltas for the high-redshift analysis
+
+| Check | Previous analysis | Corrected analysis |
+|---|---|---|
+| Wider UNCOVER, z > 8 (Step 152) | Response and cut used maximum-likelihood redshift, Spearman ρ = 0.194, N = 731 | Response and cut use posterior-median redshift, ρ = 0.551, N = 742 |
+| UNCOVER, z = 9–12 (Step 164) | Little raw association in the earlier redshift selection | Raw ρ = 0.616 and partial ρ = 0.224, N = 163 |
+| UNCOVER lensing control (Step 182) | A second magnification subtraction gave ρ = 0.656 | Catalog mass gives ρ = 0.646, N = 254. Catalog μ ≤ 1.05 gives ρ = 0.585, N = 144 |
+| CEERS cross-survey input (Steps 031 and 081) | LePHARE mass and a positive Dense Basis attenuation cut, N = 82 | LePHARE mass and reddening including valid zeros, plus survey masks, N = 211 |
+| JADES resolved colour (Step 139) | Shared F444W concentration on both sides | Disjoint F356W concentration. On 266 identical rows, partial ρ changes from −0.183 to −0.006 |
+| DJA Balmer table (Step 158) | Raw correlation intervals shown beside partial estimates | Controls are refitted in each bootstrap resample. Full partial ρ = 0.119, 95% CI [0.082, 0.153] |
+| Coupling scan (Step 162) | The sSFR correction had the opposite sign, and one bootstrap changed galaxies across grid points | Uses the signed measurement equation and a common sample across each grid draw. The smooth profiles reach grid boundaries. |
+
+The UNCOVER redshift selections differ between runs. The three-survey
+holdout in Step 137 scores within-survey attenuation rank to handle
+different fitted attenuation scales. The corresponding fits use the
+same training and test galaxies for all models.
 
 ### Verification Command
 
@@ -100,10 +118,12 @@ curl -L "https://zenodo.org/api/records/14281664/files/UNCOVER_DR4_SPS_catalog.f
 - Labbé et al. 2023, Nature, 616, 266 ("Impossible Galaxies")
 - Arrabal Haro et al. 2023, Nature, 622, 707 (Spectroscopic confirmation/refutation)
 
-**Key Columns:**
-- Photometric redshifts
-- Stellar masses
-- SED-derived stellar ages
+**Dust-analysis columns:** `LP_Z_MED`, `LP_MASS_MED`, `LP_SFR_MED`, and
+`LP_EBV_BEST`, with `STAR_FLAG=0` and `BAD_REGION_FLAG=0`. The dust quantity
+is LePHARE E(B−V), and valid zero values are retained. The previously used
+local `DB_AV` column contains entries outside the published Dense Basis
+attenuation prior. Step 031 regenerates older exports that lack the source
+marker. [CEERS catalog description](https://arxiv.org/html/2510.08743#S6)
 
 ---
 
@@ -241,7 +261,8 @@ curl -L "https://zenodo.org/api/records/14281664/files/UNCOVER_DR4_SPS_catalog.f
 
 | Property | Value |
 |----------|-------|
-| SED Fitting Code | LePhare |
+| SED fitting code | LePHARE |
+| Dust proxy | Best-fit E(B−V), including zero-reddening templates |
 | Field | COSMOS |
 | Status | ✓ ANALYZED (step_033, step_157, step_174) |
 
@@ -271,7 +292,9 @@ curl -L "https://zenodo.org/api/records/14281664/files/UNCOVER_DR4_SPS_catalog.f
 | Esdaile et al. 2021 | arXiv:2010.09738 | 4 | 3.2–3.7 | Exact M_dyn |
 | Tanaka et al. 2019 | arXiv:1909.10721 | 1 | 4.01 | Upper-limit M_dyn |
 
-**Status:** ✓ ANALYZED (step_117)
+**Status:** Analyzed in Steps 117 and 171. For SXDS-27434, Tanaka et al. (2019), §§4–5, give a central effective radius of 0.76 kpc, a radius limit of 1.3 kpc, and a dynamical-mass upper bound of 2.1 × 10¹¹ solar masses. Step 117 uses the conservative mass bound.
+
+**Step 171 additions:** `data/interim/step_171_additional_absorption_sample.json` records GS-9209 ([Carnall et al. 2023](https://doi.org/10.1038/s41586-023-06158-6)) and AURORA-LQG1 ([Ito et al. 2026](https://doi.org/10.1051/0004-6361/202558795)). These objects extend the dispersion analysis without changing the Step 117 calibration sample.
 
 ### 7.2 Same-Regime Literature Kinematic Sample (contextual)
 
@@ -281,9 +304,9 @@ curl -L "https://zenodo.org/api/records/14281664/files/UNCOVER_DR4_SPS_catalog.f
 |--------|-----------|-----------|---------|
 | de Graaff et al. 2024 | JADES NIRSpec | 6 | 5.5–7.4 |
 | Saldana-Lopez et al. 2025 | arXiv:2501.17145 | 16 | 4.0–7.6 |
-| Danhaive et al. 2025 | arXiv:2503.21863 | 33 | 4.0–7.6 |
+| Danhaive et al. 2025 | arXiv:2503.21863v1, Tables 6–7 | 33 | 4.0–6.5 |
 
-**Status:** ✓ ANALYZED (step_170, contextual branch)
+**Status:** Analyzed in Step 170 as contextual coverage and reused in Step 171. The lower-redshift Danhaive companion file `data/interim/danhaive_2025_gold_sub4.json` adds eight source-table rows to Step 171. The two catalogs preserve dynamical-mass estimates separately from dispersion upper limits.
 
 ### 7.3 SUSPENSE Spectral Ages (L5)
 
@@ -296,6 +319,42 @@ curl -L "https://zenodo.org/api/records/14281664/files/UNCOVER_DR4_SPS_catalog.f
 | N objects | 15 |
 | z range | 1.0–2.5 |
 | Status | ✓ ANALYZED (step_170, primary branch) |
+
+### 7.4 Danhaive Gold Sub-4 Sample
+
+**Local File:** `data/interim/danhaive_2025_gold_sub4.json`
+
+| Source | Reference | N objects | z range | Type |
+|--------|-----------|-----------|---------|------|
+| Danhaive et al. 2025 | arXiv:2503.21863 | 8 | 4.0–6.6 | Clean flag-0 Hα σ, R_e |
+
+**Status:** ✓ ANALYZED (step_171, `re_complete` quality stratum)
+
+### 7.5 LEGA-C DR3 Low-Redshift Anchor (T7)
+
+**Source:** LEGA-C DR3 public release (ESO/INAF)  
+**Reference:** van der Wel et al. 2021, ApJS, 256, 44  
+**Local File:** `data/interim/legac_dr3_lowz_anchor_sample.json`
+
+| Property | Value |
+|----------|-------|
+| N objects | 2,864 (quality-selected, measured σ_* + log M*; 2,521 with virial mass) |
+| z range | 0.56–1.04 |
+| Columns | id, z, log_Mstar, sigma_kms, sigma_kms_err, sn_spec, age_mw_log_yr (BaStA), flag_golden, flag_quiescent, log_Mdyn, sigma_vir_kms |
+| Status | ✓ ANALYZED (step_171, T7 anchor stratum) |
+
+### 7.6 KMOS3D Mid-Redshift Emission Anchor (T8)
+
+**Source:** VizieR J/ApJ/886/124, tables 5+6 joined on object id  
+**Reference:** Wisnioski et al. 2019, ApJ 886, 124  
+**Local File:** `data/interim/kmos3d_midz_anchor_sample.json`
+
+| Property | Value |
+|----------|-------|
+| N objects | 560 (Flag ≥ 0; 360 with clean Flag = 0) |
+| z range | 0.60–2.68 |
+| Columns | id, z, log_Mstar, sigma_kms (integrated Hα), sigma_err, k_s_mag, quality_flag |
+| Status | ✓ ANALYZED (step_171, T8 anchor stratum) |
 
 ---
 
@@ -384,4 +443,4 @@ python scripts/steps/step_001_uncover_load.py --verify
 
 ---
 
-*Last updated: 2026-04-24*
+*Last updated: 2026-11-29*

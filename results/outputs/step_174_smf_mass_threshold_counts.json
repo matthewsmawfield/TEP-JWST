@@ -4,67 +4,67 @@
   "status": "SUCCESS",
   "description": "Stellar mass function mass-threshold counts (Table 15)",
   "n_ml": 0.7,
-  "total_galaxies": 46501,
-  "total_z7": 7332,
+  "total_galaxies": 46122,
+  "total_z7": 7177,
   "per_survey_z7": {
     "UNCOVER": 458,
-    "CEERS": 414,
-    "COSMOS-Web": 6460
+    "CEERS": 399,
+    "COSMOS-Web": 6320
   },
   "table_15": [
     {
       "z_lo": 7,
       "z_hi": 8,
       "threshold": 10.0,
-      "n_bin": 4457,
-      "n_obs": 119,
-      "n_corr": 123,
-      "reduction_pct": -3.4
+      "n_bin": 4359,
+      "n_obs": 94,
+      "n_corr": 99,
+      "reduction_pct": -5.3
     },
     {
       "z_lo": 7,
       "z_hi": 8,
       "threshold": 10.5,
-      "n_bin": 4457,
-      "n_obs": 41,
-      "n_corr": 33,
-      "reduction_pct": 19.5
+      "n_bin": 4359,
+      "n_obs": 34,
+      "n_corr": 29,
+      "reduction_pct": 14.7
     },
     {
       "z_lo": 8,
       "z_hi": 9,
       "threshold": 10.0,
-      "n_bin": 1358,
-      "n_obs": 111,
-      "n_corr": 115,
-      "reduction_pct": -3.6
+      "n_bin": 1355,
+      "n_obs": 103,
+      "n_corr": 107,
+      "reduction_pct": -3.9
     },
     {
       "z_lo": 8,
       "z_hi": 9,
       "threshold": 10.5,
-      "n_bin": 1358,
-      "n_obs": 32,
-      "n_corr": 17,
-      "reduction_pct": 46.9
+      "n_bin": 1355,
+      "n_obs": 31,
+      "n_corr": 16,
+      "reduction_pct": 48.4
     },
     {
       "z_lo": 9,
       "z_hi": 10,
       "threshold": 10.0,
-      "n_bin": 1067,
-      "n_obs": 54,
-      "n_corr": 52,
-      "reduction_pct": 3.7
+      "n_bin": 1039,
+      "n_obs": 52,
+      "n_corr": 50,
+      "reduction_pct": 3.8
     },
     {
       "z_lo": 9,
       "z_hi": 10,
       "threshold": 10.5,
-      "n_bin": 1067,
+      "n_bin": 1039,
       "n_obs": 17,
-      "n_corr": 8,
-      "reduction_pct": 52.9
+      "n_corr": 7,
+      "reduction_pct": 58.8
     }
   ]
 }

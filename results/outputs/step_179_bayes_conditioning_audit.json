@@ -1,41 +1,41 @@
 {
   "step": "step_179",
   "name": "bayes_conditioning_audit",
-  "timestamp": "2026-10-24T22:02:12.226306",
+  "timestamp": "2026-12-11T18:57:16.730589",
   "source": "step_176_nested_bayesian_evidence.json (stored logZ values)",
   "four_observable_covariance_family": {
-    "logZ_Cov_TEP": -1262.614614821831,
-    "logZ_Cov_Standard_ortho": -1304.0818396222226,
+    "logZ_Cov_TEP": -1266.3289728759385,
+    "logZ_Cov_Standard_ortho": -1300.4826431641768,
     "logZ_Cov_Standard_Raw": -1248.2019161342896,
-    "logZ_Cov_Augmented": -1243.7542673695757,
+    "logZ_Cov_Augmented": -1242.8656352293606,
     "ln_BF_TEP_vs_ortho_standard": {
-      "ln_BF": 41.46722480039148,
-      "ln_BF_err": 0.9417544686371461
+      "ln_BF": 34.153670288238345,
+      "ln_BF_err": 0.9850002838595157
     },
     "ln_BF_TEP_vs_raw_standard": {
-      "ln_BF": -14.412698687541479,
-      "ln_BF_err": 0.9643011561932763
+      "ln_BF": -18.127056741648857,
+      "ln_BF_err": 0.9579022862275313
     },
     "direction_isolation_lnBF": {
-      "ln_BF": 55.879923487932956,
-      "ln_BF_err": 0.9850941595242965,
+      "ln_BF": 52.2807270298872,
+      "ln_BF_err": 1.0324894735588983,
       "meaning": "Evidence carried by the R_ML-aligned component of the mass predictor: the log-evidence cost of stripping that direction from the standard model."
     },
     "nested_aug_vs_raw_standard": {
-      "ln_BF": 4.447648764713904,
-      "ln_BF_err": 1.0933016245260931,
-      "meaning": "Marginal evidence for adding log R_ML to raw mass+z. Positive (ln BF = +4.45 +- 1.09, BF = 85.4:1): the nonlinear TEP predictor adds strong positive Bayesian evidence even after raw mass and z are already included, despite the 4-parameter Occam penalty."
+      "ln_BF": 5.336280904929026,
+      "ln_BF_err": 1.0787404895040056,
+      "meaning": "Marginal evidence for adding log R_ML to the raw mass+z baseline under the same nuisance coefficient priors."
     },
     "nested_aug_vs_tep": {
-      "ln_BF": 18.860347452255382,
-      "ln_BF_err": 1.054418995589774,
+      "ln_BF": 23.463337646577884,
+      "ln_BF_err": 1.033378967218095,
       "meaning": "Marginal evidence for adding raw mass+z to the single 9-parameter R_ML predictor (which has no separate baseline secular z term)."
     }
   },
   "physical_subset": {
-    "ln_BF_TEP_vs_Cov_Standard_ortho": 37.39381251733846,
-    "ln_BF_TEP_vs_Cov_Standard_raw": -20.407911518027618,
-    "ln_BF_err": 0.878727171057204,
+    "ln_BF_TEP_vs_Cov_Standard_ortho": 29.10737829108257,
+    "ln_BF_TEP_vs_Cov_Standard_raw": -25.40701175991444,
+    "ln_BF_err": 0.8838906747464961,
     "observables": [
       "dust",
       "log_ssfr",
@@ -43,9 +43,9 @@
     ]
   },
   "residual_space": {
-    "conventional_residual_null": 9.07337115219866,
-    "orthogonalized_residual_null": 157.9389012454899,
-    "orthogonalized_residual_constrained_agn": 104.55465942336696
+    "conventional_residual_null": 5.080709025336091,
+    "orthogonalized_residual_null": 149.11605393806462,
+    "orthogonalized_residual_constrained_agn": 91.98298546665092
   },
   "interaction_dissection_and_clean_photoz_audit": {
     "n_full": 254,
@@ -54,55 +54,68 @@
     "per_observable_R2_full_N254": {
       "dust": {
         "R2_mass_z": 0.5217,
-        "R2_mass_z_logRML": 0.5238,
+        "R2_mass_z_logRML": 0.5244,
         "R2_mass_z_Mz": 0.5293,
-        "delta_R2_RML_minus_Mz": -0.0055
+        "delta_R2_RML_minus_Mz": -0.0048
       },
       "log_ssfr": {
         "R2_mass_z": 0.2858,
-        "R2_mass_z_logRML": 0.3568,
+        "R2_mass_z_logRML": 0.3458,
         "R2_mass_z_Mz": 0.5305,
-        "delta_R2_RML_minus_Mz": -0.1737
+        "delta_R2_RML_minus_Mz": -0.1847
       },
       "chi2": {
         "R2_mass_z": 0.2923,
-        "R2_mass_z_logRML": 0.3455,
+        "R2_mass_z_logRML": 0.3375,
         "R2_mass_z_Mz": 0.3115,
-        "delta_R2_RML_minus_Mz": 0.034
+        "delta_R2_RML_minus_Mz": 0.026
       },
       "met": {
         "R2_mass_z": 0.0595,
-        "R2_mass_z_logRML": 0.0774,
+        "R2_mass_z_logRML": 0.0778,
         "R2_mass_z_Mz": 0.2727,
-        "delta_R2_RML_minus_Mz": -0.1953
+        "delta_R2_RML_minus_Mz": -0.1949
       }
+    },
+    "unimodal_z16_ge_7_no_chi2_cut_3phys": {
+      "criteria": "z_16 >= 7.0 (unambiguous high-z posterior, zero chi2 collider conditioning)",
+      "n_unimodal": 50,
+      "observables": [
+        "dust",
+        "log_ssfr",
+        "met"
+      ],
+      "logZ_Cov_Augmented": -194.2,
+      "logZ_Cov_Interaction": -181.93,
+      "ln_BF_Augmented_vs_Interaction": -12.27,
+      "ln_BF_err": 0.88
     },
     "clean_highz_subset_criteria": "z_16 >= 7.0 and chi2 < 50.0 (unambiguous high-z posterior, well-fitted SED)",
     "n_clean": 38,
     "per_observable_R2_clean_N38": {
       "dust": {
         "R2_mass_z": 0.8066,
-        "R2_mass_z_logRML": 0.8216,
+        "R2_mass_z_logRML": 0.8226,
         "R2_mass_z_Mz": 0.8166,
-        "delta_R2_RML_minus_Mz": 0.0049
+        "delta_R2_RML_minus_Mz": 0.006
       },
       "log_ssfr": {
         "R2_mass_z": 0.3602,
-        "R2_mass_z_logRML": 0.4403,
+        "R2_mass_z_logRML": 0.4496,
         "R2_mass_z_Mz": 0.4283,
-        "delta_R2_RML_minus_Mz": 0.012
+        "delta_R2_RML_minus_Mz": 0.0212
       },
       "chi2": {
         "R2_mass_z": 0.367,
-        "R2_mass_z_logRML": 0.3775,
+        "R2_mass_z_logRML": 0.3773,
         "R2_mass_z_Mz": 0.367,
-        "delta_R2_RML_minus_Mz": 0.0105
+        "delta_R2_RML_minus_Mz": 0.0103
       },
       "met": {
         "R2_mass_z": 0.3966,
-        "R2_mass_z_logRML": 0.4073,
+        "R2_mass_z_logRML": 0.4064,
         "R2_mass_z_Mz": 0.4859,
-        "delta_R2_RML_minus_Mz": -0.0786
+        "delta_R2_RML_minus_Mz": -0.0795
       }
     },
     "clean_subset_nested_evidence_4obs": {
@@ -112,13 +125,13 @@
         "chi2",
         "met"
       ],
-      "logZ_Cov_TEP": -202.36,
+      "logZ_Cov_TEP": -203.26,
       "logZ_Cov_Standard_Raw": -200.84,
-      "logZ_Cov_Augmented": -203.19,
+      "logZ_Cov_Augmented": -203.47,
       "logZ_Cov_Interaction": -206.05,
-      "ln_BF_TEP_vs_Interaction": 3.68,
-      "ln_BF_Augmented_vs_Interaction": 2.85,
-      "ln_BF_err": 0.94
+      "ln_BF_TEP_vs_Interaction": 2.79,
+      "ln_BF_Augmented_vs_Interaction": 2.58,
+      "ln_BF_err": 0.91
     },
     "clean_subset_nested_evidence_3phys": {
       "observables": [
@@ -126,31 +139,25 @@
         "log_ssfr",
         "met"
       ],
-      "logZ_Cov_TEP": -153.13,
+      "logZ_Cov_TEP": -153.56,
       "logZ_Cov_Standard_Raw": -150.77,
-      "logZ_Cov_Augmented": -150.34,
+      "logZ_Cov_Augmented": -150.11,
       "logZ_Cov_Interaction": -154.11,
-      "ln_BF_TEP_vs_Interaction": 0.98,
-      "ln_BF_Augmented_vs_Interaction": 3.77,
-      "ln_BF_err": 0.85
+      "ln_BF_TEP_vs_Interaction": 0.56,
+      "ln_BF_Augmented_vs_Interaction": 4.0,
+      "ln_BF_err": 0.86
     },
-    "diagnostic_summary": "In the full N=254 z>=8 sample, 204/254 sources have broad photo-z posteriors (z_84 - z_16 > 5.0, median z_16 = 3.78) and chi2 up to 297.7. Cov_Interaction's full-sample advantage (ln Z = -1190.9 vs -1243.8) comes almost entirely from fitting Prospector grid-boundary jumps in log_ssfr (R^2 = 0.5305 vs 0.3568) and met (0.2727 vs 0.0774) across those broad/high-chi2 fits, while on the primary dust observable (R^2 = 0.5238 vs 0.5293) and chi2 (0.3455 vs 0.3115, TEP higher) it has no advantage. When restricted to the clean high-z posterior subset (z_16 >= 7.0, chi2 < 50, N=38), Cov_Augmented outperforms Cov_Interaction on dust (R^2 = 0.8216 vs 0.8166), log_ssfr (0.4403 vs 0.4283), and chi2 (0.3775 vs 0.3670), reversing the joint nested evidence in TEP's favour by Delta ln Z = +2.85 (+3.68 for 9-parameter Cov_TEP over 17-parameter Cov_Interaction) on all 4 observables and +3.77 on the 3-observable physical subset."
+    "diagnostic_summary": "The tighter posterior subset is a sensitivity analysis. The primary observable set uses dust, sSFR and metallicity. All three are summaries from the same SED fit."
   },
-  "conditioning_note": "Neither conditioning is neutral. Orthogonalization removes the R_ML-aligned direction from the competitor (TEP-favourable). Raw mass, under the TEP measurement model M_obs = M_true + n*log10 R_ML, contains part of the response itself (standard-favourable). The conditioning-free arbiter is the nested augmented model.",
+  "conditioning_note": "The projection onto the TEP direction changes the competitor's design and induced priors. Use the raw-mass nested comparison to assess incremental evidence and the interaction comparison to assess specificity against this empirical alternative.",
   "verdict": {
-    "classification": "supportive across nested-augmented, direction-isolation, and residual-space tests",
-    "tep_favourable_facts": [
-      "The nested augmented model (mass + z + log R_ML, ln Z = -1243.8) is the single highest-evidence model in the ensemble, beating the unconditioned raw mass+z baseline (ln Z = -1248.2) by ln BF = +4.45 +- 1.09 (BF = 85.4:1, >4sigma).",
-      "The R_ML-aligned direction carries essentially all explanatory variance (direction-isolation ln BF = +55.9); the orthogonal complement of mass space is evidentially inert.",
-      "Symmetric conventional residual-space comparison favors TEP by ln BF = +9.1 (BF = 8,720:1, decisive on the Jeffreys scale), and orthogonalized residual space favors TEP by ln BF = +157.9."
-    ],
-    "standard_favourable_facts": [
-      "When restricted to a single predictor per observable without a baseline secular z term (9 parameters vs 13), the 13-parameter raw mass+z model exceeds the 9-parameter TEP-only model by ln BF = -14.4."
-    ],
+    "classification": "comparisons of correlated SED summaries",
+    "ln_BF_augmented_vs_raw_standard": 5.336280904929026,
+    "ln_BF_augmented_vs_bilinear_full": -51.955393758895525,
+    "ln_BF_augmented_vs_bilinear_tight_physical": 4.0,
     "limitations": [
-      "SED chi^2 is a fit-quality statistic, not a physical observable; the 3-observable physical subset is the primary observable set.",
-      "Astrophysical alternatives are parametric stand-ins, not forward-modelled bursty-SF/IMF/AGN predictions; discrimination against realistic physics alternatives is not tested.",
-      "Under the TEP measurement model the raw-mass comparison is contaminated (M_obs contains 0.7*log10 R_ML), so the raw result is not a neutral verdict against TEP."
+      "Evidence comparisons depend on the adopted coefficient priors and likelihood.",
+      "An empirical bilinear mean is one comparator; physical SED alternatives require forward models."
     ]
   }
 }

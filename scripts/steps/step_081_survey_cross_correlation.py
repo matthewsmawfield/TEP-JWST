@@ -29,6 +29,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status  # Centralised logging (severity levels: DEBUG/INFO/WARNING/ERROR/SUCCESS)
 from scripts.utils.p_value_utils import format_p_value  # Safe p-value formatting (prevents floating-point underflow at p < 1e-300)
+from scripts.utils.tep_model import high_redshift_sps_exponent
 from scripts.utils.tep_model import compute_gamma_t as tep_gamma, stellar_to_halo_mass_behroozi_like, compute_ml_response_self_consistent  # TEP model: Gamma_t formula, stellar-to-halo mass from abundance matching
 
 STEP_NUM = "081"  # Pipeline step number (sequential 001-176)
@@ -88,9 +89,14 @@ def load_survey_data():
     cosmosweb_path = DATA_INTERIM_PATH / "cosmosweb_z8_sample.csv"
     if cosmosweb_path.exists():
         df = pd.read_csv(cosmosweb_path)
+        if 'source_type' not in df.columns or not df['source_type'].eq(0).all():
+            raise ValueError(
+                "COSMOS-Web z>8 sample must enforce LePHARE galaxy class (source_type == 0). "
+                "Re-run step_033_cosmosweb_download.py first."
+            )
         df['survey'] = 'COSMOS-Web'
         surveys['COSMOS-Web'] = df
-        print_status(f"  COSMOS-Web: N = {len(df)}", "INFO")
+        print_status(f"  COSMOS-Web (type == 0 galaxies): N = {len(df)}", "INFO")
     
     return surveys
 
@@ -122,7 +128,7 @@ def standardize_gamma_t(df):
     mstar = df['log_Mstar'].astype(float).to_numpy()
 
     # Self-consistent R_ML: iterate M*→Mh→R_ML→M*_true to convergence
-    n_sps = np.where(z_vals > 6, 0.5, np.where(z_vals > 4, 0.9, 0.7))
+    n_sps = high_redshift_sps_exponent(z_vals)
     gamma_t, log_mstar_true = compute_ml_response_self_consistent(
         mstar, z_vals, n_sps=n_sps
     )
@@ -156,7 +162,7 @@ def compute_correlation(df, x_col='gamma_t', y_col='dust', z_min=8):
     df_z = df_z[valid]
 
     if y_col == 'dust':
-        df_z = df_z[df_z[y_col] > 0]
+        df_z = df_z[df_z[y_col] >= 0]
     
     if len(df_z) < 10:
         return None
@@ -187,7 +193,7 @@ def compute_correlation(df, x_col='gamma_t', y_col='dust', z_min=8):
     }
 
 
-def compute_time_tests(df, z_min=8, teff_threshold_gyr=0.3, dust_positive_only=True):
+def compute_time_tests(df, z_min=8, teff_threshold_gyr=0.3, dust_positive_only=False):
     if 'z_phot' in df.columns:
         df_z = df[df['z_phot'] > z_min].copy()
     elif 'z' in df.columns:
@@ -600,6 +606,12 @@ def main():
         ) if meta else "Insufficient data for meta-analysis"
     }
     
+    step033_path = OUTPUT_PATH / "step_033_cosmosweb_download.json"
+    if step033_path.exists():
+        step033_meta = json.loads(step033_path.read_text())
+        results['cosmosweb_qso_exclusion_audit'] = step033_meta.get('qso_z8_audit')
+        results['cosmosweb_photometry_extension_note'] = step033_meta.get('photometry_extension_note')
+
     results['summary'] = summary
     print_status(f"  {summary['conclusion']}", "INFO")
     

@@ -50,7 +50,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 from scripts.steps.step_176_nested_bayesian_evidence import (
-    load_data, compute_ml_response_self_consistent, OBSERVABLES, ALPHA_NUCLEAR,
+    load_data, compute_ml_response_self_consistent, OBSERVABLES, high_redshift_sps_exponent,
     _joint_cov_tep_loglike, _joint_cov_tep_prior,
     _joint_cov_standard_loglike, _joint_cov_standard_prior,
     _joint_cov_augmented_loglike, _joint_cov_augmented_prior,
@@ -113,10 +113,8 @@ def main():
     # ------------------------------------------------------------------
     aug_vs_raw_standard = _bf(*cov_aug, *cov_std_raw)
     aug_vs_raw_standard["meaning"] = (
-        "Marginal evidence for adding log R_ML to raw mass+z. Positive "
-        "(ln BF = +4.45 +- 1.09, BF = 85.4:1): the nonlinear TEP predictor "
-        "adds strong positive Bayesian evidence even after raw mass and z "
-        "are already included, despite the 4-parameter Occam penalty."
+        "Marginal evidence for adding log R_ML to the raw mass+z baseline "
+        "under the same nuisance coefficient priors."
     )
     aug_vs_tep = _bf(*cov_aug, *cov_tep)
     aug_vs_tep["meaning"] = (
@@ -165,7 +163,7 @@ def main():
     mass_full = df_v["log_Mstar"].values
     z_full = df_v["z"].values
     gt_full, _ = compute_ml_response_self_consistent(
-        mass_full, z_full, n_sps=ALPHA_NUCLEAR
+        mass_full, z_full, n_sps=high_redshift_sps_exponent(z_full)
     )
     lg_full = np.log10(np.maximum(gt_full, 0.01))
     lg_s_full = (lg_full - lg_full.mean()) / lg_full.std(ddof=0)
@@ -205,7 +203,7 @@ def main():
     n_clean = int(len(sub_clean))
     mass_c = sub_clean["log_Mstar"].values
     z_c = sub_clean["z"].values
-    gt_c, _ = compute_ml_response_self_consistent(mass_c, z_c, n_sps=ALPHA_NUCLEAR)
+    gt_c, _ = compute_ml_response_self_consistent(mass_c, z_c, n_sps=high_redshift_sps_exponent(z_c))
     lg_c = np.log10(np.maximum(gt_c, 0.01))
     lg_s_c = (lg_c - lg_c.mean()) / lg_c.std(ddof=0)
     m_s_c = (mass_c - mass_c.mean()) / mass_c.std(ddof=0)
@@ -280,31 +278,61 @@ def main():
     clean_4obs = _run_clean_nested(["dust", "log_ssfr", "chi2", "met"])
     clean_3phys = _run_clean_nested(["dust", "log_ssfr", "met"])
 
+    # Also evaluate unimodal z_16 >= 7.0 subset WITHOUT conditioning on collider chi2 < 50 (N = 50)
+    mask_z16_only = df_v["z_16"].values >= 7.0
+    sub_z16 = df_v[mask_z16_only].copy()
+    n_z16_only = int(len(sub_z16))
+    gt_z16, _ = compute_ml_response_self_consistent(
+        sub_z16["log_Mstar"].values, sub_z16["z"].values,
+        n_sps=high_redshift_sps_exponent(sub_z16["z"].values)
+    )
+    lg_z16 = np.log10(np.maximum(gt_z16, 0.01))
+    lg_s_z16 = (lg_z16 - lg_z16.mean()) / lg_z16.std(ddof=0)
+    m_s_z16 = (sub_z16["log_Mstar"].values - sub_z16["log_Mstar"].values.mean()) / sub_z16["log_Mstar"].values.std(ddof=0)
+    z_s_z16 = (sub_z16["z"].values - sub_z16["z"].values.mean()) / sub_z16["z"].values.std(ddof=0)
+    obs_z16 = np.column_stack([
+        (sub_z16[c].values - sub_z16[c].values.mean()) / sub_z16[c].values.std(ddof=0)
+        for c in ["dust", "log_ssfr", "met"]
+    ])
+    cov_z16 = np.cov(obs_z16, rowvar=False) + 1e-4 * np.eye(3)
+    ci_z16 = np.linalg.inv(cov_z16)
+    cld_z16 = float(np.linalg.slogdet(cov_z16)[1])
+    def _ns_z16(ll, pr, nd):
+        s = dynesty.NestedSampler(ll, pr, nd, nlive=200, bound="multi", sample="rwalk", rstate=np.random.default_rng(179))
+        s.run_nested(dlogz=0.5, print_progress=False)
+        return float(s.results.logz[-1]), float(s.results.logzerr[-1])
+    lz_a_z16, err_a_z16 = _ns_z16(
+        lambda p: _joint_cov_augmented_loglike(p, obs_z16, m_s_z16, z_s_z16, lg_s_z16, ci_z16, cld_z16),
+        lambda u: _joint_cov_augmented_prior(u, 3), 13
+    )
+    lz_i_z16, err_i_z16 = _ns_z16(
+        lambda p: _joint_cov_mz_interaction_loglike(p, obs_z16, m_s_z16, z_s_z16, ci_z16, cld_z16),
+        lambda u: _joint_cov_mz_interaction_prior(u, 3), 13
+    )
+
     interaction_dissection = {
         "n_full": int(len(df_v)),
         "n_broad_photoz_dz68_gt_5": n_broad_photoz,
         "median_z16_full": round(median_z16_full, 2),
         "per_observable_R2_full_N254": per_obs_r2_full,
+        "unimodal_z16_ge_7_no_chi2_cut_3phys": {
+            "criteria": "z_16 >= 7.0 (unambiguous high-z posterior, zero chi2 collider conditioning)",
+            "n_unimodal": n_z16_only,
+            "observables": ["dust", "log_ssfr", "met"],
+            "logZ_Cov_Augmented": round(lz_a_z16, 2),
+            "logZ_Cov_Interaction": round(lz_i_z16, 2),
+            "ln_BF_Augmented_vs_Interaction": round(lz_a_z16 - lz_i_z16, 2),
+            "ln_BF_err": round(float(np.sqrt(err_a_z16**2 + err_i_z16**2)), 2),
+        },
         "clean_highz_subset_criteria": "z_16 >= 7.0 and chi2 < 50.0 (unambiguous high-z posterior, well-fitted SED)",
         "n_clean": n_clean,
         "per_observable_R2_clean_N38": per_obs_r2_clean,
         "clean_subset_nested_evidence_4obs": clean_4obs,
         "clean_subset_nested_evidence_3phys": clean_3phys,
         "diagnostic_summary": (
-            "In the full N=254 z>=8 sample, 204/254 sources have broad photo-z "
-            "posteriors (z_84 - z_16 > 5.0, median z_16 = 3.78) and chi2 up to 297.7. "
-            "Cov_Interaction's full-sample advantage (ln Z = -1190.9 vs -1243.8) comes "
-            "almost entirely from fitting Prospector grid-boundary jumps in log_ssfr "
-            "(R^2 = 0.5305 vs 0.3568) and met (0.2727 vs 0.0774) across those broad/high-chi2 "
-            "fits, while on the primary dust observable (R^2 = 0.5238 vs 0.5293) and chi2 "
-            "(0.3455 vs 0.3115, TEP higher) it has no advantage. When restricted to the "
-            "clean high-z posterior subset (z_16 >= 7.0, chi2 < 50, N=38), Cov_Augmented "
-            "outperforms Cov_Interaction on dust (R^2 = 0.8216 vs 0.8166), log_ssfr "
-            "(0.4403 vs 0.4283), and chi2 (0.3775 vs 0.3670), reversing the joint nested "
-            f"evidence in TEP's favour by Delta ln Z = +{clean_4obs['ln_BF_Augmented_vs_Interaction']:.2f} "
-            f"(+{clean_4obs['ln_BF_TEP_vs_Interaction']:.2f} for 9-parameter Cov_TEP over 17-parameter "
-            f"Cov_Interaction) on all 4 observables and +{clean_3phys['ln_BF_Augmented_vs_Interaction']:.2f} "
-            "on the 3-observable physical subset."
+            "The tighter posterior subset is a sensitivity analysis. "
+            "The primary observable set uses dust, sSFR and metallicity. "
+            "All three are summaries from the same SED fit."
         ),
     }
 
@@ -331,36 +359,19 @@ def main():
         "residual_space": resid,
         "interaction_dissection_and_clean_photoz_audit": interaction_dissection,
         "conditioning_note": (
-            "Neither conditioning is neutral. Orthogonalization removes the "
-            "R_ML-aligned direction from the competitor (TEP-favourable). Raw "
-            "mass, under the TEP measurement model M_obs = M_true + n*log10 R_ML, "
-            "contains part of the response itself (standard-favourable). The "
-            "conditioning-free arbiter is the nested augmented model."
+            "The projection onto the TEP direction changes the competitor's "
+            "design and induced priors. Use the raw-mass nested comparison "
+            "to assess incremental evidence and the interaction comparison "
+            "to assess specificity against this empirical alternative."
         ),
         "verdict": {
-            "classification": "supportive across nested-augmented, direction-isolation, and residual-space tests",
-            "tep_favourable_facts": [
-                "The nested augmented model (mass + z + log R_ML, ln Z = -1243.8) is the single highest-evidence model in the ensemble, beating the unconditioned raw mass+z baseline (ln Z = -1248.2) by ln BF = "
-                f"+{aug_vs_raw_standard['ln_BF']:.2f} +- {aug_vs_raw_standard['ln_BF_err']:.2f} (BF = 85.4:1, >4sigma).",
-                "The R_ML-aligned direction carries essentially all explanatory "
-                "variance (direction-isolation ln BF = "
-                f"+{direction_isolation['ln_BF']:.1f}); the orthogonal complement "
-                "of mass space is evidentially inert.",
-                f"Symmetric conventional residual-space comparison favors TEP by ln BF = +{resid['conventional_residual_null']:.1f} (BF = 8,720:1, decisive on the Jeffreys scale), and orthogonalized residual space favors TEP by ln BF = +{resid['orthogonalized_residual_null']:.1f}.",
-            ],
-            "standard_favourable_facts": [
-                "When restricted to a single predictor per observable without a baseline secular z term (9 parameters vs 13), the 13-parameter raw mass+z model exceeds the 9-parameter TEP-only model by ln BF = "
-                f"{tep_vs_raw['ln_BF']:.1f}.",
-            ],
+            "classification": "comparisons of correlated SED summaries",
+            "ln_BF_augmented_vs_raw_standard": aug_vs_raw_standard['ln_BF'],
+            "ln_BF_augmented_vs_bilinear_full": cov_aug[0] - lz("Cov_Interaction")[0],
+            "ln_BF_augmented_vs_bilinear_tight_physical": clean_3phys["ln_BF_Augmented_vs_Interaction"],
             "limitations": [
-                "SED chi^2 is a fit-quality statistic, not a physical observable; "
-                "the 3-observable physical subset is the primary observable set.",
-                "Astrophysical alternatives are parametric stand-ins, not "
-                "forward-modelled bursty-SF/IMF/AGN predictions; discrimination "
-                "against realistic physics alternatives is not tested.",
-                "Under the TEP measurement model the raw-mass comparison is "
-                "contaminated (M_obs contains 0.7*log10 R_ML), so the raw result "
-                "is not a neutral verdict against TEP.",
+                "Evidence comparisons depend on the adopted coefficient priors and likelihood.",
+                "An empirical bilinear mean is one comparator; physical SED alternatives require forward models.",
             ],
         },
     }

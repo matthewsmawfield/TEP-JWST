@@ -2,14 +2,23 @@
   "test": "Step 164: UNCOVER z=9-12 Null Branch Audit",
   "status": "complete",
   "z9_12_sample": {
-    "n_total": 122,
-    "n_with_dust": 122,
-    "n_with_mass": 122,
-    "n_with_teff": 122
+    "n_total": 163,
+    "n_with_dust": 163,
+    "n_with_mass": 163,
+    "n_with_teff": 163
+  },
+  "direct_rank_correlations": {
+    "n": 163,
+    "response_dust_rho": 0.6155058994352725,
+    "response_dust_p": 2.274117213463315e-18,
+    "mass_dust_rho": 0.5589888107470032,
+    "mass_dust_p": 8.847597338878147e-15,
+    "partial_response_dust_rho_given_mass_z": 0.2236216131613284,
+    "partial_response_dust_p_given_mass_z": 0.004111638009308576
   },
   "null_audit_context": {
     "is_null_branch": false,
-    "reason": "Adequate data for analysis",
+    "reason": "Adequate data for analysis. Read the rank estimates to assess the result.",
     "recommendation": "Direct analysis possible"
   }
 }

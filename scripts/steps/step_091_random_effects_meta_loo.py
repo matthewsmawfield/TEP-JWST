@@ -24,7 +24,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status  # Centralised logging (severity levels: DEBUG/INFO/WARNING/ERROR/SUCCESS)
 from scripts.utils.p_value_utils import format_p_value, safe_json_default  # Safe p-value formatting (prevents floating-point underflow at p < 1e-300) & JSON serialiser for numpy types
-from scripts.utils.tep_model import compute_gamma_t as tep_gamma, stellar_to_halo_mass_behroozi_like  # TEP model: Gamma_t formula, stellar-to-halo mass from abundance matching
+from scripts.utils.tep_model import compute_ml_response_self_consistent, high_redshift_sps_exponent
 
 STEP_NUM = "091"  # Pipeline step number (sequential 001-176)
 STEP_NAME = "random_effects_meta_loo"  # Random-effects meta-analysis: DerSimonian-Laird model combining dust-Gamma_t correlations across surveys with leave-one-out sensitivity analysis
@@ -123,21 +123,14 @@ def ensure_gamma_t(df):
     if 'gamma_t' in df.columns and bool(df['gamma_t'].notna().any()):
         return df
 
-    z_phot = df['z_phot'].astype(float).to_numpy()
-
-    if 'log_Mh' in df.columns:
-        df['log_Mh'] = pd.to_numeric(df['log_Mh'], errors='coerce')
-    else:
-        df['log_Mh'] = np.nan
-
-    mh = df['log_Mh'].astype(float).to_numpy()
-    missing = np.isnan(mh)
-    if np.any(missing):
-        mstar = df['log_Mstar'].astype(float).to_numpy()
-        mh[missing] = stellar_to_halo_mass_behroozi_like(mstar[missing], z_phot[missing])
-        df['log_Mh'] = mh
-
-    df['gamma_t'] = tep_gamma(df['log_Mh'].astype(float).to_numpy(), z_phot)
+    z = df['z_phot'].to_numpy(dtype=float)
+    mass = df['log_Mstar'].to_numpy(dtype=float)
+    use = np.isfinite(z) & np.isfinite(mass)
+    response = np.full(len(df), np.nan)
+    response[use], _ = compute_ml_response_self_consistent(
+        mass[use], z[use], n_sps=high_redshift_sps_exponent(z[use])
+    )
+    df['gamma_t'] = response
     return df
 
 
@@ -346,7 +339,7 @@ def make_figure(effects, fixed, random, out_path: Path):
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
     ax.set_xlabel('Spearman ρ (dust vs Γ_t)')
-    ax.set_title('Cross-survey meta-analysis (z > 8, dust > 0)')
+    ax.set_title('Cross-survey meta-analysis (z > 8)')
 
     fig.savefig(out_path, dpi=200)
     plt.close(fig)
@@ -358,7 +351,7 @@ def main():
 
     config = {
         'z_min': 8.0,
-        'dust_positive_only': True,
+        'dust_positive_only': False,
     }
 
     surveys = load_survey_data()

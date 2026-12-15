@@ -77,27 +77,22 @@
     }
   ],
   "resolved_radial_screening": {
-    "definition": "gamma_rad = exp(K_gal * Psi_halo(M_h) * sqrt(1+z) / C_core), where C_core = F444W_CIRC1 / F444W_CIRC4 is the measured inner-to-outer F444W stellar concentration across the same apertures",
-    "rho_raw_gradient_gamma_rad": -0.1683426136190404,
-    "p_raw_gradient_gamma_rad": 0.00496670343078817,
-    "rho_partial_gradient_gamma_rad_given_mass_z": -0.1787944192244748,
-    "p_partial_gradient_gamma_rad_given_mass_z": 0.0028230507102462265,
-    "rho_partial_gradient_gamma_rad_given_debiased_mass_z": -0.17749923496463105,
-    "p_partial_gradient_gamma_rad_given_debiased_mass_z": 0.0030328212051365876,
-    "rho_partial_gradient_inv_compactness_given_mass_z": -0.23674380784473487,
-    "p_partial_gradient_inv_compactness_given_mass_z": 6.917773501563564e-05,
-    "steiger_Z_gamma_rad_vs_mass": 3.0238814775937883,
-    "steiger_p_gamma_rad_vs_mass": 0.0024955418456473755
+    "n_matched": 266,
+    "concentration_band_checks": {
+      "disjoint_F356W": {
+        "partial_rho_mass_z": -0.006024797371613204,
+        "p_value": 0.9220914232931053
+      },
+      "shared_F444W": {
+        "partial_rho_mass_z": -0.18278054894662354,
+        "p_value": 0.0027691184620492223
+      }
+    },
+    "note": "The outcome is the F115W\u2013F444W gradient. F444W overlaps the outcome, while F356W uses a distinct flux measurement."
   },
   "summary": {
     "primary_rho_gradient_gamma_t": -0.1922899288480062,
     "primary_p": 0.0013002072639831084,
-    "resolved_radial_rho_raw": -0.1683426136190404,
-    "resolved_radial_p_raw": 0.00496670343078817,
-    "resolved_radial_partial_rho_given_mass_z": -0.1787944192244748,
-    "resolved_radial_partial_p_given_mass_z": 0.0028230507102462265,
-    "resolved_radial_steiger_Z_vs_mass": 3.0238814775937883,
-    "resolved_radial_steiger_p_vs_mass": 0.0024955418456473755,
     "steiger_Z_t_eff_vs_mass": -0.4918714839444252,
     "steiger_p_t_eff_vs_mass": 0.6228101982936254,
     "partial_rho_given_mass_z": 0.03717068045415023,
@@ -106,8 +101,7 @@
     "partial_p_given_debiased_mass_z": 0.5224076427997796,
     "beta_debias_used": 0.5094071486774364,
     "beta_debias_source": "step_117_object_level_bootstrap",
-    "tep_confirmed": true,
-    "conclusion": "Resolved radial screening predictor gamma_rad correlates with colour_gradient at rho = -0.168 (p = 0.0050), retains partial rho = -0.179 (p = 0.0028, 2.99sigma) after controlling for M* and z (and partial rho = -0.237, p = 6.92e-05, 4.10sigma on C_core^-1), and outperforms M* on the Steiger Z-test (Z = 3.02, p = 0.0025, 3.02sigma).",
-    "interpretation": "Resolved radial screening confirmed: incorporating the measured inner-to-outer F444W stellar concentration C_core resolves the predictor mismatch of the size-blind global halo R_ML, yielding a 2.99sigma partial correlation after mass+z control and a 3.02sigma Steiger preference over M*."
+    "tep_confirmed": false,
+    "conclusion": "Using disjoint F356W concentration, partial rho = -0.006 (p = 0.922, N = 266)."
   }
 }

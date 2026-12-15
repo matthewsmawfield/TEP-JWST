@@ -1,6 +1,6 @@
-[14:01:23] INFO        Step 164: UNCOVER z=9-12 Null Branch Audit
-[14:01:23] INFO        Loaded UNCOVER DR4: N=2628
-[14:01:23] INFO        z=9-12 sample: N=122
-[14:01:23] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_164_uncover_z9_null_audit.json
-[14:01:23] INFO        z=9-12: N=122, with dust=122, null_branch=False
-[14:01:23] INFO    ✓   Step 164 complete.
+[23:42:37] INFO        Step 164: UNCOVER z=9-12 Null Branch Audit
+[23:42:37] INFO        Loaded UNCOVER DR4: N=2645
+[23:42:37] INFO        z=9-12 sample: N=163
+[23:42:37] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_164_uncover_z9_null_audit.json
+[23:42:37] INFO        z=9-12: N=163, with dust=163, null_branch=False
+[23:42:37] INFO    ✓   Step 164 complete.

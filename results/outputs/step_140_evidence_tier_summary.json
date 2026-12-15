@@ -5,13 +5,13 @@
       "L1_dust_replication": {
         "status": "live",
         "n_datasets": 3,
-        "headline_z": 25.092194779729972,
-        "headline_p": 3.0256656648036136e-139,
+        "headline_z": 37.0470962993612,
+        "headline_p": 0.0,
         "supplementary_all_dataset_n": 4,
-        "supplementary_all_dataset_z": 26.174245762159654,
-        "supplementary_all_dataset_p": 2.610677033594914e-151,
-        "conservative_z": 25.092194779729972,
-        "key_result": "L1 dust-Gamma_t observed across the three primary JWST photometric surveys (Fisher z = 25sigma); adding the supplementary NIRSpec Ha/Hb branch leaves the 4-dataset Fisher combination at 26sigma, while the Balmer partial-rho branch itself is null after M*, z control (rho=0.136, p=0.000)."
+        "supplementary_all_dataset_z": 37.0470962993612,
+        "supplementary_all_dataset_p": 0.0,
+        "conservative_z": 37.0470962993612,
+        "key_result": "L1 dust-Gamma_t observed across the three primary JWST photometric surveys (Fisher z = 37sigma); adding the supplementary NIRSpec Ha/Hb branch leaves the all-branch descriptive Fisher combination at 37sigma, and the Balmer branch gives the reported partial correlation after M*, z control (rho=0.119, p=0.000)."
       },
       "L2_core_screening": {
         "status": "live",
@@ -27,13 +27,17 @@
         "gradient_partial_rho_gamma_given_debiased_mass_z": 0.03859234865546493,
         "gradient_partial_p_gamma_given_debiased_mass_z": 0.5224076427997796,
         "gradient_partial_preferred_mass_control": "debiased_mass_z",
-        "raw_colour_gradient_tep_confirmed": true,
-        "gradient_sign_test_assessment": "The resolved sample shows the TEP-sign gradient reversal most clearly in the high-screening tail: high-Gamma_t galaxies are more likely to show the negative gradient convention associated with bluer cores.",
+        "disjoint_colour_gradient_tep_confirmed": false,
+        "disjoint_colour_gradient": {
+          "partial_rho_mass_z": -0.006024797371613204,
+          "p_value": 0.9220914232931053
+        },
+        "gradient_sign_test_assessment": "The resolved sign test is directionally consistent with TEP after converting the problem into a high-vs-low screening comparison, but the effect remains short of a decisive inversion detection.",
         "gradient_sign_test_primary_selection": "resolved_radial_q25_q75_mass_z_control",
-        "gradient_sign_test_primary_negative_fraction_high": 0.5857142857142857,
-        "gradient_sign_test_primary_negative_fraction_low": 0.35714285714285715,
-        "gradient_sign_test_primary_fisher_p": 0.005416686024690436,
-        "gradient_sign_test_primary_delta_mean": -0.2731133536407461,
+        "gradient_sign_test_primary_negative_fraction_high": 0.5074626865671642,
+        "gradient_sign_test_primary_negative_fraction_low": 0.43283582089552236,
+        "gradient_sign_test_primary_fisher_p": 0.2444441684770171,
+        "gradient_sign_test_primary_delta_mean": -0.004052432308165654,
         "structural_support_status": "controlled_structural_support_present",
         "structural_supportive_keys": [
           "gini_z_gt_7"
@@ -66,9 +70,9 @@
         "n_high_z": 458,
         "significant": true,
         "external_blank_field_assessment": "all_3_of_3_highz_bins_supportive_negative_sign_after_debias",
-        "external_blank_field_matched_bin_rho_debiased": -0.016334819826126914,
-        "external_blank_field_ultrahighz_rho_debiased": -0.1034750029443748,
-        "external_blank_field_ultrahighz_reference_mass_reweighted_rho_debiased": -0.05611405313981462
+        "external_blank_field_matched_bin_rho_debiased": -0.01633481982612696,
+        "external_blank_field_ultrahighz_rho_debiased": -0.10347500294437484,
+        "external_blank_field_ultrahighz_reference_mass_reweighted_rho_debiased": -0.05611405313981456
       },
       "L4_dynamical_mass": {
         "status": "derived_from_real_data",
@@ -2102,8 +2106,8 @@
         "supplementary_direct_mean_corrected_excess_dex": -0.12432934471460921,
         "supplementary_direct_mean_excess_metrics_basis": "exact_mdyn_rows_only",
         "supplementary_direct_resolution_fraction_among_anomalous": 0.6666666666666666,
-        "supplementary_direct_upper_limit_mean_observed_excess_lower_bound_dex": -0.018482999999999805,
-        "supplementary_direct_upper_limit_mean_corrected_excess_lower_bound_dex": -0.3218166721444664,
+        "supplementary_direct_upper_limit_mean_observed_excess_lower_bound_dex": -0.2615210000000001,
+        "supplementary_direct_upper_limit_mean_corrected_excess_lower_bound_dex": -0.5648546721444667,
         "sigma_pilot_status": "SUCCESS",
         "sigma_pilot_assessment": "Within the fitted DJA pilot subset, the Balmer dust proxy tracks the fitted emission-line width at least as strongly as photometric stellar mass after mass-plus-redshift control, which is the intended direction for the sigma-based decoupling audit.",
         "sigma_pilot_counted_toward_supportive_tally": false,
@@ -2120,21 +2124,27 @@
       "L5_kinematic_decisive": {
         "status": "live",
         "assessment": "kinematic_support_with_small_sample_caveat",
-        "federated_assessment": "primary_direct_kinematic_support_with_two_auxiliary_direct_branch_alignments",
+        "federated_assessment": "primary_direct_kinematic_support_only",
         "rho_mstar_age": 0.42537997325426125,
         "p_mstar_age": 0.11393737480236173,
         "rho_gamma_dyn_age": 0.5678571428571427,
         "p_gamma_dyn_age": 0.02722835670886186,
-        "rho_tep_age": 0.7178571428571427,
-        "p_tep_age": 0.0025811653082188552,
+        "rho_tep_age": 0.8678571428571429,
+        "p_tep_age": 2.7518063955129248e-05,
+        "rho_cosmic_time_age": 0.8203756627046468,
+        "rho_tep_minus_cosmic_time_age_bootstrap_95_ci": [
+          -0.2546987519914476,
+          0.3912269374132795
+        ],
+        "partial_rho_log_mdyn_age_given_mstar_z": 0.6241190426024142,
         "partial_rho_gamma_dyn_age_given_z": 0.6899778369865631,
-        "p_partial_gamma_dyn_age_given_z": 0.004417638210483821,
+        "p_partial_gamma_dyn_age_given_z": 0.006316250947557117,
         "partial_rho_mstar_age_given_z": 0.4927949054177815,
-        "p_partial_mstar_age_given_z": 0.06198902860308265,
+        "p_partial_mstar_age_given_z": 0.07339555047874612,
         "partial_rho_gamma_dyn_age_given_mstar_z": 0.5556053163584184,
-        "p_partial_gamma_dyn_age_given_mstar_z": 0.03152682657858582,
+        "p_partial_gamma_dyn_age_given_mstar_z": 0.04867937880859944,
         "partial_rho_mstar_age_given_gamma_dyn_z": 0.03115428273708236,
-        "p_partial_mstar_age_given_gamma_dyn_z": 0.9122366095761513,
+        "p_partial_mstar_age_given_gamma_dyn_z": 0.9195242194580865,
         "delta_partial_rho_gamma_minus_mstar_given_z": 0.19718293156878164,
         "delta_partial_rho_gamma_minus_mstar_given_competitor_z": 0.524451033621336,
         "steiger_gamma_dyn_vs_mstar_given_z": {
@@ -2174,7 +2184,7 @@
               0.7859616890620311
             ],
             "support_fraction_positive": 1.0,
-            "support_fraction_p_lt_0_05": 0.7725
+            "support_fraction_p_lt_0_05": 0.7315
           },
           "partial_mstar_age_given_z": {
             "median": 0.4111595798572775,
@@ -2183,7 +2193,7 @@
               0.5286618649642789
             ],
             "support_fraction_positive": 1.0,
-            "support_fraction_p_lt_0_05": 0.052
+            "support_fraction_p_lt_0_05": 0.0225
           },
           "partial_gamma_dyn_age_given_mstar_z": {
             "median": 0.5012374348561942,
@@ -2192,7 +2202,7 @@
               0.7455121092964085
             ],
             "support_fraction_positive": 0.997,
-            "support_fraction_p_lt_0_05": 0.472
+            "support_fraction_p_lt_0_05": 0.3705
           },
           "partial_mstar_age_given_gamma_dyn_z": {
             "median": -0.008790201054951947,
@@ -2201,7 +2211,7 @@
               0.2852162375279263
             ],
             "support_fraction_positive": 0.4815,
-            "support_fraction_p_lt_0_05": 0.0015
+            "support_fraction_p_lt_0_05": 0.0
           },
           "delta_partial_rho_gamma_minus_mstar_given_z": {
             "median": 0.20372486453665178,
@@ -2223,33 +2233,31 @@
           }
         },
         "direct_kinematic_package_branch_count": 5,
-        "direct_kinematic_package_counted_branch_count": 3,
-        "direct_kinematic_package_contextual_branch_count": 2,
-        "direct_kinematic_package_supportive_branch_count": 3,
+        "direct_kinematic_package_counted_branch_count": 1,
+        "direct_kinematic_package_contextual_branch_count": 4,
+        "direct_kinematic_package_supportive_branch_count": 1,
         "direct_kinematic_package_primary_branch_label": "SUSPENSE spectral-age decoupling",
         "direct_kinematic_package_available_branch_labels": [
           "SUSPENSE spectral-age decoupling",
           "Object-level M*/Mdyn anomaly resolution",
           "DJA sigma-Balmer pilot",
           "Same-regime literature kinematic sample",
-          "Sigma-based kinematic expansion (N=75, z=1.2-7.6)"
+          "Sigma-based kinematic expansion (N=85, z=1.2-7.6)"
         ],
         "direct_kinematic_package_counted_branch_labels": [
-          "SUSPENSE spectral-age decoupling",
-          "Object-level M*/Mdyn anomaly resolution",
-          "Sigma-based kinematic expansion (N=75, z=1.2-7.6)"
+          "SUSPENSE spectral-age decoupling"
         ],
         "direct_kinematic_package_contextual_branch_labels": [
+          "Object-level M*/Mdyn anomaly resolution",
           "DJA sigma-Balmer pilot",
-          "Same-regime literature kinematic sample"
+          "Same-regime literature kinematic sample",
+          "Sigma-based kinematic expansion (N=85, z=1.2-7.6)"
         ],
         "direct_kinematic_package_supportive_branch_labels": [
-          "SUSPENSE spectral-age decoupling",
-          "Object-level M*/Mdyn anomaly resolution",
-          "Sigma-based kinematic expansion (N=75, z=1.2-7.6)"
+          "SUSPENSE spectral-age decoupling"
         ],
-        "direct_kinematic_package_all_available_branches_supportive": true,
-        "direct_kinematic_package_caveat": "Only the SUSPENSE branch is a direct age-based predictor-comparison test. The object-level M*/Mdyn branch strengthens the broader direct kinematic package, but it remains auxiliary because it uses a different observable. The DJA sigma-Balmer pilot is surfaced as contextual pilot evidence rather than counted supportive evidence because the current supportive subset is very small and relies entirely on fallback spectral-resolution handling. The same-regime literature sample is surfaced as contextual direct-regime coverage and is not counted as a TEP sign-test branch. The sigma-based kinematic expansion branch uses a sigma-only Gamma_t (zero SED dependence) on a combined N=75 sample to break the mass-proxy circularity.",
+        "direct_kinematic_package_all_available_branches_supportive": false,
+        "direct_kinematic_package_caveat": "Only the SUSPENSE branch is a direct age-based predictor-comparison test. The M*/Mdyn closure calculation uses a stellar-mass-derived response and is contextual. The DJA sigma-Balmer pilot is surfaced as contextual pilot evidence rather than counted supportive evidence because the current supportive subset is very small and relies entirely on fallback spectral-resolution handling. The same-regime literature sample is surfaced as contextual direct-regime coverage and is not counted as a TEP sign-test branch. Step 171 reuses the SUSPENSE and object-level mass samples. Its different outcome provides a contextual comparison with shared galaxies.",
         "auxiliary_direct_object_level_assessment": "supportive_object_level_mass_resolution",
         "auxiliary_direct_object_level_n_objects_total": 5,
         "auxiliary_direct_object_level_n_objects_exact_mdyn": 4,
@@ -2280,39 +2288,41 @@
         },
         "contextual_same_regime_assessment": "same_regime_direct_kinematic_sample_available",
         "contextual_same_regime_n_objects_total": 55,
-        "contextual_same_regime_n_objects_exact_mdyn": 36,
-        "contextual_same_regime_n_objects_upper_limit_only": 19,
+        "contextual_same_regime_n_objects_exact_mdyn": 50,
+        "contextual_same_regime_n_objects_upper_limit_only": 5,
         "contextual_same_regime_z_min": 4.02,
         "contextual_same_regime_z_max": 7.61,
-        "contextual_same_regime_fraction_exact_mdyn_gt_mstar": 0.9166666666666666,
+        "contextual_same_regime_fraction_exact_mdyn_gt_mstar": 0.88,
         "contextual_same_regime_source_breakdown": {
           "Danhaive et al. 2025": 33,
           "Saldana-Lopez et al. 2025": 16,
           "de Graaff et al. 2024": 6
         },
-        "sigma_expansion_assessment": "sigma_based_tep_support",
-        "sigma_expansion_supportive": true,
-        "sigma_expansion_counts_toward_supportive_tally": true,
-        "sigma_expansion_n_objects_total": 75,
-        "sigma_expansion_n_sources": 5,
+        "sigma_expansion_assessment": "sigma_amplitude_compatible_but_inconclusive",
+        "sigma_expansion_supportive": false,
+        "sigma_expansion_counts_toward_supportive_tally": false,
+        "sigma_expansion_n_objects_total": 85,
+        "sigma_expansion_n_sources": 8,
         "sigma_expansion_z_min": 1.17,
         "sigma_expansion_z_max": 7.61,
-        "sigma_expansion_T3_partial_rho": 0.07930403371155018,
-        "sigma_expansion_T3_p": 0.4988348965702973,
+        "sigma_expansion_T3_partial_rho": 0.1157327867726884,
+        "sigma_expansion_T3_p": 0.37443756141197526,
         "sigma_expansion_T3_ci_95": [
-          -0.12494005346805248,
-          0.2565616192747546
+          -0.21731045725591533,
+          0.39659860697373484
         ],
-        "sigma_expansion_T5_highz_n": 56,
-        "sigma_expansion_T5_highz_partial_rho": 0.14550326767817293,
-        "sigma_expansion_T5_highz_p": 0.2846213807161852,
+        "sigma_expansion_T5_highz_n": 38,
+        "sigma_expansion_T5_highz_partial_rho": 0.07189790254884472,
+        "sigma_expansion_T5_highz_p": 0.6768956367350156,
         "sigma_expansion_source_breakdown": {
-          "Danhaive et al. 2025": 33,
+          "Danhaive et al. 2025": 41,
           "Saldana-Lopez et al. 2025": 16,
           "Slob et al. 2025": 15,
           "de Graaff et al. 2024": 6,
           "Esdaile et al. 2021": 4,
-          "Tanaka et al. 2019": 1
+          "Tanaka et al. 2019": 1,
+          "Carnall et al. 2023": 1,
+          "Ito et al. 2026": 1
         }
       }
     },
@@ -2352,34 +2362,33 @@
         "within_survey_assessment": "negligible_within_survey",
         "permutation_mean_r2_drop": 0.04066401043437022,
         "permutation_std_r2_drop": 0.01352864841256739,
-        "cross_survey_positive_pairs": 2,
+        "cross_survey_positive_pairs": 4,
         "cross_survey_pairs_total": 6,
-        "cross_survey_mean_delta_rho": -0.010194650502436292,
+        "cross_survey_mean_delta_rho": -0.012198691572908543,
         "z_gt_8_cmi": 0.1763324980235059,
         "z_gt_8_cmi_z_score": 0.0,
         "z_gt_8_information_asymmetry": 0.1763324980235059
       },
       "kappa_gal_concordance": {
         "status": "live",
-        "kappa_gal_weighted_mean": 1174747.4747474748,
-        "kappa_gal_weighted_sigma": 535070.7070707066,
-        "jwst_recovered_kappa_gal": 1174747.4747474748,
-        "jwst_recovered_sigma": 535070.7070707066,
-        "p_concordance": 1.0,
-        "max_pairwise_tension_sigma": 0.0,
-        "cepheid_tension_sigma": 0.3214506440839798,
-        "external_cepheid_tension_sigma": 0.3214506440839798,
+        "kappa_gal_weighted_mean": null,
+        "kappa_gal_weighted_sigma": null,
+        "jwst_recovered_kappa_gal": null,
+        "jwst_recovered_sigma": null,
+        "p_concordance": null,
+        "max_pairwise_tension_sigma": null,
+        "cepheid_tension_sigma": null,
+        "external_cepheid_tension_sigma": null,
         "external_cepheid_kappa_gal": 960000.0,
         "external_cepheid_sigma": 400000.0,
-        "verdict": "PASS: 1 informative observables are mutually concordant and consistent with the external Cepheid calibration (0.3\u03c3 tension)"
+        "verdict": "No smooth observable identifies an interior coupling estimate on the tested grid."
       },
       "cross_survey_generalization": {
         "status": "live",
         "n_tests": 3,
-        "mean_teff_rho_advantage": -0.1391563587474375,
-        "teff_rho_wins": 0,
-        "mean_poly_r2_drop": 3.1267985213145093,
-        "interpretation": "Polynomial generalizes comparably or better than t_eff."
+        "mean_tep_minus_bilinear_rho": -0.0028314198543298863,
+        "tep_augmented_rho_wins": 1,
+        "interpretation": "This tests transfer of dust ordering. Absolute attenuation calibration is survey dependent."
       },
       "environmental_screening": {
         "status": "live",
@@ -2389,10 +2398,10 @@
         "z_gt_8_delta_rho": 0.22743836707911502,
         "z_gt_8_z": 2.8502985844218243,
         "z_gt_8_p": 0.004367820453522242,
-        "z_gt_8_tep_confirmed": true,
-        "n_bins_confirmed": 3,
+        "z_gt_8_tep_confirmed": false,
+        "n_bins_confirmed": 1,
         "n_bins_tested": 4,
-        "overall_conclusion": "3/4 redshift bins show the predicted environmental screening pattern (rho_field > rho_dense). Primary test (z > 8): delta_rho = 0.227, Z = 2.85, p = 0.0044."
+        "overall_conclusion": "1/4 redshift bins show the predicted environmental slope attenuation in the adjusted fit. Primary test (z > 8): delta_rho = 0.227, Z = 2.85, p = 0.0044."
       },
       "functional_form_discrimination": {
         "status": "live",
@@ -2438,16 +2447,16 @@
           "n": 1121,
           "raw_rho": -0.5003259626968326,
           "raw_p": 4.657310888874469e-72,
-          "partial_rho": 0.07782478372030388,
+          "partial_rho": 0.07782478372030377,
           "partial_p": 0.009141269012154144,
-          "ci_lo": 0.01201118221548939,
-          "ci_hi": 0.13311941978077094,
-          "partial_rho_debiased_mass": -0.016334819826126914,
-          "partial_p_debiased_mass": 0.5848336789662172,
-          "ci_lo_debiased_mass": -0.10816796376650552,
-          "ci_hi_debiased_mass": 0.0948347120668912,
-          "weighted_partial_rho_debiased_mass": -0.03422534506983382,
-          "weighted_partial_p_debiased_mass": 0.32333192036610403,
+          "ci_lo": 0.01201118221548927,
+          "ci_hi": 0.1331194197807711,
+          "partial_rho_debiased_mass": -0.01633481982612696,
+          "partial_p_debiased_mass": 0.5848336789662097,
+          "ci_lo_debiased_mass": -0.10816796376650537,
+          "ci_hi_debiased_mass": 0.0948347120668911,
+          "weighted_partial_rho_debiased_mass": -0.03422534506983383,
+          "weighted_partial_p_debiased_mass": 0.3233319203661039,
           "weighted_partial_n_eff": 835.064682744647,
           "reference_mass_reweighted_partial_rho_debiased_mass": null,
           "reference_mass_reweighted_partial_p_debiased_mass": null,
@@ -2466,18 +2475,18 @@
           "raw_p": 3.7589041627448476e-232,
           "partial_rho": -0.09608909578102791,
           "partial_p": 0.0002280351198495153,
-          "ci_lo": -0.15293711383452369,
-          "ci_hi": -0.05344484660392789,
-          "partial_rho_debiased_mass": -0.1034750029443748,
-          "partial_p_debiased_mass": 7.17144147562862e-05,
-          "ci_lo_debiased_mass": -0.1593512768321109,
-          "ci_hi_debiased_mass": -0.060936141374642164,
-          "weighted_partial_rho_debiased_mass": -0.06978803803880307,
-          "weighted_partial_p_debiased_mass": 0.027398511575375543,
+          "ci_lo": -0.15293711383452366,
+          "ci_hi": -0.05344484660392787,
+          "partial_rho_debiased_mass": -0.10347500294437484,
+          "partial_p_debiased_mass": 7.171441475628342e-05,
+          "ci_lo_debiased_mass": -0.15935127683211084,
+          "ci_hi_debiased_mass": -0.06093614137464217,
+          "weighted_partial_rho_debiased_mass": -0.06978803803880305,
+          "weighted_partial_p_debiased_mass": 0.02739851157537557,
           "weighted_partial_n_eff": 998.7592390155423,
-          "reference_mass_reweighted_partial_rho_debiased_mass": -0.05611405313981462,
-          "reference_mass_reweighted_partial_p_debiased_mass": 0.07018725011725645,
-          "reference_mass_reweighted_n_eff": 1042.0512635417754,
+          "reference_mass_reweighted_partial_rho_debiased_mass": -0.05611405313981456,
+          "reference_mass_reweighted_partial_p_debiased_mass": 0.07018725011725693,
+          "reference_mass_reweighted_n_eff": 1042.0512635417747,
           "reference_mass_reweight_source": "z=8-9 log_Mstar distribution",
           "median_sigma_log_mstar": 0.2159999999999993,
           "median_sigma_z_rel": 0.3617318712696555,
@@ -2487,8 +2496,16 @@
       },
       "uncover_z9_null_audit": {
         "status": "live",
-        "assessment": null,
-        "flags": null
+        "assessment": "Adequate data for analysis. Read the rank estimates to assess the result.",
+        "direct_rank_correlations": {
+          "n": 163,
+          "response_dust_rho": 0.6155058994352725,
+          "response_dust_p": 2.274117213463315e-18,
+          "mass_dust_rho": 0.5589888107470032,
+          "mass_dust_p": 8.847597338878147e-15,
+          "partial_response_dust_rho_given_mass_z": 0.2236216131613284,
+          "partial_response_dust_p_given_mass_z": 0.004111638009308576
+        }
       },
       "nested_bayesian_model_comparison": {
         "status": "live",
@@ -2500,37 +2517,37 @@
           "chi2",
           "met"
         ],
-        "joint_key_finding": "Multi-observable joint nested Bayesian model comparison decisively favours TEP over all tested alternatives. Mean ln(BF) across 11 alternatives = 113.8 (log10 = 49.4).  TEP achieves this with the fewest parameters, leveraging a single theory-fixed predictor (Gamma_t) across all observables.",
-        "joint_mean_ln_BF": 113.75664700621469,
-        "joint_mean_log10_BF": 49.403884074615114,
-        "joint_hardest_alternative": "Quadratic_Baseline",
-        "joint_hardest_ln_BF": 77.71570164762852,
-        "joint_n_strong_for_TEP": 11,
-        "joint_n_favour_alternative": 0,
-        "joint_ln_BF_standard_physics": 133.0340237351113,
-        "joint_ln_BF_bursty_sf": 129.7674038318812,
-        "joint_ln_BF_varying_imf": 98.10604350471658,
-        "joint_ln_BF_agn_feedback": 102.55139194765866,
-        "joint_ln_BF_corrected_standard": 131.50704008415255,
-        "joint_ln_BF_corrected_bursty": 128.28577732250596,
-        "joint_ln_BF_corrected_imf": 96.27001052976925,
-        "joint_ln_BF_corrected_agn": 101.62142174780911,
-        "correction_key_finding": "Applying the TEP mass correction (M_true = M_obs - 0.7*log10(Gamma_t)) does not improve astrophysical model fits (3/4 models worsened, mean ln(BF) = -3.0), suggesting the TEP mass correction does not recover the true physical driver.  Per-model results: Standard_Physics: ln(BF)=-8.7; Bursty_SF: ln(BF)=-8.6; Varying_IMF: ln(BF)=8.6; AGN_Feedback: ln(BF)=-3.2.",
+        "joint_key_finding": "Multi-observable joint nested Bayesian model comparison favours TEP over most alternatives, but Mz_Interaction decisively outperforms TEP in this comparison (ln BF = -31.2). Mean ln(BF) across 11 alternatives = 81.3 (log10 = 35.3).  TEP achieves this with the fewest parameters, leveraging a single theory-fixed predictor (Gamma_t) across all observables.",
+        "joint_mean_ln_BF": 81.2597756484692,
+        "joint_mean_log10_BF": 35.290672164826404,
+        "joint_hardest_alternative": "Mz_Interaction",
+        "joint_hardest_ln_BF": -31.233272691306183,
+        "joint_n_strong_for_TEP": 10,
+        "joint_n_favour_alternative": 1,
+        "joint_ln_BF_standard_physics": 116.68094815006248,
+        "joint_ln_BF_bursty_sf": 113.49133503419239,
+        "joint_ln_BF_varying_imf": 77.70182695546055,
+        "joint_ln_BF_agn_feedback": 82.07865514316109,
+        "joint_ln_BF_corrected_standard": 115.58475287958959,
+        "joint_ln_BF_corrected_bursty": 113.55875409634314,
+        "joint_ln_BF_corrected_imf": 77.07023552723967,
+        "joint_ln_BF_corrected_agn": 80.20931177178045,
+        "correction_key_finding": "Applying the TEP mass correction (M_true = M_obs - n_SPS*log10(Gamma_t)) does not improve astrophysical model fits (3/4 models worsened, mean ln(BF) = -1.2), suggesting the TEP mass correction does not recover the true physical driver.  Per-model results: Standard_Physics: ln(BF)=-5.0; Bursty_SF: ln(BF)=-7.2; Varying_IMF: ln(BF)=9.0; AGN_Feedback: ln(BF)=-1.7.",
         "correction_verdict": "TEP mass correction does not improve astrophysical model fits",
-        "correction_mean_ln_BF": -2.969274988171435,
+        "correction_mean_ln_BF": -1.2134676784060616,
         "correction_n_improves": 1,
         "correction_n_hurts": 3,
-        "correction_ln_BF_standard": -8.714102381438806,
-        "correction_ln_BF_bursty": -8.597190322684128,
-        "correction_ln_BF_imf": 8.585293726057671,
-        "correction_ln_BF_agn": -3.1511009746204763,
-        "residual_key_finding": "Residual-space nested Bayesian comparison decisively favours TEP over all tested residual alternatives. After removing linear mass+z trends from both observables and competing predictors, mean ln(BF) across 2 alternatives = 131.2 (log10 = 57.0).",
-        "residual_mean_ln_BF": 131.24678033442842,
-        "residual_mean_log10_BF": 56.99975246681049,
+        "correction_ln_BF_standard": -4.959150576327829,
+        "correction_ln_BF_bursty": -7.164955855140079,
+        "correction_ln_BF_imf": 9.017399495703557,
+        "correction_ln_BF_agn": -1.747163777859896,
+        "residual_key_finding": "Residual-space nested Bayesian comparison decisively favours TEP over all tested residual alternatives. After removing linear mass+z trends from both observables and competing predictors, mean ln(BF) across 2 alternatives = 120.5 (log10 = 52.4).",
+        "residual_mean_ln_BF": 120.54951970235777,
+        "residual_mean_log10_BF": 52.35399120282131,
         "residual_n_decisive_for_TEP": 2,
         "residual_n_favour_alternative": 0,
-        "residual_ln_BF_null": 157.9389012454899,
-        "residual_ln_BF_constrained_agn": 104.55465942336696
+        "residual_ln_BF_null": 149.11605393806462,
+        "residual_ln_BF_constrained_agn": 91.98298546665092
       }
     },
     "availability": {

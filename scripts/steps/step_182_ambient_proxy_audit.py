@@ -56,9 +56,10 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from scripts.utils.tep_model import high_redshift_sps_exponent
 from scripts.steps.step_176_nested_bayesian_evidence import (
     load_data, compute_ml_response_self_consistent, run_nested,
-    OBSERVABLES, ALPHA_NUCLEAR,
+    OBSERVABLES,
     _joint_cov_standard_loglike, _joint_cov_standard_prior,
     _joint_cov_mz_interaction_loglike, _joint_cov_mz_interaction_prior,
     _joint_cov_mz_plus_rml_loglike, _joint_cov_mz_plus_rml_prior,
@@ -131,13 +132,14 @@ def load_lens_mu(df_v):
     with fits.open(cat, memmap=True) as h:
         cid = np.asarray(h[1].data['id']).astype(int)
         mu = np.asarray(h[1].data['mu_ml'], dtype=float)
-    mumap = dict(zip(cid, mu))
-    muv = np.array([mumap.get(int(i), np.nan) for i in df_v['id']])
-    n_miss = int(np.isnan(muv).sum())
-    if n_miss:
-        print_status(f"mu_ml join: {n_miss} unmatched ids -> mu=1", "WARNING")
-        muv = np.where(np.isfinite(muv), muv, 1.0)
-    return np.log10(muv)
+    magnification = pd.Series(mu, index=cid)
+    if not magnification.index.is_unique:
+        raise ValueError("UNCOVER DR4 magnification IDs must be unique")
+    matched = magnification.reindex(df_v['id']).to_numpy()
+    invalid = ~np.isfinite(matched) | (matched <= 0)
+    if invalid.any():
+        raise ValueError(f"Missing or invalid UNCOVER DR4 magnification for {invalid.sum()} analysis rows")
+    return np.log10(matched)
 
 
 def _lensing_control(df_v):
@@ -151,7 +153,8 @@ def _lensing_control(df_v):
     dcl = np.hypot(
         (df_v['ra'].values - ra_c) * np.cos(np.radians(dec_c)),
         df_v['dec'].values - dec_c)
-    g = df_v['gamma_t'].values
+    column = 'ml_response' if 'ml_response' in df_v else 'gamma_t'
+    g = df_v[column].to_numpy()
     du = df_v['dust'].values
     out = {}
     r, p = spearmanr(g, du)
@@ -168,26 +171,13 @@ def _lensing_control(df_v):
     out['rho_mu_dust'] = [float(r), float(p)]
     r, p = spearmanr(dcl, du)
     out['rho_dcl_dust'] = [float(r), float(p)]
-    # Magnification-corrected-mass variant: if catalog mstar_50 is not
-    # already mu-corrected, high-mu sources have inflated masses ->
-    # inflated R_ML at the core.  Recompute the kernel on
-    # log_Mstar_corr = log_Mstar - log10(mu_ml) and re-test.
-    try:
-        mass_v = df_v['log_Mstar'].values - lmu
-        z_v = df_v['z'].values
-        g_corr, _ = compute_ml_response_self_consistent(
-            mass_v, z_v, n_sps=ALPHA_NUCLEAR)
-        ok = np.isfinite(g_corr)
-        r, p = spearmanr(g_corr[ok], du[ok])
-        out['rho_mu_corrected_mass'] = [float(r), float(p), int(ok.sum())]
-        r, p = spearmanr(g_corr[ok][lo[ok]], du[ok][lo[ok]])
-        out['rho_mu_corr_mu_le_1p05'] = [float(r), float(p),
-                                       int((ok & lo).sum())]
-    except Exception as e:
-        out['rho_mu_corrected_mass'] = f'failed: {e}'
-    # Photometry-quality sensitivity: the step_001 cuts retain
-    # use_phot != 1 sources; the headline must survive the survey's
-    # own photometry flag (the DR4 path in step_152 applies it).
+    # UNCOVER DR4 includes lens magnification in the SPS fit for mstar_50.
+    # Use the catalog masses as supplied. Magnification is a control variable.
+    out['mass_provenance'] = 'UNCOVER DR4 mstar_50 includes lens magnification in the SPS fit'
+    if {'z_16', 'chi2'}.issubset(df_v.columns):
+        tight = (df_v['z_16'] >= 7) & (df_v['chi2'] < 50)
+        r, p = spearmanr(g[tight], du[tight])
+        out['rho_tight_photoz'] = [float(r), float(p), int(tight.sum())]
     if 'use_phot' in df_v.columns:
         up = df_v['use_phot'].values == 1
         out['n_use_phot_flagged'] = int((~up).sum())
@@ -243,7 +233,7 @@ def main():
     z_std = (z - z.mean()) / z.std(ddof=0)
 
     gamma_t, _ = compute_ml_response_self_consistent(
-        mass, z, n_sps=ALPHA_NUCLEAR)
+        mass, z, n_sps=high_redshift_sps_exponent(z))
     lg = np.log10(np.maximum(gamma_t, 0.01))
     lg = (lg - lg.mean()) / lg.std(ddof=0)
 

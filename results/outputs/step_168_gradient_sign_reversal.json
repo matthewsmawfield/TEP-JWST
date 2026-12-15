@@ -21,7 +21,7 @@
     "n_gamma_t_lt_1": 277,
     "n_gamma_t_gt_1": 0,
     "literal_gamma_gt1_vs_lt1_available": false,
-    "note": "Both the size-blind global halo predictor gamma_t and the resolved radial screening predictor gamma_rad (incorporating the measured inner-to-outer F444W stellar concentration C_core = F444W_CIRC1 / F444W_CIRC4) are evaluated."
+    "note": "Both the size-blind global halo predictor gamma_t and the resolved radial predictor gamma_rad (using F356W concentration outside the F115W\u2013F444W gradient) are evaluated."
   },
   "contrasts": {
     "raw_q25_q75": {
@@ -254,191 +254,191 @@
     },
     "residual_debiased_literal_gt1_lt1": null,
     "resolved_radial_residual_q25_q75": {
-      "n_high": 70,
-      "n_low": 70,
-      "negative_fraction_high": 0.5857142857142857,
-      "negative_fraction_low": 0.35714285714285715,
+      "n_high": 67,
+      "n_low": 67,
+      "negative_fraction_high": 0.5074626865671642,
+      "negative_fraction_low": 0.43283582089552236,
       "contingency_table": [
         [
-          41,
-          29
+          34,
+          33
         ],
         [
-          25,
-          45
+          29,
+          38
         ]
       ],
-      "odds_ratio_high_more_negative": 2.5448275862068965,
-      "fisher_p_one_sided": 0.005416686024690436,
+      "odds_ratio_high_more_negative": 1.3500522466039708,
+      "fisher_p_one_sided": 0.2444441684770171,
       "contrast_label": "quantile_0.250_0.750_gradient_resid_mass_z_gamma_rad",
-      "median_gradient_high": -0.059515156016511986,
-      "median_gradient_low": 0.25262489039546165,
-      "mean_gradient_high": -0.05225370382726078,
-      "mean_gradient_low": 0.22085964981348533,
-      "delta_mean_high_minus_low": -0.2731133536407461,
+      "median_gradient_high": -0.011633628489604808,
+      "median_gradient_low": 0.09622358836169415,
+      "mean_gradient_high": 0.08610088023705957,
+      "mean_gradient_low": 0.09015331254522523,
+      "delta_mean_high_minus_low": -0.004052432308165654,
       "bootstrap_ci_95": [
-        -0.5255452321872194,
-        -0.034623110877723406
+        -0.2363337024980695,
+        0.22449693986365293
       ],
-      "bootstrap_one_sided_p_high_less_than_low": 0.013496625843539115,
-      "mannwhitney_p_two_sided": 0.015374180786220779,
+      "bootstrap_one_sided_p_high_less_than_low": 0.47063234191452136,
+      "mannwhitney_p_two_sided": 0.922013682390223,
       "predictor": "gamma_rad",
       "gamma_t_quantiles": [
         0.25,
         0.75
       ],
-      "gamma_t_threshold_low": 1.016463336407893,
-      "gamma_t_threshold_high": 1.0495455192355596
+      "gamma_t_threshold_low": 0.017346605815317488,
+      "gamma_t_threshold_high": 0.05076741389746415
     },
     "resolved_radial_residual_q33_q67": {
-      "n_high": 93,
-      "n_low": 93,
-      "negative_fraction_high": 0.5806451612903226,
-      "negative_fraction_low": 0.41935483870967744,
+      "n_high": 89,
+      "n_low": 89,
+      "negative_fraction_high": 0.5617977528089888,
+      "negative_fraction_low": 0.47191011235955055,
       "contingency_table": [
         [
-          54,
+          50,
           39
         ],
         [
-          39,
-          54
+          42,
+          47
         ]
       ],
-      "odds_ratio_high_more_negative": 1.9171597633136095,
-      "fisher_p_one_sided": 0.019890946598664867,
+      "odds_ratio_high_more_negative": 1.4346764346764347,
+      "fisher_p_one_sided": 0.1468656249006277,
       "contrast_label": "quantile_0.333_0.667_gradient_resid_mass_z_gamma_rad",
-      "median_gradient_high": -0.05610113567083379,
-      "median_gradient_low": 0.12943661829697625,
-      "mean_gradient_high": -0.011612920258179693,
-      "mean_gradient_low": 0.12142337080547856,
-      "delta_mean_high_minus_low": -0.13303629106365825,
+      "median_gradient_high": -0.029955269042004296,
+      "median_gradient_low": 0.02753331182171298,
+      "mean_gradient_high": 0.02080051739163872,
+      "mean_gradient_low": 0.045542928484187256,
+      "delta_mean_high_minus_low": -0.024742411092548537,
       "bootstrap_ci_95": [
-        -0.34067773249789174,
-        0.0715924932478372
+        -0.22571041070711328,
+        0.17184606556514714
       ],
-      "bootstrap_one_sided_p_high_less_than_low": 0.10047488127968009,
-      "mannwhitney_p_two_sided": 0.17581138493878534,
+      "bootstrap_one_sided_p_high_less_than_low": 0.4086478380404899,
+      "mannwhitney_p_two_sided": 0.8318169412279607,
       "predictor": "gamma_rad",
       "gamma_t_quantiles": [
         0.3333333333333333,
         0.6666666666666666
       ],
-      "gamma_t_threshold_low": 1.0193889653746766,
-      "gamma_t_threshold_high": 1.0397254568418182
+      "gamma_t_threshold_low": 0.019879880617709948,
+      "gamma_t_threshold_high": 0.04047300719476274
     },
     "resolved_radial_debiased_q25_q75": {
-      "n_high": 70,
-      "n_low": 70,
-      "negative_fraction_high": 0.5857142857142857,
-      "negative_fraction_low": 0.35714285714285715,
+      "n_high": 67,
+      "n_low": 67,
+      "negative_fraction_high": 0.5074626865671642,
+      "negative_fraction_low": 0.43283582089552236,
       "contingency_table": [
         [
-          41,
-          29
+          34,
+          33
         ],
         [
-          25,
-          45
+          29,
+          38
         ]
       ],
-      "odds_ratio_high_more_negative": 2.5448275862068965,
-      "fisher_p_one_sided": 0.005416686024690436,
+      "odds_ratio_high_more_negative": 1.3500522466039708,
+      "fisher_p_one_sided": 0.2444441684770171,
       "contrast_label": "quantile_0.250_0.750_gradient_resid_debiased_mass_z_gamma_rad",
-      "median_gradient_high": -0.05973380299472361,
-      "median_gradient_low": 0.25261897339419126,
-      "mean_gradient_high": -0.05232064613716347,
-      "mean_gradient_low": 0.2206156522909178,
-      "delta_mean_high_minus_low": -0.2729362984280813,
+      "median_gradient_high": -0.011616834066332071,
+      "median_gradient_low": 0.09601370888319893,
+      "mean_gradient_high": 0.08605942461476164,
+      "mean_gradient_low": 0.0898885325148254,
+      "delta_mean_high_minus_low": -0.003829107900063758,
       "bootstrap_ci_95": [
-        -0.508179800754343,
-        -0.044189892661858396
+        -0.22924305912053952,
+        0.2293105047128151
       ],
-      "bootstrap_one_sided_p_high_less_than_low": 0.008747813046738315,
-      "mannwhitney_p_two_sided": 0.015198668044010388,
+      "bootstrap_one_sided_p_high_less_than_low": 0.5016245938515371,
+      "mannwhitney_p_two_sided": 0.9255479631134355,
       "predictor": "gamma_rad",
       "gamma_t_quantiles": [
         0.25,
         0.75
       ],
-      "gamma_t_threshold_low": 1.016463336407893,
-      "gamma_t_threshold_high": 1.0495455192355596
+      "gamma_t_threshold_low": 0.017346605815317488,
+      "gamma_t_threshold_high": 0.05076741389746415
     },
     "resolved_radial_debiased_q33_q67": {
-      "n_high": 93,
-      "n_low": 93,
-      "negative_fraction_high": 0.5806451612903226,
-      "negative_fraction_low": 0.41935483870967744,
+      "n_high": 89,
+      "n_low": 89,
+      "negative_fraction_high": 0.5617977528089888,
+      "negative_fraction_low": 0.47191011235955055,
       "contingency_table": [
         [
-          54,
+          50,
           39
         ],
         [
-          39,
-          54
+          42,
+          47
         ]
       ],
-      "odds_ratio_high_more_negative": 1.9171597633136095,
-      "fisher_p_one_sided": 0.019890946598664867,
+      "odds_ratio_high_more_negative": 1.4346764346764347,
+      "fisher_p_one_sided": 0.1468656249006277,
       "contrast_label": "quantile_0.333_0.667_gradient_resid_debiased_mass_z_gamma_rad",
-      "median_gradient_high": -0.055941413461904024,
-      "median_gradient_low": 0.12926769673802424,
-      "mean_gradient_high": -0.011602267929176768,
-      "mean_gradient_low": 0.12126360677139754,
-      "delta_mean_high_minus_low": -0.13286587470057432,
+      "median_gradient_high": -0.029719047280288208,
+      "median_gradient_low": 0.027155408581856444,
+      "mean_gradient_high": 0.020831345886552537,
+      "mean_gradient_low": 0.045353454341987676,
+      "delta_mean_high_minus_low": -0.02452210845543514,
       "bootstrap_ci_95": [
-        -0.33658653581970516,
-        0.07036949528054927
+        -0.22379204205521447,
+        0.17227465650910379
       ],
-      "bootstrap_one_sided_p_high_less_than_low": 0.09922519370157461,
-      "mannwhitney_p_two_sided": 0.17581138493878534,
+      "bootstrap_one_sided_p_high_less_than_low": 0.4031492126968258,
+      "mannwhitney_p_two_sided": 0.8295481963413323,
       "predictor": "gamma_rad",
       "gamma_t_quantiles": [
         0.3333333333333333,
         0.6666666666666666
       ],
-      "gamma_t_threshold_low": 1.0193889653746766,
-      "gamma_t_threshold_high": 1.0397254568418182
+      "gamma_t_threshold_low": 0.019879880617709948,
+      "gamma_t_threshold_high": 0.04047300719476274
     }
   },
   "primary_contrast": {
-    "n_high": 70,
-    "n_low": 70,
-    "negative_fraction_high": 0.5857142857142857,
-    "negative_fraction_low": 0.35714285714285715,
+    "n_high": 67,
+    "n_low": 67,
+    "negative_fraction_high": 0.5074626865671642,
+    "negative_fraction_low": 0.43283582089552236,
     "contingency_table": [
       [
-        41,
-        29
+        34,
+        33
       ],
       [
-        25,
-        45
+        29,
+        38
       ]
     ],
-    "odds_ratio_high_more_negative": 2.5448275862068965,
-    "fisher_p_one_sided": 0.005416686024690436,
+    "odds_ratio_high_more_negative": 1.3500522466039708,
+    "fisher_p_one_sided": 0.2444441684770171,
     "contrast_label": "quantile_0.250_0.750_gradient_resid_mass_z_gamma_rad",
-    "median_gradient_high": -0.059515156016511986,
-    "median_gradient_low": 0.25262489039546165,
-    "mean_gradient_high": -0.05225370382726078,
-    "mean_gradient_low": 0.22085964981348533,
-    "delta_mean_high_minus_low": -0.2731133536407461,
+    "median_gradient_high": -0.011633628489604808,
+    "median_gradient_low": 0.09622358836169415,
+    "mean_gradient_high": 0.08610088023705957,
+    "mean_gradient_low": 0.09015331254522523,
+    "delta_mean_high_minus_low": -0.004052432308165654,
     "bootstrap_ci_95": [
-      -0.5255452321872194,
-      -0.034623110877723406
+      -0.2363337024980695,
+      0.22449693986365293
     ],
-    "bootstrap_one_sided_p_high_less_than_low": 0.013496625843539115,
-    "mannwhitney_p_two_sided": 0.015374180786220779,
+    "bootstrap_one_sided_p_high_less_than_low": 0.47063234191452136,
+    "mannwhitney_p_two_sided": 0.922013682390223,
     "predictor": "gamma_rad",
     "gamma_t_quantiles": [
       0.25,
       0.75
     ],
-    "gamma_t_threshold_low": 1.016463336407893,
-    "gamma_t_threshold_high": 1.0495455192355596
+    "gamma_t_threshold_low": 0.017346605815317488,
+    "gamma_t_threshold_high": 0.05076741389746415
   },
   "primary_selection": "resolved_radial_q25_q75_mass_z_control",
-  "assessment": "The resolved sample shows the TEP-sign gradient reversal most clearly in the high-screening tail: high-Gamma_t galaxies are more likely to show the negative gradient convention associated with bluer cores."
+  "assessment": "The resolved sign test is directionally consistent with TEP after converting the problem into a high-vs-low screening comparison, but the effect remains short of a decisive inversion detection."
 }

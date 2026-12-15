@@ -1,0 +1,208 @@
+Run messages recovered from the completed Step 176 console log.
+    STEP 176: Nested Bayesian Model Comparison
+    Valid multi-observable sample: N=254 at z >= 8
+  Running nested sampling: TEP Joint (12 params)
+        ndim=12, nlive=200
+        ln(Z) = -1342.99 ± 0.72
+  Running nested sampling: TEP Augmented Joint (20 params)
+        ndim=20, nlive=200
+        ln(Z) = -1305.71 ± 0.84
+  Running nested sampling: Standard Physics Joint (16 params)
+        ndim=16, nlive=200
+        ln(Z) = -1459.68 ± 0.79
+  Running nested sampling: Bursty SF Joint (21 params)
+        ndim=21, nlive=200
+        ln(Z) = -1456.49 ± 0.79
+  Running nested sampling: Varying IMF Joint (20 params)
+        ndim=20, nlive=200
+        ln(Z) = -1420.70 ± 0.83
+  Running nested sampling: AGN Feedback Joint (18 params)
+        ndim=18, nlive=200
+        ln(Z) = -1425.07 ± 0.82
+  Running nested sampling: Quadratic Baseline Joint (28 params)
+        ndim=28, nlive=200
+        ln(Z) = -1398.56 ± 0.90
+  Running nested sampling: M*×sqrt(1+z) Interaction Joint (20 params)
+        ndim=20, nlive=200
+        ln(Z) = -1311.76 ± 0.83
+  Running nested sampling: Cov-TEP Joint (9 params)
+        ndim=9, nlive=200
+        ln(Z) = -1266.33 ± 0.64
+  Running nested sampling: Cov-Standard Joint (13 params)
+        ndim=13, nlive=200
+        ln(Z) = -1300.48 ± 0.75
+  Running nested sampling: Cov-Augmented Joint (17 params)
+        ndim=17, nlive=200
+        ln(Z) = -1242.87 ± 0.81
+  Running nested sampling: Cov-Standard Raw Joint (13 params)
+        ndim=13, nlive=200
+        ln(Z) = -1248.20 ± 0.71
+  Running nested sampling: Cov-Interaction Joint (17 params)
+        ndim=17, nlive=200
+        ln(Z) = -1190.91 ± 0.85
+  Running nested sampling: Cov-Interaction+R_ML Joint (21 params)
+        ndim=21, nlive=200
+        ln(Z) = -1193.01 ± 0.85
+  Running nested sampling: Cov-u_amb Joint (9 params)
+        ndim=9, nlive=200
+        ln(Z) = -1304.65 ± 0.68
+  Running nested sampling: Cov-Std+u_amb Joint (17 params)
+        ndim=17, nlive=200
+        ln(Z) = -1233.02 ± 0.75
+  Running nested sampling: Cov-Int+u_amb Joint (21 params)
+        ndim=21, nlive=200
+        ln(Z) = -1170.46 ± 0.86
+  Running nested sampling: Corrected Standard Physics Joint (16 params)
+        ndim=16, nlive=200
+        ln(Z) = -1458.58 ± 0.78
+  Running nested sampling: Corrected Bursty SF Joint (21 params)
+        ndim=21, nlive=200
+        ln(Z) = -1456.55 ± 0.82
+  Running nested sampling: Corrected Varying IMF Joint (20 params)
+        ndim=20, nlive=200
+        ln(Z) = -1420.07 ± 0.79
+  Running nested sampling: Corrected AGN Feedback Joint (18 params)
+        ndim=18, nlive=200
+        ln(Z) = -1423.20 ± 0.80
+  Running nested sampling: Corrected-sSFR Standard Physics Joint (16 params)
+        ndim=16, nlive=200
+        ln(Z) = -1436.15 ± 0.81
+  Running nested sampling: Corr-Test Standard Physics (16 params)
+        ndim=16, nlive=200
+        ln(Z) = -1315.49 ± 0.79
+  Running nested sampling: Corr-Test Corrected Standard Physics (16 params)
+        ndim=16, nlive=200
+        ln(Z) = -1320.45 ± 0.82
+  Running nested sampling: Corr-Test Bursty SF (21 params)
+        ndim=21, nlive=200
+        ln(Z) = -1311.99 ± 0.74
+  Running nested sampling: Corr-Test Corrected Bursty SF (21 params)
+        ndim=21, nlive=200
+        ln(Z) = -1319.15 ± 0.80
+  Running nested sampling: Corr-Test Varying IMF (20 params)
+        ndim=20, nlive=200
+        ln(Z) = -1293.91 ± 0.80
+  Running nested sampling: Corr-Test Corrected Varying IMF (20 params)
+        ndim=20, nlive=200
+        ln(Z) = -1284.89 ± 0.83
+  Running nested sampling: Corr-Test AGN Feedback (18 params)
+        ndim=18, nlive=200
+        ln(Z) = -1290.10 ± 0.79
+  Running nested sampling: Corr-Test Corrected AGN Feedback (18 params)
+        ndim=18, nlive=200
+        ln(Z) = -1291.85 ± 0.81
+  Running nested sampling: TEP Conv (conv 1/3)
+        ndim=12, nlive=200
+        ln(Z) = -1342.83 ± 0.73
+  Running nested sampling: TEP Conv (conv 2/3)
+        ndim=12, nlive=200
+        ln(Z) = -1342.87 ± 0.73
+  Running nested sampling: TEP Conv (conv 3/3)
+        ndim=12, nlive=200
+        ln(Z) = -1343.55 ± 0.77
+  Running nested sampling: Mz Conv (conv 1/3)
+        ndim=20, nlive=200
+        ln(Z) = -1310.54 ± 0.80
+  Running nested sampling: Mz Conv (conv 2/3)
+        ndim=20, nlive=200
+        ln(Z) = -1311.23 ± 0.84
+  Running nested sampling: Mz Conv (conv 3/3)
+        ndim=20, nlive=200
+        ln(Z) = -1311.23 ± 0.73
+  Running nested sampling: Quadratic Wide-Prior (28 params)
+        ndim=28, nlive=200
+        ln(Z) = -1401.03 ± 0.86
+  Running nested sampling: Mz-Interaction Wide-Prior (20 params)
+        ndim=20, nlive=200
+        ln(Z) = -1305.22 ± 0.78
+  Running nested sampling: TEP Raw-logGamma (12 params)
+        ndim=12, nlive=200
+        ln(Z) = -1342.05 ± 0.66
+  Running nested sampling: TEP Dust (5 params)
+        ndim=5, nlive=200
+        ln(Z) = -284.71 ± 0.47
+  Running nested sampling: Standard Dust (4 params)
+        ndim=4, nlive=200
+        ln(Z) = -282.37 ± 0.44
+  Running nested sampling: Varying IMF Dust (5 params)
+        ndim=5, nlive=200
+        ln(Z) = -282.91 ± 0.44
+  Running nested sampling: AGN Dust (5 params)
+        ndim=5, nlive=200
+        ln(Z) = -294.51 ± 0.44
+  Running nested sampling: Corrected Standard Dust (4 params)
+        ndim=4, nlive=200
+        ln(Z) = -281.89 ± 0.45
+  Running nested sampling: TEP dust (3 params)
+        ndim=3, nlive=200
+        ln(Z) = -329.50 ± 0.40
+  Running nested sampling: Standard dust (4 params)
+        ndim=4, nlive=200
+        ln(Z) = -342.10 ± 0.45
+  Running nested sampling: Augmented dust (5 params)
+        ndim=5, nlive=200
+        ln(Z) = -285.78 ± 0.50
+  Running nested sampling: TEP log_ssfr (3 params)
+        ndim=3, nlive=200
+        ln(Z) = -325.28 ± 0.40
+  Running nested sampling: Standard log_ssfr (4 params)
+        ndim=4, nlive=200
+        ln(Z) = -371.18 ± 0.44
+  Running nested sampling: Augmented log_ssfr (5 params)
+        ndim=5, nlive=200
+        ln(Z) = -325.26 ± 0.48
+  Running nested sampling: TEP chi2 (3 params)
+        ndim=3, nlive=200
+        ln(Z) = -325.05 ± 0.40
+  Running nested sampling: Standard chi2 (4 params)
+        ndim=4, nlive=200
+        ln(Z) = -373.01 ± 0.45
+  Running nested sampling: Augmented chi2 (5 params)
+        ndim=5, nlive=200
+        ln(Z) = -327.55 ± 0.49
+  Running nested sampling: TEP met (3 params)
+        ndim=3, nlive=200
+        ln(Z) = -363.92 ± 0.40
+  Running nested sampling: Standard met (4 params)
+        ndim=4, nlive=200
+        ln(Z) = -374.19 ± 0.44
+  Running nested sampling: Augmented met (5 params)
+        ndim=5, nlive=200
+        ln(Z) = -368.22 ± 0.48
+  Running nested sampling: Physical TEP (9 params)
+        ndim=9, nlive=200
+        ln(Z) = -1019.25 ± 0.64
+  Running nested sampling: Physical Standard (12 params)
+        ndim=12, nlive=200
+        ln(Z) = -1086.94 ± 0.69
+  Running nested sampling: Physical Cov-TEP (7 params)
+        ndim=7, nlive=200
+        ln(Z) = -1006.51 ± 0.58
+  Running nested sampling: Physical Cov-Standard (10 params)
+        ndim=10, nlive=200
+        ln(Z) = -1035.62 ± 0.63
+  Running nested sampling: Physical Cov-Standard Raw (10 params)
+        ndim=10, nlive=200
+        ln(Z) = -981.10 ± 0.67
+  Running nested sampling: Conventional Residual TEP (12 params)
+        ndim=12, nlive=200
+        ln(Z) = -1466.92 ± 0.75
+  Running nested sampling: Conventional Residual Null (8 params)
+        ndim=8, nlive=200
+        ln(Z) = -1472.00 ± 0.60
+  Running nested sampling: Residual TEP Joint (12 params)
+        ndim=12, nlive=200
+        ln(Z) = -1322.95 ± 0.74
+  Running nested sampling: Residual Null (8 params)
+        ndim=8, nlive=200
+        ln(Z) = -1472.06 ± 0.59
+  Running nested sampling: Residual Constrained AGN (10 params)
+        ndim=10, nlive=200
+        ln(Z) = -1414.93 ± 0.64
+  Running nested sampling: Corrected Residual TEP (12 params)
+        ndim=12, nlive=200
+        ln(Z) = -1323.16 ± 0.72
+  Running nested sampling: Corrected Residual Null (8 params)
+        ndim=8, nlive=200
+        ln(Z) = -1472.13 ± 0.61
+Results saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_176_nested_bayesian_evidence.json

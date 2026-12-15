@@ -1,15 +1,15 @@
-[13:26:10] INFO    ═══ STEP 092: Mass-matched confirmation
-[13:26:10] INFO        Surveys loaded: ['UNCOVER', 'CEERS', 'COSMOS-Web']
-[13:26:10] INFO        Config: z_min=8.0, mass_bin=0.25 dex, min_bin_n=20
-[13:26:10] INFO    
-[13:26:10] INFO          UNCOVER (dust_positive_only): N=254, partial_residual_ρ=0.062
-[13:26:10] INFO          CEERS (dust_positive_only): N=82, partial_residual_ρ=-0.124
-[13:26:10] INFO          COSMOS-Web (dust_positive_only): N=918, partial_residual_ρ=0.066
-[13:26:11] INFO          Combined (dust_positive_only): N=1254, partial_residual_ρ=0.163
-[13:26:11] INFO    
-[13:26:11] INFO          UNCOVER (all_dust): N=254, partial_residual_ρ=0.062
-[13:26:11] INFO          CEERS (all_dust): N=82, partial_residual_ρ=-0.124
-[13:26:11] INFO          COSMOS-Web (all_dust): N=2606, partial_residual_ρ=0.555
-[13:26:11] INFO          Combined (all_dust): N=2942, partial_residual_ρ=0.473
-[13:26:11] INFO    
-[13:26:11] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_092_mass_matched_confirmation.json
+[21:54:11] INFO    ═══ STEP 092: Mass-matched confirmation
+[21:54:11] INFO        Surveys loaded: ['UNCOVER', 'CEERS', 'COSMOS-Web']
+[21:54:11] INFO        Config: z_min=8.0, mass_bin=0.25 dex, min_bin_n=20
+[21:54:11] INFO    
+[21:54:11] INFO          UNCOVER (dust_positive_only): N=254, partial_residual_ρ=0.062
+[21:54:11] INFO          CEERS (dust_positive_only): N=118, partial_residual_ρ=0.347
+[21:54:11] INFO          COSMOS-Web (dust_positive_only): N=845, partial_residual_ρ=0.147
+[21:54:11] INFO          Combined (dust_positive_only): N=1217, partial_residual_ρ=0.223
+[21:54:11] INFO    
+[21:54:11] INFO          UNCOVER (all_dust): N=254, partial_residual_ρ=0.062
+[21:54:11] INFO          CEERS (all_dust): N=211, partial_residual_ρ=0.392
+[21:54:11] INFO          COSMOS-Web (all_dust): N=2511, partial_residual_ρ=0.581
+[21:54:12] INFO          Combined (all_dust): N=2976, partial_residual_ρ=0.547
+[21:54:12] INFO    
+[21:54:12] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_092_mass_matched_confirmation.json

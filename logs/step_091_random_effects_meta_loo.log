@@ -1,17 +1,17 @@
-[13:26:09] INFO    ═══ STEP 091: Random-effects meta-analysis + LOO
-[13:26:09] INFO        Surveys loaded: ['UNCOVER', 'CEERS', 'COSMOS-Web']
-[13:26:09] INFO        Config: z_min=8.0, dust_positive_only=True
-[13:26:09] INFO    
-[13:26:10] INFO          UNCOVER: N=254, ρ=0.646, z=0.77
-[13:26:10] INFO          CEERS: N=82, ρ=0.656, z=0.79
-[13:26:10] INFO          COSMOS-Web: N=918, ρ=0.630, z=0.74
-[13:26:10] INFO    
-[13:26:10] INFO        Fixed-effects: ρ=0.635, z=26.45, p=3.891e-154
-[13:26:10] INFO        Random-effects: ρ=0.635, z=26.45, p=3.891e-154
-[13:26:10] INFO        Heterogeneity: Q=0.2, I²=0.0%, τ²=0.0000
-[13:26:10] INFO    
-[13:26:10] INFO        Leave-one-out influence:
-[13:26:10] INFO          Drop UNCOVER: ρ_random=0.632 (Δ=-0.003)
-[13:26:10] INFO          Drop CEERS: ρ_random=0.633 (Δ=-0.001)
-[13:26:10] INFO          Drop COSMOS-Web: ρ_random=0.648 (Δ=+0.013)
-[13:26:10] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_091_random_effects_meta_loo.json
+[21:54:10] INFO    ═══ STEP 091: Random-effects meta-analysis + LOO
+[21:54:10] INFO        Surveys loaded: ['UNCOVER', 'CEERS', 'COSMOS-Web']
+[21:54:10] INFO        Config: z_min=8.0, dust_positive_only=False
+[21:54:10] INFO    
+[21:54:10] INFO          UNCOVER: N=254, ρ=0.646, z=0.77
+[21:54:10] INFO          CEERS: N=211, ρ=0.560, z=0.63
+[21:54:10] INFO          COSMOS-Web: N=2511, ρ=0.740, z=0.95
+[21:54:10] INFO    
+[21:54:10] INFO        Fixed-effects: ρ=0.722, z=49.67, p=4.941e-324
+[21:54:10] INFO        Random-effects: ρ=0.659, z=7.74, p=9.858e-15
+[21:54:10] INFO        Heterogeneity: Q=25.0, I²=92.0%, τ²=0.0284
+[21:54:10] INFO    
+[21:54:10] INFO        Leave-one-out influence:
+[21:54:10] INFO          Drop UNCOVER: ρ_random=0.663 (Δ=+0.004)
+[21:54:10] INFO          Drop CEERS: ρ_random=0.701 (Δ=+0.042)
+[21:54:10] INFO          Drop COSMOS-Web: ρ_random=0.606 (Δ=-0.053)
+[21:54:10] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_091_random_effects_meta_loo.json

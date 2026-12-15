@@ -1,6 +1,6 @@
 {
   "step": "Step 138: Environmental Screening Steiger Z-Test",
-  "tep_prediction": "Group Halo Screening suppresses Gamma_t in dense environments. rho(dust, Gamma_t) should be significantly lower in overdense regions than in the field, even after controlling for stellar mass.",
+  "tep_prediction": "Group Halo Screening suppresses Gamma_t in dense environments. The dust versus log-response slope should fall in dense regions.",
   "method": "Fisher Z-test for independent correlations comparing field vs overdense Spearman rho(dust, Gamma_t). Mass-matched quintile test controls for mass confounding. Partial correlation controls for both mass and environment.",
   "full_sample": {
     "label": "Full sample (z=4-10)",
@@ -40,9 +40,19 @@
       "mean_dcl_controlled_delta_rho": 0.06078643014072601,
       "note": "A2744 is a foreground cluster (z=0.308): d_A2744 is a systematics coordinate (lensing magnification + mosaic depth), not an ambient-field coordinate for the high-z sample. If the field-vs-dense contrast flips or vanishes within fixed d_A2744 terciles, the pooled contrast is a Simpson composition effect of the radial coordinate, not an environmental detection."
     },
-    "tep_prediction": "rho_field > rho_dense (screening suppresses in dense regions)",
+    "correlation_contrast_detected": true,
+    "log_response_sd_field_dense": [
+      0.05669294364955579,
+      0.032942932201616294
+    ],
+    "slope_difference_dense_minus_field": -2.2510056516949897,
+    "slope_difference_hc3_ci_95": [
+      -3.766807307704254,
+      -0.7352039956857255
+    ],
+    "tep_prediction": "The dust versus log-response slope is smaller in dense regions.",
     "tep_confirmed": true,
-    "interpretation": "Consistent with TEP screening (delta_rho = +0.205, Z = 5.15, p = 0.0000)"
+    "interpretation": "The adjusted slope is smaller in dense regions."
   },
   "z_gt_8": {
     "label": "z > 8",
@@ -82,9 +92,19 @@
       "mean_dcl_controlled_delta_rho": 0.19675361507465874,
       "note": "A2744 is a foreground cluster (z=0.308): d_A2744 is a systematics coordinate (lensing magnification + mosaic depth), not an ambient-field coordinate for the high-z sample. If the field-vs-dense contrast flips or vanishes within fixed d_A2744 terciles, the pooled contrast is a Simpson composition effect of the radial coordinate, not an environmental detection."
     },
-    "tep_prediction": "rho_field > rho_dense (screening suppresses in dense regions)",
-    "tep_confirmed": true,
-    "interpretation": "Consistent with TEP screening (delta_rho = +0.227, Z = 2.85, p = 0.0044)"
+    "correlation_contrast_detected": true,
+    "log_response_sd_field_dense": [
+      0.13473982268083523,
+      0.022776745890354146
+    ],
+    "slope_difference_dense_minus_field": -3.0313316876073726,
+    "slope_difference_hc3_ci_95": [
+      -23.960782718972915,
+      17.898119343758168
+    ],
+    "tep_prediction": "The dust versus log-response slope is smaller in dense regions.",
+    "tep_confirmed": false,
+    "interpretation": "The adjusted slope contrast does not establish attenuation in dense regions."
   },
   "z_6_8": {
     "label": "z = 6-8",
@@ -124,9 +144,19 @@
       "mean_dcl_controlled_delta_rho": -0.027772353853610415,
       "note": "A2744 is a foreground cluster (z=0.308): d_A2744 is a systematics coordinate (lensing magnification + mosaic depth), not an ambient-field coordinate for the high-z sample. If the field-vs-dense contrast flips or vanishes within fixed d_A2744 terciles, the pooled contrast is a Simpson composition effect of the radial coordinate, not an environmental detection."
     },
-    "tep_prediction": "rho_field > rho_dense (screening suppresses in dense regions)",
-    "tep_confirmed": true,
-    "interpretation": "Consistent with TEP screening (delta_rho = +0.355, Z = 4.32, p = 0.0000)"
+    "correlation_contrast_detected": true,
+    "log_response_sd_field_dense": [
+      0.040279537815104675,
+      0.016256676962975235
+    ],
+    "slope_difference_dense_minus_field": -0.9869498927609208,
+    "slope_difference_hc3_ci_95": [
+      -5.748949930718794,
+      3.775050145196953
+    ],
+    "tep_prediction": "The dust versus log-response slope is smaller in dense regions.",
+    "tep_confirmed": false,
+    "interpretation": "The adjusted slope contrast does not establish attenuation in dense regions."
   },
   "z_4_6": {
     "label": "z = 4-6 (control)",
@@ -166,14 +196,24 @@
       "mean_dcl_controlled_delta_rho": -0.18574688600896158,
       "note": "A2744 is a foreground cluster (z=0.308): d_A2744 is a systematics coordinate (lensing magnification + mosaic depth), not an ambient-field coordinate for the high-z sample. If the field-vs-dense contrast flips or vanishes within fixed d_A2744 terciles, the pooled contrast is a Simpson composition effect of the radial coordinate, not an environmental detection."
     },
-    "tep_prediction": "rho_field > rho_dense (screening suppresses in dense regions)",
+    "correlation_contrast_detected": false,
+    "log_response_sd_field_dense": [
+      0.024654448945053756,
+      0.02962933808859886
+    ],
+    "slope_difference_dense_minus_field": -0.6936448439057967,
+    "slope_difference_hc3_ci_95": [
+      -2.7738897981528674,
+      1.386600110341274
+    ],
+    "tep_prediction": "The dust versus log-response slope is smaller in dense regions.",
     "tep_confirmed": false,
-    "interpretation": "Inconclusive or inconsistent (delta_rho = -0.075, Z = -1.39, p = 0.1660)"
+    "interpretation": "The adjusted slope contrast does not establish attenuation in dense regions."
   },
   "summary": {
     "n_tests": 4,
-    "n_tep_confirmed": 3,
-    "fraction_confirmed": 0.75,
+    "n_tep_confirmed": 1,
+    "fraction_confirmed": 0.25,
     "primary_result": {
       "label": "z > 8",
       "n_total": 254,
@@ -212,10 +252,20 @@
         "mean_dcl_controlled_delta_rho": 0.19675361507465874,
         "note": "A2744 is a foreground cluster (z=0.308): d_A2744 is a systematics coordinate (lensing magnification + mosaic depth), not an ambient-field coordinate for the high-z sample. If the field-vs-dense contrast flips or vanishes within fixed d_A2744 terciles, the pooled contrast is a Simpson composition effect of the radial coordinate, not an environmental detection."
       },
-      "tep_prediction": "rho_field > rho_dense (screening suppresses in dense regions)",
-      "tep_confirmed": true,
-      "interpretation": "Consistent with TEP screening (delta_rho = +0.227, Z = 2.85, p = 0.0044)"
+      "correlation_contrast_detected": true,
+      "log_response_sd_field_dense": [
+        0.13473982268083523,
+        0.022776745890354146
+      ],
+      "slope_difference_dense_minus_field": -3.0313316876073726,
+      "slope_difference_hc3_ci_95": [
+        -23.960782718972915,
+        17.898119343758168
+      ],
+      "tep_prediction": "The dust versus log-response slope is smaller in dense regions.",
+      "tep_confirmed": false,
+      "interpretation": "The adjusted slope contrast does not establish attenuation in dense regions."
     },
-    "conclusion": "3/4 redshift bins show the predicted environmental screening pattern (rho_field > rho_dense). Primary test (z > 8): delta_rho = 0.227, Z = 2.85, p = 0.0044."
+    "conclusion": "1/4 redshift bins show the predicted environmental slope attenuation in the adjusted fit. Primary test (z > 8): delta_rho = 0.227, Z = 2.85, p = 0.0044."
   }
 }

@@ -3,7 +3,7 @@
   "name": "kinematic_decisive_test",
   "status": "SUCCESS",
   "assessment": "kinematic_support_with_small_sample_caveat",
-  "federated_assessment": "primary_direct_kinematic_support_with_two_auxiliary_direct_branch_alignments",
+  "federated_assessment": "primary_direct_kinematic_support_only",
   "n_galaxies": 15,
   "source": "Slob et al. 2025 SUSPENSE (JWST NIRSpec)",
   "methodology": {
@@ -37,21 +37,29 @@
     "p_log_mdyn_age": 0.0032135982222336362,
     "rho_gamma_dyn_age": 0.5678571428571427,
     "p_gamma_dyn_age": 0.02722835670886186,
-    "rho_tep_age": 0.7178571428571427,
-    "p_tep_age": 0.0025811653082188552,
+    "rho_cosmic_time_age": 0.8203756627046468,
+    "p_cosmic_time_age": 0.00017940728782807957,
+    "rho_tep_age": 0.8678571428571429,
+    "rho_tep_minus_cosmic_time_age_bootstrap_95_ci": [
+      -0.2546987519914476,
+      0.3912269374132795
+    ],
+    "partial_rho_log_mdyn_age_given_mstar_z": 0.6241190426024142,
+    "p_partial_log_mdyn_age_given_mstar_z": 0.02261499057548387,
+    "p_tep_age": 2.7518063955129248e-05,
     "rho_mstar_gamma_dyn": 0.7024131491131288,
     "p_mstar_gamma_dyn": 0.0035012993476686467,
     "partial_rho_gamma_dyn_age_given_z": 0.6899778369865631,
-    "p_partial_gamma_dyn_age_given_z": 0.004417638210483821,
+    "p_partial_gamma_dyn_age_given_z": 0.006316250947557117,
     "n_partial_gamma_dyn_age_given_z": 15,
     "partial_rho_mstar_age_given_z": 0.4927949054177815,
-    "p_partial_mstar_age_given_z": 0.06198902860308265,
+    "p_partial_mstar_age_given_z": 0.07339555047874612,
     "n_partial_mstar_age_given_z": 15,
     "partial_rho_gamma_dyn_age_given_mstar_z": 0.5556053163584184,
-    "p_partial_gamma_dyn_age_given_mstar_z": 0.03152682657858582,
+    "p_partial_gamma_dyn_age_given_mstar_z": 0.04867937880859944,
     "n_partial_gamma_dyn_age_given_mstar_z": 15,
     "partial_rho_mstar_age_given_gamma_dyn_z": 0.03115428273708236,
-    "p_partial_mstar_age_given_gamma_dyn_z": 0.9122366095761513,
+    "p_partial_mstar_age_given_gamma_dyn_z": 0.9195242194580865,
     "n_partial_mstar_age_given_gamma_dyn_z": 15,
     "delta_partial_rho_gamma_minus_mstar_given_z": 0.19718293156878164,
     "delta_partial_rho_gamma_minus_mstar_given_competitor_z": 0.524451033621336,
@@ -95,6 +103,16 @@
     }
   },
   "robustness": {
+    "exclude_source_flagged_poor_kinematic_fits": {
+      "excluded_ids": [
+        "SUSPENSE-129197",
+        "SUSPENSE-130647"
+      ],
+      "n": 13,
+      "rho_direct_given_mstar_z": 0.46884689921245054,
+      "p_direct_given_mstar_z": 0.14575713192290857,
+      "rho_raw_mdyn_given_mstar_z": 0.5251145249509317
+    },
     "published_uncertainty_coverage": {
       "n_with_log_mdyn_uncertainty": 15,
       "n_with_log_mstar_uncertainty": 15,
@@ -110,7 +128,7 @@
           0.7859616890620311
         ],
         "support_fraction_positive": 1.0,
-        "support_fraction_p_lt_0_05": 0.7725
+        "support_fraction_p_lt_0_05": 0.7315
       },
       "partial_mstar_age_given_z": {
         "median": 0.4111595798572775,
@@ -119,7 +137,7 @@
           0.5286618649642789
         ],
         "support_fraction_positive": 1.0,
-        "support_fraction_p_lt_0_05": 0.052
+        "support_fraction_p_lt_0_05": 0.0225
       },
       "partial_gamma_dyn_age_given_mstar_z": {
         "median": 0.5012374348561942,
@@ -128,7 +146,7 @@
           0.7455121092964085
         ],
         "support_fraction_positive": 0.997,
-        "support_fraction_p_lt_0_05": 0.472
+        "support_fraction_p_lt_0_05": 0.3705
       },
       "partial_mstar_age_given_gamma_dyn_z": {
         "median": -0.008790201054951947,
@@ -137,7 +155,7 @@
           0.2852162375279263
         ],
         "support_fraction_positive": 0.4815,
-        "support_fraction_p_lt_0_05": 0.0015
+        "support_fraction_p_lt_0_05": 0.0
       },
       "delta_partial_rho_gamma_minus_mstar_given_z": {
         "median": 0.20372486453665178,
@@ -162,25 +180,25 @@
       "offset_1.0_dex": {
         "mdyn_to_mhalo_offset_dex": 1.0,
         "partial_rho_gamma_dyn_age_given_z": 0.7171891917825467,
-        "p_partial_gamma_dyn_age_given_z": 0.0026164579551548432,
+        "p_partial_gamma_dyn_age_given_z": 0.003887495322870858,
         "partial_rho_gamma_dyn_age_given_mstar_z": 0.5991508776763883,
-        "p_partial_gamma_dyn_age_given_mstar_z": 0.018256830154333874,
+        "p_partial_gamma_dyn_age_given_mstar_z": 0.030466674609172427,
         "delta_partial_rho_gamma_minus_mstar_given_z": 0.22439428636476522
       },
       "offset_1.5_dex": {
         "mdyn_to_mhalo_offset_dex": 1.5,
         "partial_rho_gamma_dyn_age_given_z": 0.6899778369865631,
-        "p_partial_gamma_dyn_age_given_z": 0.004417638210483821,
+        "p_partial_gamma_dyn_age_given_z": 0.006316250947557117,
         "partial_rho_gamma_dyn_age_given_mstar_z": 0.5556053163584184,
-        "p_partial_gamma_dyn_age_given_mstar_z": 0.03152682657858582,
+        "p_partial_gamma_dyn_age_given_mstar_z": 0.04867937880859944,
         "delta_partial_rho_gamma_minus_mstar_given_z": 0.19718293156878164
       },
       "offset_2.0_dex": {
         "mdyn_to_mhalo_offset_dex": 2.0,
         "partial_rho_gamma_dyn_age_given_z": 0.7107592086190315,
-        "p_partial_gamma_dyn_age_given_z": 0.0029763484811769912,
+        "p_partial_gamma_dyn_age_given_z": 0.004380512695166245,
         "partial_rho_gamma_dyn_age_given_mstar_z": 0.5887629788461599,
-        "p_partial_gamma_dyn_age_given_mstar_z": 0.020935956415779243,
+        "p_partial_gamma_dyn_age_given_mstar_z": 0.034260722253558515,
         "delta_partial_rho_gamma_minus_mstar_given_z": 0.21796430320125004
       }
     },
@@ -207,7 +225,7 @@
           0.5991508776763883
         ],
         "fraction_positive": 1.0,
-        "fraction_p_lt_0_05": 1.0
+        "fraction_p_lt_0_05": 0.902
       },
       "delta_rho_gamma_minus_mstar": {
         "median": 0.524451033621336,
@@ -228,30 +246,28 @@
         "Object-level M*/Mdyn anomaly resolution",
         "DJA sigma-Balmer pilot",
         "Same-regime literature kinematic sample",
-        "Sigma-based kinematic expansion (N=75, z=1.2-7.6)"
+        "Sigma-based kinematic expansion (N=85, z=1.2-7.6)"
       ],
       "counted_branch_labels": [
-        "SUSPENSE spectral-age decoupling",
-        "Object-level M*/Mdyn anomaly resolution",
-        "Sigma-based kinematic expansion (N=75, z=1.2-7.6)"
+        "SUSPENSE spectral-age decoupling"
       ],
       "contextual_branch_labels": [
+        "Object-level M*/Mdyn anomaly resolution",
         "DJA sigma-Balmer pilot",
-        "Same-regime literature kinematic sample"
+        "Same-regime literature kinematic sample",
+        "Sigma-based kinematic expansion (N=85, z=1.2-7.6)"
       ],
       "supportive_branch_labels": [
-        "SUSPENSE spectral-age decoupling",
-        "Object-level M*/Mdyn anomaly resolution",
-        "Sigma-based kinematic expansion (N=75, z=1.2-7.6)"
+        "SUSPENSE spectral-age decoupling"
       ],
       "n_available_branches": 5,
-      "n_counted_branches": 3,
-      "n_contextual_branches": 2,
-      "n_supportive_branches": 3,
-      "all_available_branches_supportive": true,
+      "n_counted_branches": 1,
+      "n_contextual_branches": 4,
+      "n_supportive_branches": 1,
+      "all_available_branches_supportive": false,
       "all_counted_branches_supportive": true,
-      "federated_assessment": "primary_direct_kinematic_support_with_two_auxiliary_direct_branch_alignments",
-      "caveat": "Only the SUSPENSE branch is a direct age-based predictor-comparison test. The object-level M*/Mdyn branch strengthens the broader direct kinematic package, but it remains auxiliary because it uses a different observable. The DJA sigma-Balmer pilot is surfaced as contextual pilot evidence rather than counted supportive evidence because the current supportive subset is very small and relies entirely on fallback spectral-resolution handling. The same-regime literature sample is surfaced as contextual direct-regime coverage and is not counted as a TEP sign-test branch. The sigma-based kinematic expansion branch uses a sigma-only Gamma_t (zero SED dependence) on a combined N=75 sample to break the mass-proxy circularity."
+      "federated_assessment": "primary_direct_kinematic_support_only",
+      "caveat": "Only the SUSPENSE branch is a direct age-based predictor-comparison test. The M*/Mdyn closure calculation uses a stellar-mass-derived response and is contextual. The DJA sigma-Balmer pilot is surfaced as contextual pilot evidence rather than counted supportive evidence because the current supportive subset is very small and relies entirely on fallback spectral-resolution handling. The same-regime literature sample is surfaced as contextual direct-regime coverage and is not counted as a TEP sign-test branch. Step 171 reuses the SUSPENSE and object-level mass samples. Its different outcome provides a contextual comparison with shared galaxies."
     },
     "branches": {
       "suspense_spectral_age_decoupling": {
@@ -279,7 +295,7 @@
               0.7859616890620311
             ],
             "support_fraction_positive": 1.0,
-            "support_fraction_p_lt_0_05": 0.7725
+            "support_fraction_p_lt_0_05": 0.7315
           },
           "partial_mstar_age_given_z": {
             "median": 0.4111595798572775,
@@ -288,7 +304,7 @@
               0.5286618649642789
             ],
             "support_fraction_positive": 1.0,
-            "support_fraction_p_lt_0_05": 0.052
+            "support_fraction_p_lt_0_05": 0.0225
           },
           "partial_gamma_dyn_age_given_mstar_z": {
             "median": 0.5012374348561942,
@@ -297,7 +313,7 @@
               0.7455121092964085
             ],
             "support_fraction_positive": 0.997,
-            "support_fraction_p_lt_0_05": 0.472
+            "support_fraction_p_lt_0_05": 0.3705
           },
           "partial_mstar_age_given_gamma_dyn_z": {
             "median": -0.008790201054951947,
@@ -306,7 +322,7 @@
               0.2852162375279263
             ],
             "support_fraction_positive": 0.4815,
-            "support_fraction_p_lt_0_05": 0.0015
+            "support_fraction_p_lt_0_05": 0.0
           },
           "delta_partial_rho_gamma_minus_mstar_given_z": {
             "median": 0.20372486453665178,
@@ -335,16 +351,16 @@
           "rho_mass_direct": 0.7024131491131288,
           "p_mass_direct": 0.0035012993476686467,
           "partial_rho_direct_outcome_given_z": 0.6899778369865631,
-          "p_partial_direct_outcome_given_z": 0.004417638210483821,
+          "p_partial_direct_outcome_given_z": 0.006316250947557117,
           "n_partial_direct_outcome_given_z": 15,
           "partial_rho_mass_outcome_given_z": 0.4927949054177815,
-          "p_partial_mass_outcome_given_z": 0.06198902860308265,
+          "p_partial_mass_outcome_given_z": 0.07339555047874612,
           "n_partial_mass_outcome_given_z": 15,
           "partial_rho_direct_outcome_given_mass_z": 0.5556053163584184,
-          "p_partial_direct_outcome_given_mass_z": 0.03152682657858582,
+          "p_partial_direct_outcome_given_mass_z": 0.04867937880859944,
           "n_partial_direct_outcome_given_mass_z": 15,
           "partial_rho_mass_outcome_given_direct_z": 0.03115428273708236,
-          "p_partial_mass_outcome_given_direct_z": 0.9122366095761513,
+          "p_partial_mass_outcome_given_direct_z": 0.9195242194580865,
           "n_partial_mass_outcome_given_direct_z": 15,
           "delta_partial_rho_direct_minus_mass_given_z": 0.19718293156878164,
           "delta_partial_rho_direct_minus_mass_given_competitor_z": 0.524451033621336,
@@ -394,6 +410,7 @@
         "source": "Esdaile et al. 2021 massive quiescent kinematics (z=3.2-3.7)",
         "assessment": "supportive_object_level_mass_resolution",
         "supportive": true,
+        "counts_toward_supportive_tally": false,
         "analysis_class": "real_data_direct_object_level_kinematics",
         "n_objects_total": 5,
         "n_objects_exact_mdyn": 4,
@@ -403,8 +420,8 @@
         "resolution_fraction_among_anomalous": 0.6666666666666666,
         "mean_excess_metrics_basis": "exact_mdyn_rows_only",
         "upper_limit_summary": {
-          "mean_observed_excess_lower_bound_dex": -0.018482999999999805,
-          "mean_corrected_excess_lower_bound_dex": -0.3218166721444664,
+          "mean_observed_excess_lower_bound_dex": -0.2615210000000001,
+          "mean_corrected_excess_lower_bound_dex": -0.5648546721444667,
           "n_objects": 1
         },
         "beta_bootstrap_summary": {
@@ -523,17 +540,17 @@
         "counts_toward_supportive_tally": false,
         "analysis_role": "contextual_same_regime_direct_kinematics",
         "n_objects_total": 55,
-        "n_objects_exact_mdyn": 36,
-        "n_objects_upper_limit_only": 19,
+        "n_objects_exact_mdyn": 50,
+        "n_objects_upper_limit_only": 5,
         "z_min": 4.02,
         "z_max": 7.61,
         "median_z": 5.0191,
         "median_log_Mstar_obs": 9.17,
-        "median_log_Mdyn_exact": 9.935,
-        "mean_exact_log_Mdyn_minus_Mstar_dex": 0.9672222222222222,
-        "median_exact_log_Mdyn_minus_Mstar_dex": 1.0,
-        "n_exact_mdyn_gt_mstar": 33,
-        "fraction_exact_mdyn_gt_mstar": 0.9166666666666666,
+        "median_log_Mdyn_exact": 9.85,
+        "mean_exact_log_Mdyn_minus_Mstar_dex": 0.8652,
+        "median_exact_log_Mdyn_minus_Mstar_dex": 0.9400000000000004,
+        "n_exact_mdyn_gt_mstar": 44,
+        "fraction_exact_mdyn_gt_mstar": 0.88,
         "source_breakdown": {
           "Danhaive et al. 2025": 33,
           "Saldana-Lopez et al. 2025": 16,
@@ -850,6 +867,22 @@
             "v_over_sigma0_upper": false
           },
           {
+            "object_id": "191250",
+            "z": 5.39,
+            "log_Mstar_obs": 10.17,
+            "log_Mdyn": 10.8,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 39.0,
+            "sfr10": null,
+            "log_SFR": 1.69,
+            "re_kpc": 2.45,
+            "v_over_sigma0": 13.9,
+            "v_over_sigma0_upper": false
+          },
+          {
             "object_id": "1002222",
             "z": 5.29,
             "log_Mstar_obs": 9.47,
@@ -962,6 +995,38 @@
             "v_over_sigma0_upper": false
           },
           {
+            "object_id": "1087148",
+            "z": 4.38,
+            "log_Mstar_obs": 8.24,
+            "log_Mdyn": 9.82,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 63.0,
+            "sfr10": null,
+            "log_SFR": 0.61,
+            "re_kpc": 1.05,
+            "v_over_sigma0": 2.4,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1015956",
+            "z": 4.02,
+            "log_Mstar_obs": 9.54,
+            "log_Mdyn": 9.08,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 32.0,
+            "sfr10": null,
+            "log_SFR": 0.84,
+            "re_kpc": 1.4,
+            "v_over_sigma0": 1.7,
+            "v_over_sigma0_upper": false
+          },
+          {
             "object_id": "1085659",
             "z": 4.06,
             "log_Mstar_obs": 10.17,
@@ -991,6 +1056,22 @@
             "log_SFR": 0.96,
             "re_kpc": 1.12,
             "v_over_sigma0": 0.6,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1065488",
+            "z": 4.15,
+            "log_Mstar_obs": 8.01,
+            "log_Mdyn": 9.94,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 68.0,
+            "sfr10": null,
+            "log_SFR": 0.75,
+            "re_kpc": 1.1,
+            "v_over_sigma0": 2.1,
             "v_over_sigma0_upper": false
           },
           {
@@ -1042,6 +1123,38 @@
             "v_over_sigma0_upper": false
           },
           {
+            "object_id": "1091580",
+            "z": 4.8,
+            "log_Mstar_obs": 8.09,
+            "log_Mdyn": 9.45,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 56.0,
+            "sfr10": null,
+            "log_SFR": 0.61,
+            "re_kpc": 0.88,
+            "v_over_sigma0": 1.0,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1086992",
+            "z": 4.04,
+            "log_Mstar_obs": 9.37,
+            "log_Mdyn": 9.84,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 28.0,
+            "sfr10": null,
+            "log_SFR": 1.12,
+            "re_kpc": 3.42,
+            "v_over_sigma0": 4.7,
+            "v_over_sigma0_upper": false
+          },
+          {
             "object_id": "1090054",
             "z": 4.82,
             "log_Mstar_obs": 9.62,
@@ -1055,6 +1168,22 @@
             "log_SFR": 1.07,
             "re_kpc": 1.27,
             "v_over_sigma0": 3.4,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1014130",
+            "z": 4.38,
+            "log_Mstar_obs": 8.49,
+            "log_Mdyn": 9.78,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 61.0,
+            "sfr10": null,
+            "log_SFR": 0.67,
+            "re_kpc": 1.32,
+            "v_over_sigma0": 1.9,
             "v_over_sigma0_upper": false
           },
           {
@@ -1074,6 +1203,86 @@
             "v_over_sigma0_upper": false
           },
           {
+            "object_id": "1091153",
+            "z": 4.07,
+            "log_Mstar_obs": 10.37,
+            "log_Mdyn": 10.3,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 98.0,
+            "sfr10": null,
+            "log_SFR": 1.99,
+            "re_kpc": 1.85,
+            "v_over_sigma0": 1.4,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1079264",
+            "z": 4.05,
+            "log_Mstar_obs": 8.73,
+            "log_Mdyn": 9.24,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 32.0,
+            "sfr10": null,
+            "log_SFR": 1.17,
+            "re_kpc": 2.24,
+            "v_over_sigma0": 1.6,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1086406",
+            "z": 4.41,
+            "log_Mstar_obs": 9.46,
+            "log_Mdyn": 9.48,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 27.0,
+            "sfr10": null,
+            "log_SFR": 1.0,
+            "re_kpc": 0.91,
+            "v_over_sigma0": 6.3,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1028072",
+            "z": 4.4,
+            "log_Mstar_obs": 9.17,
+            "log_Mdyn": 9.76,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 39.0,
+            "sfr10": null,
+            "log_SFR": 0.62,
+            "re_kpc": 1.66,
+            "v_over_sigma0": 3.7,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1090742",
+            "z": 4.62,
+            "log_Mstar_obs": 9.37,
+            "log_Mdyn": 9.61,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 37.0,
+            "sfr10": null,
+            "log_SFR": 0.72,
+            "re_kpc": 1.34,
+            "v_over_sigma0": 3.7,
+            "v_over_sigma0_upper": false
+          },
+          {
             "object_id": "1091236",
             "z": 4.17,
             "log_Mstar_obs": 9.34,
@@ -1090,6 +1299,22 @@
             "v_over_sigma0_upper": false
           },
           {
+            "object_id": "1009935",
+            "z": 4.89,
+            "log_Mstar_obs": 9.65,
+            "log_Mdyn": 8.99,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 29.0,
+            "sfr10": null,
+            "log_SFR": 0.88,
+            "re_kpc": 1.02,
+            "v_over_sigma0": 2.1,
+            "v_over_sigma0_upper": false
+          },
+          {
             "object_id": "1085494",
             "z": 4.06,
             "log_Mstar_obs": 8.9,
@@ -1103,6 +1328,22 @@
             "log_SFR": 1.04,
             "re_kpc": 1.06,
             "v_over_sigma0": 1.6,
+            "v_over_sigma0_upper": false
+          },
+          {
+            "object_id": "1008197",
+            "z": 4.4,
+            "log_Mstar_obs": 8.76,
+            "log_Mdyn": 9.77,
+            "sigma_kms": null,
+            "source": "Danhaive et al. 2025",
+            "sample_group": "danhaive_2025_gold",
+            "log_Mdyn_upper": null,
+            "sigma_kms_upper": 44.0,
+            "sfr10": null,
+            "log_SFR": 0.55,
+            "re_kpc": 1.11,
+            "v_over_sigma0": 3.9,
             "v_over_sigma0_upper": false
           },
           {
@@ -1200,272 +1441,1925 @@
             "re_kpc": null,
             "v_over_sigma0": null,
             "v_over_sigma0_upper": null
-          },
-          {
-            "object_id": "191250",
-            "z": 5.39,
-            "log_Mstar_obs": 10.17,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 10.8,
-            "sigma_kms_upper": 39.0,
-            "sfr10": null,
-            "log_SFR": 1.69,
-            "re_kpc": 2.45,
-            "v_over_sigma0": 13.9,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1087148",
-            "z": 4.38,
-            "log_Mstar_obs": 8.24,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.82,
-            "sigma_kms_upper": 63.0,
-            "sfr10": null,
-            "log_SFR": 0.61,
-            "re_kpc": 1.05,
-            "v_over_sigma0": 2.4,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1015956",
-            "z": 4.02,
-            "log_Mstar_obs": 9.54,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.08,
-            "sigma_kms_upper": 32.0,
-            "sfr10": null,
-            "log_SFR": 0.84,
-            "re_kpc": 1.4,
-            "v_over_sigma0": 1.7,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1065488",
-            "z": 4.15,
-            "log_Mstar_obs": 8.01,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.94,
-            "sigma_kms_upper": 68.0,
-            "sfr10": null,
-            "log_SFR": 0.75,
-            "re_kpc": 1.1,
-            "v_over_sigma0": 2.1,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1091580",
-            "z": 4.8,
-            "log_Mstar_obs": 8.09,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.45,
-            "sigma_kms_upper": 56.0,
-            "sfr10": null,
-            "log_SFR": 0.61,
-            "re_kpc": 0.88,
-            "v_over_sigma0": 1.0,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1086992",
-            "z": 4.04,
-            "log_Mstar_obs": 9.37,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.84,
-            "sigma_kms_upper": 28.0,
-            "sfr10": null,
-            "log_SFR": 1.12,
-            "re_kpc": 3.42,
-            "v_over_sigma0": 4.7,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1014130",
-            "z": 4.38,
-            "log_Mstar_obs": 8.49,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.78,
-            "sigma_kms_upper": 61.0,
-            "sfr10": null,
-            "log_SFR": 0.67,
-            "re_kpc": 1.32,
-            "v_over_sigma0": 1.9,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1091153",
-            "z": 4.07,
-            "log_Mstar_obs": 10.37,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 10.3,
-            "sigma_kms_upper": 98.0,
-            "sfr10": null,
-            "log_SFR": 1.99,
-            "re_kpc": 1.85,
-            "v_over_sigma0": 1.4,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1079264",
-            "z": 4.05,
-            "log_Mstar_obs": 8.73,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.24,
-            "sigma_kms_upper": 32.0,
-            "sfr10": null,
-            "log_SFR": 1.17,
-            "re_kpc": 2.24,
-            "v_over_sigma0": 1.6,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1086406",
-            "z": 4.41,
-            "log_Mstar_obs": 9.46,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.48,
-            "sigma_kms_upper": 27.0,
-            "sfr10": null,
-            "log_SFR": 1.0,
-            "re_kpc": 0.91,
-            "v_over_sigma0": 6.3,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1028072",
-            "z": 4.4,
-            "log_Mstar_obs": 9.17,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.76,
-            "sigma_kms_upper": 39.0,
-            "sfr10": null,
-            "log_SFR": 0.62,
-            "re_kpc": 1.66,
-            "v_over_sigma0": 3.7,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1090742",
-            "z": 4.62,
-            "log_Mstar_obs": 9.37,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.61,
-            "sigma_kms_upper": 37.0,
-            "sfr10": null,
-            "log_SFR": 0.72,
-            "re_kpc": 1.34,
-            "v_over_sigma0": 3.7,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1009935",
-            "z": 4.89,
-            "log_Mstar_obs": 9.65,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 8.99,
-            "sigma_kms_upper": 29.0,
-            "sfr10": null,
-            "log_SFR": 0.88,
-            "re_kpc": 1.02,
-            "v_over_sigma0": 2.1,
-            "v_over_sigma0_upper": false
-          },
-          {
-            "object_id": "1008197",
-            "z": 4.4,
-            "log_Mstar_obs": 8.76,
-            "log_Mdyn": null,
-            "sigma_kms": null,
-            "source": "Danhaive et al. 2025",
-            "sample_group": "danhaive_2025_gold",
-            "log_Mdyn_upper": 9.77,
-            "sigma_kms_upper": 44.0,
-            "sfr10": null,
-            "log_SFR": 0.55,
-            "re_kpc": 1.11,
-            "v_over_sigma0": 3.9,
-            "v_over_sigma0_upper": false
           }
         ],
         "methodology_note": "Contextual same-regime mass-independent object-level kinematic sample at z>4; surfaced for direct-regime coverage, but not counted as a TEP sign-test branch because it is dominated by low-mass star-forming systems with Mdyn greater than or comparable to Mstar."
       },
       "sigma_kinematic_expansion": {
-        "label": "Sigma-based kinematic expansion (N=75, z=1.2-7.6)",
+        "label": "Sigma-based kinematic expansion (N=85, z=1.2-7.6)",
         "branch_type": "auxiliary_sigma_expansion_mass_circularity_breaker",
-        "source": "Combined SUSPENSE + Esdaile+21 + Tanaka+19 + de Graaff+24 + Saldana-Lopez+25 + Danhaive+25",
-        "assessment": "sigma_based_tep_support",
-        "supportive": true,
-        "counts_toward_supportive_tally": true,
-        "analysis_role": "counted_sigma_expansion_branch",
-        "n_objects_total": 75,
-        "n_sources": 5,
+        "source": "Danhaive et al. 2025, Saldana-Lopez et al. 2025, Slob et al. 2025, de Graaff et al. 2024, Esdaile et al. 2021, Tanaka et al. 2019, Carnall et al. 2023, Ito et al. 2026",
+        "assessment": "sigma_amplitude_compatible_but_inconclusive",
+        "supportive": false,
+        "counts_toward_supportive_tally": false,
+        "analysis_role": "contextual_sigma_expansion_branch",
+        "n_objects_total": 85,
+        "n_measured_sigma": 63,
+        "n_sources": 8,
         "source_paper_breakdown": {
-          "Danhaive et al. 2025": 33,
+          "Danhaive et al. 2025": 41,
           "Saldana-Lopez et al. 2025": 16,
           "Slob et al. 2025": 15,
           "de Graaff et al. 2024": 6,
           "Esdaile et al. 2021": 4,
-          "Tanaka et al. 2019": 1
+          "Tanaka et al. 2019": 1,
+          "Carnall et al. 2023": 1,
+          "Ito et al. 2026": 1
         },
         "z_min": 1.17,
         "z_max": 7.61,
-        "z_median": 4.4,
+        "z_median": 4.17,
         "sigma_min_kms": 25.0,
         "sigma_max_kms": 387.0,
-        "T3_partial_rho_gamma_mstar_given_sigma_z": 0.07930403371155018,
-        "T3_p_partial_gamma_mstar_given_sigma_z": 0.4988348965702973,
+        "T3_partial_rho_gamma_mstar_given_sigma_z": 0.1157327867726884,
+        "T3_p_partial_gamma_mstar_given_sigma_z": 0.37443756141197526,
         "T3_ci_95": [
-          -0.12494005346805248,
-          0.2565616192747546
+          -0.21731045725591533,
+          0.39659860697373484
         ],
-        "T1_observed_rho_resid_z": 0.46239442858894797,
-        "T1_corrected_rho_resid_z": 0.4363355449877875,
-        "T1_z_trend_improved": true,
-        "T1_scatter_improved": true,
+        "T1_observed_rho_resid_z": 0.3332699089908795,
+        "T1_corrected_rho_resid_z": 0.39384635595266937,
+        "T1_z_trend_improved": false,
+        "T1_scatter_improved": false,
         "T2_scatter_improved": true,
-        "T5_highz_n": 56,
-        "T5_highz_partial_rho_gamma": 0.14550326767817293,
-        "T5_highz_p_gamma": 0.2846213807161852,
-        "methodology_note": "Sigma-only mass-circularity-breaking test on a combined N=75 kinematic sample. Gamma_t is computed from velocity dispersion alone (sigma -> M_halo -> Gamma_t) with zero dependence on SED-fitted M* or Mdyn. The key test (T3) asks whether sigma-only Gamma_t adds predictive power for M*_obs beyond sigma and z individually."
+        "T5_highz_n": 38,
+        "T5_highz_partial_rho_gamma": 0.07189790254884472,
+        "T5_highz_p_gamma": 0.6768956367350156,
+        "T7_legac_n": 2864,
+        "T7_legac_residual_z_rho": 0.27868570220528194,
+        "T7_legac_residual_z_pred": 0.15838150044408567,
+        "T7_legac_amplitude": 0.08814421704477673,
+        "T7_legac_amplitude_95_ci": [
+          -0.08803431049995941,
+          0.2643227445895129
+        ],
+        "T7_legac_quiescent_amplitude": 0.05846438056991685,
+        "T7_legac_quiescent_amplitude_95_ci": [
+          -0.23063355276680128,
+          0.347562313906635
+        ],
+        "T7_legac_age_decoupling_quiescent": {
+          "n": 1055,
+          "rho_age_response_given_mstar_z": 0.11527229106287379,
+          "p": 0.0001777954455335902,
+          "rho_age_mstar_given_response_z": 0.1746232993064435,
+          "p_reverse": 1.1725735075959222e-08
+        },
+        "T7_legac_sigma_vir_amplitude_all": 0.2427210517480075,
+        "T7_legac_sigma_vir_amplitude_all_95_ci": [
+          0.0572587657359965,
+          0.4281833377600185
+        ],
+        "T7_legac_golden_amplitude": 1.0554868929085204,
+        "T7_legac_golden_amplitude_95_ci": [
+          0.42569903064205006,
+          1.6852747551749907
+        ],
+        "T7_legac_sigma_pivot_split": {
+          "above_sigma_ref": {
+            "n": 2304,
+            "partial_rho_resid_z": 0.22579545402219736,
+            "p": 5.214302327376243e-28,
+            "predicted_direct_rho": 0.3384929936407832,
+            "p_pred": 7.702790364373774e-63
+          },
+          "below_sigma_ref": {
+            "n": 560,
+            "partial_rho_resid_z": 0.4832994132187384,
+            "p": 4.638364834603868e-34,
+            "predicted_direct_rho": -0.2769728349758832,
+            "p_pred": 2.6523879851930486e-11
+          },
+          "golden_above_sigma_ref": {
+            "n": 250,
+            "partial_rho_resid_z": 0.10842244869208886,
+            "p": 0.08776532819596564,
+            "predicted_direct_rho": 0.076551952604498,
+            "p_pred": 0.228721671244542
+          },
+          "golden_below_sigma_ref": {
+            "n": 73,
+            "partial_rho_resid_z": 0.19134697735172285,
+            "p": 0.10736880606503155,
+            "predicted_direct_rho": -0.1370140980761902,
+            "p_pred": 0.2511014616739879
+          },
+          "composition": {
+            "below_pivot_quiescent_fraction": 0.07857142857142857,
+            "above_pivot_quiescent_fraction": 0.4388020833333333,
+            "below_pivot_golden_fraction": 0.13035714285714287,
+            "note": "Below-pivot objects are predominantly star-forming; the missing inverted branch is concentrated in the non-quiescent bulk where mass inference is least reliable."
+          }
+        },
+        "T7_legac_selection_forward_model": {
+          "mass_limit_model": {
+            "q2": {
+              "intercept": 8.928907841269844,
+              "slope": 1.6432126984126982
+            },
+            "q5": {
+              "intercept": 9.114210228174601,
+              "slope": 1.6054692460317497
+            },
+            "q10": {
+              "intercept": 9.278098452380954,
+              "slope": 1.5507738095238108
+            }
+          },
+          "mills_corrected": {
+            "q2": {
+              "cross_term_amplitude": {
+                "n": 2864,
+                "amplitude": -9.920836728615647,
+                "amplitude_se": 1.3402197808933638,
+                "amplitude_95_ci": [
+                  -12.548731748323048,
+                  -7.292941708908247
+                ],
+                "canonical_amplitude": 1.0,
+                "interaction_orthogonal_variance_fraction": 0.2705322274981036,
+                "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+              },
+              "correction_amplitude_linear_baseline": {
+                "amplitude": -0.046885001891672565,
+                "amplitude_95_ci": [
+                  -0.22077001945045255,
+                  0.1270000156671074
+                ],
+                "effective_kappa_gal_mag": -45009.60181600566,
+                "effective_kappa_gal_mag_95_ci": [
+                  -211939.21867243445,
+                  121920.0150404231
+                ],
+                "leave_one_object_out_rmse_dex": {
+                  "baseline": 0.2864937658211447,
+                  "fixed_tep": 0.2934056169307441
+                }
+              },
+              "correction_amplitude_quadratic_baseline": {
+                "amplitude": -0.48649733558991987,
+                "amplitude_95_ci": [
+                  -0.8632865849215863,
+                  -0.1097080862582534
+                ],
+                "effective_kappa_gal_mag": -467037.4421663231,
+                "effective_kappa_gal_mag_95_ci": [
+                  -828755.1215247228,
+                  -105319.76280792327
+                ],
+                "leave_one_object_out_rmse_dex": {
+                  "baseline": 0.28657285949663763,
+                  "fixed_tep": 0.28928267144429376
+                }
+              },
+              "all": {
+                "n": 2864,
+                "partial_rho_resid_z": 0.21495809376303202,
+                "p": 2.8012922466397957e-31
+              },
+              "above_sigma_ref": {
+                "n": 2304,
+                "partial_rho_resid_z": 0.1736936605206565,
+                "p": 4.665032110345367e-17
+              },
+              "below_sigma_ref": {
+                "n": 560,
+                "partial_rho_resid_z": 0.37145175840391886,
+                "p": 9.914552542837744e-20
+              },
+              "quiescent": {
+                "n": 1055,
+                "partial_rho_resid_z": 0.06728063442227393,
+                "p": 0.0289494813019192
+              }
+            },
+            "q5": {
+              "cross_term_amplitude": {
+                "n": 2864,
+                "amplitude": -8.678831160568214,
+                "amplitude_se": 1.3393437945400244,
+                "amplitude_95_ci": [
+                  -11.305008551414968,
+                  -6.052653769721459
+                ],
+                "canonical_amplitude": 1.0,
+                "interaction_orthogonal_variance_fraction": 0.2705322274981036,
+                "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+              },
+              "correction_amplitude_linear_baseline": {
+                "amplitude": -0.08464003769618328,
+                "amplitude_95_ci": [
+                  -0.2579952195955155,
+                  0.08871514420314897
+                ],
+                "effective_kappa_gal_mag": -81254.43618833595,
+                "effective_kappa_gal_mag_95_ci": [
+                  -247675.4108116949,
+                  85166.538435023
+                ],
+                "leave_one_object_out_rmse_dex": {
+                  "baseline": 0.28565205619012884,
+                  "fixed_tep": 0.293055968981164
+                }
+              },
+              "correction_amplitude_quadratic_baseline": {
+                "amplitude": -0.466671365192642,
+                "amplitude_95_ci": [
+                  -0.8424173773157,
+                  -0.09092535306958399
+                ],
+                "effective_kappa_gal_mag": -448004.51058493636,
+                "effective_kappa_gal_mag_95_ci": [
+                  -808720.682223072,
+                  -87288.33894680064
+                ],
+                "leave_one_object_out_rmse_dex": {
+                  "baseline": 0.285753673212231,
+                  "fixed_tep": 0.28841943746143145
+                }
+              },
+              "all": {
+                "n": 2864,
+                "partial_rho_resid_z": 0.1619198518841951,
+                "p": 2.840396724801819e-18
+              },
+              "above_sigma_ref": {
+                "n": 2304,
+                "partial_rho_resid_z": 0.12283408339892872,
+                "p": 3.3397169638638287e-09
+              },
+              "below_sigma_ref": {
+                "n": 560,
+                "partial_rho_resid_z": 0.31127871333986434,
+                "p": 5.0336440158828775e-14
+              },
+              "quiescent": {
+                "n": 1055,
+                "partial_rho_resid_z": 0.023252959135396434,
+                "p": 0.4507759636286336
+              }
+            },
+            "q10": {
+              "cross_term_amplitude": {
+                "n": 2864,
+                "amplitude": -8.142157740225768,
+                "amplitude_se": 1.3392099215199567,
+                "amplitude_95_ci": [
+                  -10.76807263364656,
+                  -5.5162428468049765
+                ],
+                "canonical_amplitude": 1.0,
+                "interaction_orthogonal_variance_fraction": 0.2705322274981036,
+                "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+              },
+              "correction_amplitude_linear_baseline": {
+                "amplitude": -0.10688723681064848,
+                "amplitude_95_ci": [
+                  -0.28005742014508206,
+                  0.0662829465237851
+                ],
+                "effective_kappa_gal_mag": -102611.74733822254,
+                "effective_kappa_gal_mag_95_ci": [
+                  -268855.1233392788,
+                  63631.62866283369
+                ],
+                "leave_one_object_out_rmse_dex": {
+                  "baseline": 0.28537461751263304,
+                  "fixed_tep": 0.2930633235185759
+                }
+              },
+              "correction_amplitude_quadratic_baseline": {
+                "amplitude": -0.47659007386241176,
+                "amplitude_95_ci": [
+                  -0.8519554777259515,
+                  -0.10122466999887203
+                ],
+                "effective_kappa_gal_mag": -457526.47090791527,
+                "effective_kappa_gal_mag_95_ci": [
+                  -817877.2586169135,
+                  -97175.68319891715
+                ],
+                "leave_one_object_out_rmse_dex": {
+                  "baseline": 0.28547709061161297,
+                  "fixed_tep": 0.2881745984680872
+                }
+              },
+              "all": {
+                "n": 2864,
+                "partial_rho_resid_z": 0.11154679280467915,
+                "p": 2.1690423486308135e-09
+              },
+              "above_sigma_ref": {
+                "n": 2304,
+                "partial_rho_resid_z": 0.0715033279584544,
+                "p": 0.0005948586729784806
+              },
+              "below_sigma_ref": {
+                "n": 560,
+                "partial_rho_resid_z": 0.26827839700470624,
+                "p": 1.1384785413053984e-10
+              },
+              "quiescent": {
+                "n": 1055,
+                "partial_rho_resid_z": -0.024216696709990628,
+                "p": 0.4322271766057576
+              }
+            }
+          },
+          "mass_complete": {
+            "all": {
+              "n": 1909,
+              "partial_rho_resid_z": 0.12583416319809632,
+              "p": 3.490762304320272e-08
+            },
+            "above_sigma_ref": {
+              "n": 1728,
+              "partial_rho_resid_z": 0.11506623259615667,
+              "p": 1.6324472145419647e-06
+            },
+            "below_sigma_ref": {
+              "n": 181,
+              "partial_rho_resid_z": 0.17042303592134556,
+              "p": 0.022178636771579576
+            }
+          },
+          "note": "M_lim(z) fit to the q-percentile lower envelope of the observed mass distribution in z bins; the Mills term subtracts the expected residual of a Gaussian conditional truncated below at the limit. Mass-complete subset retains objects above M_lim at z_max (no z-dependent truncation)."
+        },
+        "T7_legac_kernel_shape": {
+          "all": {
+            "n": 2864,
+            "gamma_grid": [
+              0.0,
+              0.025,
+              0.05,
+              0.07500000000000001,
+              0.1,
+              0.125,
+              0.15000000000000002,
+              0.17500000000000002,
+              0.2,
+              0.225,
+              0.25,
+              0.275,
+              0.30000000000000004,
+              0.325,
+              0.35000000000000003,
+              0.375,
+              0.4,
+              0.42500000000000004,
+              0.45,
+              0.47500000000000003,
+              0.5,
+              0.525,
+              0.55,
+              0.5750000000000001,
+              0.6000000000000001,
+              0.625,
+              0.65,
+              0.675,
+              0.7000000000000001,
+              0.7250000000000001,
+              0.75,
+              0.775,
+              0.8,
+              0.8250000000000001,
+              0.8500000000000001,
+              0.875,
+              0.9,
+              0.925,
+              0.9500000000000001,
+              0.9750000000000001,
+              1.0,
+              1.0250000000000001,
+              1.05,
+              1.075,
+              1.1,
+              1.125,
+              1.1500000000000001,
+              1.175,
+              1.2000000000000002,
+              1.225,
+              1.25,
+              1.2750000000000001,
+              1.3,
+              1.3250000000000002,
+              1.35,
+              1.375,
+              1.4000000000000001,
+              1.425,
+              1.4500000000000002,
+              1.475,
+              1.5
+            ],
+            "rss_profile": [
+              240.65525133093988,
+              240.66367231873858,
+              240.67189723678422,
+              240.67992730121676,
+              240.68776374373027,
+              240.69540781105383,
+              240.7028607644354,
+              240.71012387913083,
+              240.71719844389517,
+              240.7240857604788,
+              240.73078714312766,
+              240.7373039180875,
+              240.74363742311266,
+              240.74978900698008,
+              240.75576002900732,
+              240.76155185857579,
+              240.76716587465893,
+              240.7726034653562,
+              240.77786602743106,
+              240.78295496585548,
+              240.78787169335948,
+              240.79261762998655,
+              240.79719420265394,
+              240.80160284471992,
+              240.80584499555619,
+              240.8099221001258,
+              240.81383560856807,
+              240.81758697578925,
+              240.82117766105853,
+              240.82460912761127,
+              240.8278828422578,
+              240.83100027499862,
+              240.8339628986464,
+              240.83677218845344,
+              240.83942962174606,
+              240.84193667756517,
+              240.84429483631365,
+              240.84650557940944,
+              240.8485703889457,
+              240.85049074735701,
+              240.8522681370925,
+              240.85390404029454,
+              240.8553999384849,
+              240.85675731225666,
+              240.85797764097268,
+              240.85906240247067,
+              240.8600130727744,
+              240.86083112581122,
+              240.8615180331363,
+              240.86207526366277,
+              240.86250428339838,
+              240.86280655518811,
+              240.86298353846345,
+              240.86303668899728,
+              240.86296745866537,
+              240.86277729521368,
+              240.86246764203173,
+              240.8620399379319,
+              240.86149561693497,
+              240.86083610806102,
+              240.86006283512666
+            ],
+            "gamma_best": 0.0,
+            "gamma_canonical": 0.5,
+            "amplitude_at_best_gamma": 0.19223590656689923,
+            "amplitude_at_canonical": 0.08344780193066101,
+            "delta_rss_canonical_minus_best": 0.13262036241960118,
+            "f_stat_canonical_vs_best": 1.576089590492536,
+            "p_canonical_vs_best": 0.20942741755674368,
+            "note": "RSS profile; z-lever within LEGA-C is ~14% in sqrt(1+z)."
+          },
+          "golden": {
+            "n": 323,
+            "gamma_grid": [
+              0.0,
+              0.025,
+              0.05,
+              0.07500000000000001,
+              0.1,
+              0.125,
+              0.15000000000000002,
+              0.17500000000000002,
+              0.2,
+              0.225,
+              0.25,
+              0.275,
+              0.30000000000000004,
+              0.325,
+              0.35000000000000003,
+              0.375,
+              0.4,
+              0.42500000000000004,
+              0.45,
+              0.47500000000000003,
+              0.5,
+              0.525,
+              0.55,
+              0.5750000000000001,
+              0.6000000000000001,
+              0.625,
+              0.65,
+              0.675,
+              0.7000000000000001,
+              0.7250000000000001,
+              0.75,
+              0.775,
+              0.8,
+              0.8250000000000001,
+              0.8500000000000001,
+              0.875,
+              0.9,
+              0.925,
+              0.9500000000000001,
+              0.9750000000000001,
+              1.0,
+              1.0250000000000001,
+              1.05,
+              1.075,
+              1.1,
+              1.125,
+              1.1500000000000001,
+              1.175,
+              1.2000000000000002,
+              1.225,
+              1.25,
+              1.2750000000000001,
+              1.3,
+              1.3250000000000002,
+              1.35,
+              1.375,
+              1.4000000000000001,
+              1.425,
+              1.4500000000000002,
+              1.475,
+              1.5
+            ],
+            "rss_profile": [
+              21.278461562797425,
+              21.27868602070972,
+              21.278913632106097,
+              21.279144394519165,
+              21.279378305398144,
+              21.279615362108935,
+              21.27985556193429,
+              21.280098902073878,
+              21.280345379644523,
+              21.28059499168016,
+              21.28084773513206,
+              21.28110360686899,
+              21.281362603677287,
+              21.281624722261093,
+              21.281889959242424,
+              21.28215831116136,
+              21.28242977447627,
+              21.282704345563836,
+              21.282982020719437,
+              21.28326279615711,
+              21.283546668009897,
+              21.283833632329987,
+              21.284123685088844,
+              21.28441682217756,
+              21.2847130394069,
+              21.2850123325076,
+              21.285314697130623,
+              21.285620128847253,
+              21.285928623149438,
+              21.286240175449997,
+              21.286554781082813,
+              21.286872435303167,
+              21.287193133287843,
+              21.287516870135526,
+              21.287843640867003,
+              21.288173440425357,
+              21.288506263676375,
+              21.288842105408715,
+              21.289180960334214,
+              21.28952282308816,
+              21.289867688229606,
+              21.290215550241637,
+              21.29056640353168,
+              21.290920242431795,
+              21.291277061198976,
+              21.29163685401549,
+              21.291999614989184,
+              21.292365338153765,
+              21.2927340174692,
+              21.293105646821882,
+              21.293480220025252,
+              21.29385773081982,
+              21.29423817287374,
+              21.29462153978302,
+              21.295007825071934,
+              21.295397022193367,
+              21.295789124529172,
+              21.29618412539051,
+              21.296582018018267,
+              21.296982795583403,
+              21.2973864511873
+            ],
+            "gamma_best": 0.0,
+            "gamma_canonical": 0.5,
+            "amplitude_at_best_gamma": 1.36549168140622,
+            "amplitude_at_canonical": 1.0554868929085217,
+            "delta_rss_canonical_minus_best": 0.00508510521247274,
+            "f_stat_canonical_vs_best": 0.07623429720196108,
+            "p_canonical_vs_best": 0.7826457539752096,
+            "note": "RSS profile; z-lever within LEGA-C is ~14% in sqrt(1+z)."
+          },
+          "quiescent": {
+            "n": 1055,
+            "gamma_grid": [
+              0.0,
+              0.025,
+              0.05,
+              0.07500000000000001,
+              0.1,
+              0.125,
+              0.15000000000000002,
+              0.17500000000000002,
+              0.2,
+              0.225,
+              0.25,
+              0.275,
+              0.30000000000000004,
+              0.325,
+              0.35000000000000003,
+              0.375,
+              0.4,
+              0.42500000000000004,
+              0.45,
+              0.47500000000000003,
+              0.5,
+              0.525,
+              0.55,
+              0.5750000000000001,
+              0.6000000000000001,
+              0.625,
+              0.65,
+              0.675,
+              0.7000000000000001,
+              0.7250000000000001,
+              0.75,
+              0.775,
+              0.8,
+              0.8250000000000001,
+              0.8500000000000001,
+              0.875,
+              0.9,
+              0.925,
+              0.9500000000000001,
+              0.9750000000000001,
+              1.0,
+              1.0250000000000001,
+              1.05,
+              1.075,
+              1.1,
+              1.125,
+              1.1500000000000001,
+              1.175,
+              1.2000000000000002,
+              1.225,
+              1.25,
+              1.2750000000000001,
+              1.3,
+              1.3250000000000002,
+              1.35,
+              1.375,
+              1.4000000000000001,
+              1.425,
+              1.4500000000000002,
+              1.475,
+              1.5
+            ],
+            "rss_profile": [
+              68.48234485508254,
+              68.48326174624268,
+              68.48415222283141,
+              68.48501655503699,
+              68.48585501388098,
+              68.48666787112471,
+              68.48745539917788,
+              68.48821787100817,
+              68.48895556005326,
+              68.48966874013377,
+              68.49035768536864,
+              68.49102267009172,
+              68.49166396877035,
+              68.49228185592543,
+              68.49287660605351,
+              68.49344849355026,
+              68.49399779263601,
+              68.49452477728269,
+              68.49502972114274,
+              68.49551289747967,
+              68.49597457910014,
+              68.496415038288,
+              68.49683454673983,
+              68.49723337550245,
+              68.49761179491159,
+              68.49797007453287,
+              68.49830848310388,
+              68.49862728847825,
+              68.49892675757107,
+              68.49920715630643,
+              68.49946874956561,
+              68.49971180113813,
+              68.49993657367318,
+              68.50014332863338,
+              68.50033232624963,
+              68.50050382547789,
+              68.50065808395695,
+              68.50079535796814,
+              68.5009159023962,
+              68.50101997069177,
+              68.50110781483525,
+              68.50117968530193,
+              68.50123583102855,
+              68.50127649938173,
+              68.50130193612665,
+              68.50131238539808,
+              68.50130808967222,
+              68.50128928973983,
+              68.50125622468084,
+              68.5012091318398,
+              68.50114824680286,
+              68.50107380337596,
+              68.5009860335637,
+              68.5008851675502,
+              68.50077143368009,
+              68.50064505844142,
+              68.50050626644914,
+              68.50035528042977,
+              68.50019232120728,
+              68.50001760768956,
+              68.49983135685639
+            ],
+            "gamma_best": 0.0,
+            "gamma_canonical": 0.5,
+            "amplitude_at_best_gamma": 0.1054544022853614,
+            "amplitude_at_canonical": 0.040135797824239525,
+            "delta_rss_canonical_minus_best": 0.013629724017590661,
+            "f_stat_canonical_vs_best": 0.20917566378313987,
+            "p_canonical_vs_best": 0.6475088020900999,
+            "note": "RSS profile; z-lever within LEGA-C is ~14% in sqrt(1+z)."
+          }
+        },
+        "T7_legac_sigma_floor_sensitivity": {
+          "all": [
+            {
+              "sigma_min_kms": 0.0,
+              "n": 2864,
+              "amplitude": 0.08814421704477673,
+              "amplitude_95_ci": [
+                -0.08803431049995941,
+                0.2643227445895129
+              ]
+            },
+            {
+              "sigma_min_kms": 60.0,
+              "n": 2835,
+              "amplitude": -0.012577672884623742,
+              "amplitude_95_ci": [
+                -0.20476606914450782,
+                0.17961072337526032
+              ]
+            },
+            {
+              "sigma_min_kms": 80.0,
+              "n": 2740,
+              "amplitude": -0.09559075388689715,
+              "amplitude_95_ci": [
+                -0.30825984104311316,
+                0.11707833326931884
+              ]
+            },
+            {
+              "sigma_min_kms": 100.0,
+              "n": 2574,
+              "amplitude": -0.15592651714878705,
+              "amplitude_95_ci": [
+                -0.39037842592308053,
+                0.07852539162550642
+              ]
+            },
+            {
+              "sigma_min_kms": 130.0,
+              "n": 2148,
+              "amplitude": -0.26880760982541585,
+              "amplitude_95_ci": [
+                -0.554182172406499,
+                0.016566952755667275
+              ]
+            },
+            {
+              "sigma_min_kms": 160.0,
+              "n": 1580,
+              "amplitude": -0.6591140269429397,
+              "amplitude_95_ci": [
+                -1.0215165793506245,
+                -0.2967114745352549
+              ]
+            },
+            {
+              "sigma_min_kms": 200.0,
+              "n": 843,
+              "amplitude": -0.7272430915996771,
+              "amplitude_95_ci": [
+                -1.2578431163500619,
+                -0.19664306684929234
+              ]
+            }
+          ],
+          "golden": [
+            {
+              "sigma_min_kms": 0.0,
+              "n": 323,
+              "amplitude": 1.0554868929085204,
+              "amplitude_95_ci": [
+                0.42569903064205006,
+                1.6852747551749907
+              ]
+            },
+            {
+              "sigma_min_kms": 60.0,
+              "n": 318,
+              "amplitude": 0.8252272160324576,
+              "amplitude_95_ci": [
+                0.13368975056312082,
+                1.5167646815017943
+              ]
+            },
+            {
+              "sigma_min_kms": 80.0,
+              "n": 305,
+              "amplitude": 0.762121709411398,
+              "amplitude_95_ci": [
+                -0.03763905173528759,
+                1.5618824705580836
+              ]
+            },
+            {
+              "sigma_min_kms": 100.0,
+              "n": 287,
+              "amplitude": 0.6144601004513908,
+              "amplitude_95_ci": [
+                -0.272010215360847,
+                1.5009304162636286
+              ]
+            },
+            {
+              "sigma_min_kms": 130.0,
+              "n": 236,
+              "amplitude": 0.42423256070906773,
+              "amplitude_95_ci": [
+                -0.831200059939587,
+                1.6796651813577226
+              ]
+            },
+            {
+              "sigma_min_kms": 160.0,
+              "n": 188,
+              "amplitude": -0.2667818521938638,
+              "amplitude_95_ci": [
+                -2.2124888234602254,
+                1.6789251190724979
+              ]
+            },
+            {
+              "sigma_min_kms": 200.0,
+              "n": 107,
+              "amplitude": -1.1995919914812008,
+              "amplitude_95_ci": [
+                -4.494664669787077,
+                2.0954806868246747
+              ]
+            }
+          ]
+        },
+        "T7_legac_pivot_step_contrast": {
+          "all": {
+            "n_below": 560,
+            "n_above": 2304,
+            "observed_step_dex": -0.00046225537497870695,
+            "observed_step_ci95": [
+              -0.01809166211748739,
+              0.017644472897983886
+            ],
+            "predicted_step_dex": 0.16278029907370772,
+            "predicted_step_residual_space_dex": -0.04382821729864045,
+            "observed_over_predicted": 0.010546980996944316,
+            "note": "The smooth baseline absorbs most of the pivot kink, so the identifiable prediction is the residual-space step."
+          },
+          "golden": {
+            "n_below": 73,
+            "n_above": 250,
+            "observed_step_dex": -0.014240904805284598,
+            "observed_step_ci95": [
+              -0.05802544331946086,
+              0.030192919291612746
+            ],
+            "predicted_step_dex": 0.1675593252378948,
+            "predicted_step_residual_space_dex": -0.02864658579258139,
+            "observed_over_predicted": 0.49712398218752357,
+            "note": "The smooth baseline absorbs most of the pivot kink, so the identifiable prediction is the residual-space step."
+          }
+        },
+        "T7_legac_golden_flexible_amplitude": -0.6158938785740303,
+        "T7_legac_binned_shape": {
+          "all": {
+            "n": 2864,
+            "n_bins": 8,
+            "bins": [
+              [
+                -0.07553294199856335,
+                -0.016971081895742052
+              ],
+              [
+                -0.016971081895742052,
+                0.014352845180145029
+              ],
+              [
+                0.014352845180145029,
+                0.04456630224748005
+              ],
+              [
+                0.04456630224748005,
+                0.07878707147978037
+              ],
+              [
+                0.07878707147978037,
+                0.11543210008313481
+              ],
+              [
+                0.11543210008313481,
+                0.16434320632572938
+              ],
+              [
+                0.16434320632572938,
+                0.23542491774086965
+              ],
+              [
+                0.23542491774086965,
+                1.4
+              ]
+            ],
+            "predicted_mean": [
+              -0.03910428440246151,
+              -0.001776750745393241,
+              0.028981500797045385,
+              0.06129327248197121,
+              0.0963094804406532,
+              0.13942033327614795,
+              0.19673700017942009,
+              0.34162007783753134
+            ],
+            "observed_mean_residual": [
+              0.01420533694961061,
+              -0.00353071705801332,
+              0.0017643878942351003,
+              -0.04221408253849814,
+              -0.008711274302775978,
+              -0.008327780427501406,
+              0.016715767144927906,
+              0.03009836233799105
+            ],
+            "bin_n": [
+              358,
+              358,
+              358,
+              358,
+              358,
+              358,
+              358,
+              358
+            ],
+            "spearman_bin_trend": 0.28571428571428575,
+            "p": 0.4927262450169573,
+            "binned_slope_obs_vs_pred": 0.08043861060363539
+          },
+          "golden": {
+            "n": 323,
+            "n_bins": 8,
+            "bins": [
+              [
+                -0.06757602087160938,
+                -0.017393750243267114
+              ],
+              [
+                -0.017393750243267114,
+                0.007097835158726395
+              ],
+              [
+                0.007097835158726395,
+                0.04899680504555866
+              ],
+              [
+                0.04899680504555866,
+                0.0931985803309267
+              ],
+              [
+                0.0931985803309267,
+                0.12726109240698752
+              ],
+              [
+                0.12726109240698752,
+                0.17285704373521968
+              ],
+              [
+                0.17285704373521968,
+                0.23433519648514037
+              ],
+              [
+                0.23433519648514037,
+                0.580337100542901
+              ]
+            ],
+            "predicted_mean": [
+              -0.041209338360422065,
+              -0.006543259153567722,
+              0.02615398539330045,
+              0.0708709460687134,
+              0.10954654869912274,
+              0.14803233225721224,
+              0.1990904554523059,
+              0.3121250725516049
+            ],
+            "observed_mean_residual": [
+              0.05274029574716565,
+              -0.05384194729205314,
+              -0.012905396173279104,
+              -0.03153971087237091,
+              -0.04386195667022866,
+              -0.03422317252023741,
+              0.06154252136430873,
+              0.06035844677047533
+            ],
+            "bin_n": [
+              41,
+              40,
+              40,
+              40,
+              41,
+              40,
+              40,
+              41
+            ],
+            "spearman_bin_trend": 0.4047619047619048,
+            "p": 0.3198886412288162,
+            "binned_slope_obs_vs_pred": 0.1794299830800781
+          }
+        },
+        "T7_legac_z_interaction_amplitude": {
+          "all": {
+            "n": 2864,
+            "amplitude": -13.663047999735555,
+            "amplitude_se": 1.3450400305847836,
+            "amplitude_95_ci": [
+              -16.300394536528746,
+              -11.025701462942363
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.2705322274981036,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          },
+          "golden": {
+            "n": 323,
+            "amplitude": -6.010938728829371,
+            "amplitude_se": 10.322470779227691,
+            "amplitude_95_ci": [
+              -26.319903970155586,
+              14.298026512496845
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.2810587829135662,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          },
+          "quiescent": {
+            "n": 1055,
+            "amplitude": -8.581559744962481,
+            "amplitude_se": 2.005818872455568,
+            "amplitude_95_ci": [
+              -12.517429392473312,
+              -4.64569009745165
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.1627663769078336,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          }
+        },
+        "T7_legac_depth_map_sensitivity": {
+          "direct_sigma2": {
+            "pivot_sigma_kms": 119.91698319999999,
+            "all": {
+              "amplitude": 0.08344780193066101,
+              "amplitude_95_ci": [
+                -0.08972212966189283,
+                0.2566177335232148
+              ],
+              "effective_kappa_gal_mag": 80109.88985343456,
+              "effective_kappa_gal_mag_95_ci": [
+                -86133.24447541712,
+                246353.02418228623
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.2903157156733974,
+                "fixed_tep": 0.2957063106999785
+              }
+            },
+            "golden": {
+              "amplitude": 1.0554868929085217,
+              "amplitude_95_ci": [
+                0.4256990306420514,
+                1.685274755174992
+              ],
+              "effective_kappa_gal_mag": 1013267.4171921809,
+              "effective_kappa_gal_mag_95_ci": [
+                408671.0694163693,
+                1617863.7649679924
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.26382508618528555,
+                "fixed_tep": 0.25937897852260033
+              }
+            }
+          },
+          "virial_shape_no_z_drift": {
+            "pivot_sigma_kms": 158.8656469448563,
+            "all": {
+              "amplitude": -0.0025290282305574993,
+              "amplitude_95_ci": [
+                -0.07230607244938095,
+                0.06724801598826596
+              ],
+              "effective_kappa_gal_mag": -2427.8671013351995,
+              "effective_kappa_gal_mag_95_ci": [
+                -69413.82955140571,
+                64558.095348735325
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.2903157156733974,
+                "fixed_tep": 0.3282871443584066
+              }
+            },
+            "golden": {
+              "amplitude": 0.48088858902429465,
+              "amplitude_95_ci": [
+                0.15010940737367223,
+                0.8116677706749171
+              ],
+              "effective_kappa_gal_mag": 461653.0454633229,
+              "effective_kappa_gal_mag_95_ci": [
+                144105.03107872535,
+                779201.0598479204
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.26382508618528555,
+                "fixed_tep": 0.2643415977466856
+              }
+            }
+          },
+          "virial_shape_with_z_drift": {
+            "pivot_sigma_kms": 158.8656469448563,
+            "all": {
+              "amplitude": 0.03917119465842487,
+              "amplitude_95_ci": [
+                -0.09403175369675232,
+                0.17237414301360204
+              ],
+              "effective_kappa_gal_mag": 37604.34687208787,
+              "effective_kappa_gal_mag_95_ci": [
+                -90270.48354888223,
+                165479.17729305796
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.2903157156733974,
+                "fixed_tep": 0.3003250908884445
+              }
+            },
+            "golden": {
+              "amplitude": 0.7957120292166355,
+              "amplitude_95_ci": [
+                0.24905700599016334,
+                1.3423670524431077
+              ],
+              "effective_kappa_gal_mag": 763883.5480479702,
+              "effective_kappa_gal_mag_95_ci": [
+                239094.7257505568,
+                1288672.3703453834
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.26382508618528555,
+                "fixed_tep": 0.26066726336539703
+              }
+            }
+          }
+        },
+        "T7_legac_sigma_tercile_residual_z_slopes": {
+          "tercile_1": {
+            "sigma_range_kms": [
+              0.0,
+              142.8
+            ],
+            "n": 959,
+            "residual_z_slope_dex_per_z": 0.6556610212453898
+          },
+          "tercile_2": {
+            "sigma_range_kms": [
+              142.8,
+              193.4333333333333
+            ],
+            "n": 950,
+            "residual_z_slope_dex_per_z": -0.05518191427475316
+          },
+          "tercile_3": {
+            "sigma_range_kms": [
+              193.4333333333333,
+              528.5
+            ],
+            "n": 955,
+            "residual_z_slope_dex_per_z": -0.5335476510841511
+          }
+        },
+        "T7_legac_volume_comparable_control": {
+          "mass_floor_plus_0.0": {
+            "mass_cut": 10.781650587103176,
+            "n": 1909,
+            "cross_term_amplitude": -4.284727112301817,
+            "cross_term_se": 1.1174559102479873,
+            "above_sigma_ref": {
+              "n": 1728,
+              "partial_rho_resid_z": 0.118001231600786,
+              "p": 8.768429038530878e-07
+            },
+            "below_sigma_ref": {
+              "n": 181,
+              "partial_rho_resid_z": 0.16884223749373384,
+              "p": 0.02346566654773827
+            },
+            "prespecified_baseline_amplitude": {
+              "amplitude": 0.4038349361715775,
+              "amplitude_95_ci": [
+                0.24871326375454245,
+                0.5589566085886126
+              ],
+              "effective_kappa_gal_mag": 387681.5387247144,
+              "effective_kappa_gal_mag_95_ci": [
+                238764.73320436076,
+                536598.3442450681
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.19984633773254518,
+                "fixed_tep": 0.20146477037742613
+              }
+            },
+            "quadratic_baseline_amplitude": {
+              "amplitude": -0.452031225620775,
+              "amplitude_95_ci": [
+                -0.818426985236111,
+                -0.08563546600543898
+              ],
+              "effective_kappa_gal_mag": -433949.976595944,
+              "effective_kappa_gal_mag_95_ci": [
+                -785689.9058266666,
+                -82210.04736522141
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.19758640678193687,
+                "fixed_tep": 0.20051708040464433
+              }
+            }
+          },
+          "mass_floor_plus_0.2": {
+            "mass_cut": 10.981650587103175,
+            "n": 1296,
+            "cross_term_amplitude": -3.0894298264556506,
+            "cross_term_se": 1.13259935895185,
+            "above_sigma_ref": {
+              "n": 1208,
+              "partial_rho_resid_z": 0.06869046082108989,
+              "p": 0.016996456253214817
+            },
+            "below_sigma_ref": {
+              "n": 88,
+              "partial_rho_resid_z": 0.04994153959039262,
+              "p": 0.6459663600118621
+            },
+            "prespecified_baseline_amplitude": {
+              "amplitude": 0.20135646743632812,
+              "amplitude_95_ci": [
+                0.04716969530405765,
+                0.35554323956859857
+              ],
+              "effective_kappa_gal_mag": 193302.208738875,
+              "effective_kappa_gal_mag_95_ci": [
+                45282.90749189535,
+                341321.5099858546
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.17081722330328042,
+                "fixed_tep": 0.17715844031043607
+              }
+            },
+            "quadratic_baseline_amplitude": {
+              "amplitude": -0.3963601556150968,
+              "amplitude_95_ci": [
+                -0.771502861436081,
+                -0.021217449794112497
+              ],
+              "effective_kappa_gal_mag": -380505.7493904929,
+              "effective_kappa_gal_mag_95_ci": [
+                -740642.7469786378,
+                -20368.751802347997
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.17005669409013066,
+                "fixed_tep": 0.1734308608182725
+              }
+            }
+          },
+          "mass_floor_plus_0.4": {
+            "mass_cut": 11.181650587103176,
+            "n": 661,
+            "cross_term_amplitude": -1.6174188619620755,
+            "cross_term_se": 1.3576367774566094,
+            "above_sigma_ref": {
+              "n": 641,
+              "partial_rho_resid_z": 0.10110908788380275,
+              "p": 0.010484049467679788
+            },
+            "prespecified_baseline_amplitude": {
+              "amplitude": 0.08721028992939107,
+              "amplitude_95_ci": [
+                -0.0919678992251909,
+                0.26638847908397306
+              ],
+              "effective_kappa_gal_mag": 83721.87833221543,
+              "effective_kappa_gal_mag_95_ci": [
+                -88289.18325618327,
+                255732.93992061415
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.1466023577491954,
+                "fixed_tep": 0.15750262167819226
+              }
+            },
+            "quadratic_baseline_amplitude": {
+              "amplitude": -0.41757584156430116,
+              "amplitude_95_ci": [
+                -0.9189846892840935,
+                0.08383300615549116
+              ],
+              "effective_kappa_gal_mag": -400872.80790172913,
+              "effective_kappa_gal_mag_95_ci": [
+                -882225.3017127297,
+                80479.68590927152
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.14648842310571802,
+                "fixed_tep": 0.14989882233873889
+              }
+            }
+          },
+          "note": "z-independent mass cuts above the flux-limit floor at z_max; attenuation across this grid measures sensitivity to flux selection.  Because the cuts act on observed masses and change composition, they do not uniquely apportion selection, structural evolution, and response contributions."
+        },
+        "T7_legac_age_channel": {
+          "cross_term_amplitude": {
+            "all": {
+              "n": 2864,
+              "amplitude": -9.174822769229282,
+              "amplitude_se": 0.8007059903866377,
+              "amplitude_95_ci": [
+                -10.744842339440616,
+                -7.604803199017947
+              ],
+              "canonical_amplitude": 1.0,
+              "interaction_orthogonal_variance_fraction": 0.2705322274981036,
+              "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+            }
+          },
+          "correction_amplitude_on_age": {
+            "amplitude": 0.1755147851837264,
+            "amplitude_95_ci": [
+              0.06998741649294973,
+              0.28104215387450304
+            ],
+            "effective_kappa_gal_mag": 168494.19377637733,
+            "effective_kappa_gal_mag_95_ci": [
+              67187.91983323175,
+              269800.46771952295
+            ],
+            "leave_one_object_out_rmse_dex": {
+              "baseline": 0.17418995411960228,
+              "fixed_tep": 0.18087557114085495
+            }
+          },
+          "n": 2864,
+          "sigma_tercile_residual_z_slopes": {
+            "tercile_1": {
+              "n": 959,
+              "residual_z_slope_dex_per_z": 0.4422305061787632
+            },
+            "tercile_2": {
+              "n": 950,
+              "residual_z_slope_dex_per_z": -0.02294554724504317
+            },
+            "tercile_3": {
+              "n": 955,
+              "residual_z_slope_dex_per_z": -0.3774810933676102
+            }
+          }
+        },
+        "T7_legac_mass_excess_channel": {
+          "n": 2521,
+          "partial_rho": -0.09726893635055958,
+          "p": 1.0028866326889044e-06,
+          "predicted_signal_spread_dex": 0.11880491918416149,
+          "observed_excess_scatter_dex": 0.27121631047824596,
+          "signal_to_scatter": 0.43804489108589484,
+          "baseline_sensitivity": {
+            "fixed_unity_excess_given_z": {
+              "amplitude": -0.414293299196764,
+              "amplitude_95_ci": [
+                -0.5036871681978744,
+                -0.3248994301956536
+              ],
+              "effective_kappa_gal_mag": -397721.56722889346,
+              "effective_kappa_gal_mag_95_ci": [
+                -483539.68146995944,
+                -311903.4529878275
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.2682316200290391,
+                "fixed_tep": 0.31031344280907897
+              }
+            },
+            "mstar_given_mdyn_z": {
+              "amplitude": 0.3480026169501,
+              "amplitude_95_ci": [
+                0.24925677936349086,
+                0.4467484545367091
+              ],
+              "effective_kappa_gal_mag": 334082.512272096,
+              "effective_kappa_gal_mag_95_ci": [
+                239286.50818895124,
+                428878.5163552407
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.2374293157637579,
+                "fixed_tep": 0.24293971410748566
+              }
+            },
+            "mstar_given_mdyn_z_quiescent": {
+              "amplitude": 0.11165440420170886,
+              "amplitude_95_ci": [
+                -0.0023842145052070246,
+                0.22569302290862475
+              ],
+              "effective_kappa_gal_mag": 107188.22803364051,
+              "effective_kappa_gal_mag_95_ci": [
+                -2288.8459249987436,
+                216665.30199227977
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.23262915226624278,
+                "fixed_tep": 0.2430259783150115
+              }
+            },
+            "mstar_given_mdyn_sigma_z_quiescent": {
+              "amplitude": 0.06691683583648154,
+              "amplitude_95_ci": [
+                -0.1007960283944785,
+                0.2346297000674416
+              ],
+              "effective_kappa_gal_mag": 64240.16240302228,
+              "effective_kappa_gal_mag_95_ci": [
+                -96764.18725869936,
+                225244.51206474393
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.23258843626125758,
+                "fixed_tep": 0.23801969410477597
+              }
+            },
+            "mstar_given_mdyn2_sigma_z_quiescent": {
+              "amplitude": -0.0578374597225523,
+              "amplitude_95_ci": [
+                -0.2489735944634944,
+                0.1332986750183898
+              ],
+              "effective_kappa_gal_mag": -55523.96133365021,
+              "effective_kappa_gal_mag_95_ci": [
+                -239014.65068495463,
+                127966.7280176542
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.23243257863743622,
+                "fixed_tep": 0.23786258685501493
+              }
+            }
+          },
+          "baseline_sensitivity_golden": {
+            "fixed_unity_excess_given_z": {
+              "amplitude": -0.11101275460612324,
+              "amplitude_95_ci": [
+                -0.3437825296245292,
+                0.12175702041228274
+              ],
+              "effective_kappa_gal_mag": -106572.2444218783,
+              "effective_kappa_gal_mag_95_ci": [
+                -330031.22843954805,
+                116886.73959579143
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.22417555297960473,
+                "fixed_tep": 0.2562168998336012
+              }
+            },
+            "mstar_given_mdyn_z": {
+              "amplitude": 0.7619477642198332,
+              "amplitude_95_ci": [
+                0.48115740070492424,
+                1.0427381277347423
+              ],
+              "effective_kappa_gal_mag": 731469.8536510399,
+              "effective_kappa_gal_mag_95_ci": [
+                461911.10467672726,
+                1001028.6026253526
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.20795323208632202,
+                "fixed_tep": 0.19903892869650278
+              }
+            },
+            "mstar_given_mdyn_z_quiescent": {
+              "amplitude": 0.469867362108219,
+              "amplitude_95_ci": [
+                0.13597263653713976,
+                0.8037620876792982
+              ],
+              "effective_kappa_gal_mag": 451072.6676238902,
+              "effective_kappa_gal_mag_95_ci": [
+                130533.73107565417,
+                771611.6041721263
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.19820612083783176,
+                "fixed_tep": 0.19880206422450147
+              }
+            },
+            "mstar_given_mdyn_sigma_z_quiescent": {
+              "amplitude": 0.4419947346586291,
+              "amplitude_95_ci": [
+                -0.07080185210801532,
+                0.9547913214252735
+              ],
+              "effective_kappa_gal_mag": 424314.9452722839,
+              "effective_kappa_gal_mag_95_ci": [
+                -67969.7780236947,
+                916599.6685682625
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.19731299128649,
+                "fixed_tep": 0.1978221020463995
+              }
+            },
+            "mstar_given_mdyn2_sigma_z_quiescent": {
+              "amplitude": 0.19527189856523933,
+              "amplitude_95_ci": [
+                -0.3706325974712501,
+                0.7611763946017287
+              ],
+              "effective_kappa_gal_mag": 187461.02262262977,
+              "effective_kappa_gal_mag_95_ci": [
+                -355807.2935724001,
+                730729.3388176595
+              ],
+              "leave_one_object_out_rmse_dex": {
+                "baseline": 0.19576074820582515,
+                "fixed_tep": 0.1983916421502654
+              }
+            }
+          },
+          "note": "The per-object signal-to-scatter ratio is not the ensemble detectability at N>2500.  The fixed-unity excess and free dynamical-baseline fits give different amplitudes; population and sigma controls further reduce the positive free-baseline result.  Baseline dependence, not noise alone, limits interpretation."
+        },
+        "T7_legac_eiv_reliability": 0.9474893354090763,
+        "T8_kmos3d_n": 560,
+        "T8_kmos3d_residual_z_rho": 0.22047446907297938,
+        "T8_kmos3d_residual_z_pred": 0.020636745759787647,
+        "T8_kmos3d_amplitude": 0.2642766406626216,
+        "T8_kmos3d_amplitude_95_ci": [
+          0.01659847405617304,
+          0.5119548072690701
+        ],
+        "T8_kmos3d_clean_amplitude": 0.39023118125763384,
+        "T8_kmos3d_clean_amplitude_95_ci": [
+          -0.08388874004880609,
+          0.8643511025640738
+        ],
+        "T8_kmos3d_kernel_shape": {
+          "all": {
+            "n": 560,
+            "gamma_best": 0.0,
+            "gamma_canonical": 0.5,
+            "amplitude_at_best_gamma": 0.08302223428959246,
+            "amplitude_at_canonical": 0.03977895335657374,
+            "delta_rss_canonical_minus_best": 0.04400003687683807,
+            "f_stat_canonical_vs_best": 0.2200299395582204,
+            "p_canonical_vs_best": 0.6392009807414596,
+            "note": "RSS profile; z-lever ~50% in sqrt(1+z) across z=0.6-2.7."
+          },
+          "clean": {
+            "n": 360,
+            "gamma_best": 0.0,
+            "gamma_canonical": 0.5,
+            "amplitude_at_best_gamma": 0.8199387635086277,
+            "amplitude_at_canonical": 0.39023118125763506,
+            "delta_rss_canonical_minus_best": 0.21321089720328246,
+            "f_stat_canonical_vs_best": 1.1344480111300443,
+            "p_canonical_vs_best": 0.2875504078476981,
+            "note": "RSS profile; z-lever ~50% in sqrt(1+z) across z=0.6-2.7."
+          }
+        },
+        "T8_kmos3d_z_interaction_amplitude": {
+          "all": {
+            "n": 560,
+            "amplitude": -0.4972320168283701,
+            "amplitude_se": 0.5221491545444062,
+            "amplitude_95_ci": [
+              -1.5228622014782565,
+              0.5283981678215162
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.7629160664686345,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          },
+          "clean": {
+            "n": 360,
+            "amplitude": -4.17370314245502,
+            "amplitude_se": 1.607546645121805,
+            "amplitude_95_ci": [
+              -7.335215122300488,
+              -1.0121911626095526
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.5394192405719795,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          },
+          "clean_sigma_gt50": {
+            "n": 332,
+            "amplitude": -2.900789034238085,
+            "amplitude_se": 1.6964402830099137,
+            "amplitude_95_ci": [
+              -6.238102878376617,
+              0.43652480990044706
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.4685645740062223,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          }
+        },
+        "T8_kmos3d_sigma_floor_sensitivity": {
+          "all": [
+            {
+              "sigma_min_kms": 0.0,
+              "n": 560,
+              "amplitude": 0.2642766406626216,
+              "amplitude_95_ci": [
+                0.01659847405617304,
+                0.5119548072690701
+              ]
+            },
+            {
+              "sigma_min_kms": 20.0,
+              "n": 556,
+              "amplitude": 0.06184180631317092,
+              "amplitude_95_ci": [
+                -0.20151921966299974,
+                0.3252028322893416
+              ]
+            },
+            {
+              "sigma_min_kms": 30.0,
+              "n": 553,
+              "amplitude": -0.0013487244200347474,
+              "amplitude_95_ci": [
+                -0.2654768335561956,
+                0.2627793847161261
+              ]
+            },
+            {
+              "sigma_min_kms": 40.0,
+              "n": 541,
+              "amplitude": -0.09371840186741946,
+              "amplitude_95_ci": [
+                -0.36592377429585204,
+                0.1784869705610131
+              ]
+            },
+            {
+              "sigma_min_kms": 50.0,
+              "n": 514,
+              "amplitude": -0.3020803094071854,
+              "amplitude_95_ci": [
+                -0.5841278979468338,
+                -0.020032720867536935
+              ]
+            },
+            {
+              "sigma_min_kms": 60.0,
+              "n": 488,
+              "amplitude": -0.37231969704715584,
+              "amplitude_95_ci": [
+                -0.6660142824697111,
+                -0.07862511162460056
+              ]
+            },
+            {
+              "sigma_min_kms": 80.0,
+              "n": 404,
+              "amplitude": -0.44918187389898145,
+              "amplitude_95_ci": [
+                -0.7876448183653395,
+                -0.11071892943262335
+              ]
+            },
+            {
+              "sigma_min_kms": 100.0,
+              "n": 317,
+              "amplitude": -0.69269265485583,
+              "amplitude_95_ci": [
+                -1.1024583615257664,
+                -0.28292694818589365
+              ]
+            }
+          ],
+          "clean": [
+            {
+              "sigma_min_kms": 0.0,
+              "n": 360,
+              "amplitude": 0.39023118125763384,
+              "amplitude_95_ci": [
+                -0.08388874004880609,
+                0.8643511025640738
+              ]
+            },
+            {
+              "sigma_min_kms": 20.0,
+              "n": 359,
+              "amplitude": 0.19331515577979352,
+              "amplitude_95_ci": [
+                -0.29044573530498013,
+                0.6770760468645671
+              ]
+            },
+            {
+              "sigma_min_kms": 30.0,
+              "n": 357,
+              "amplitude": 0.12208133927589503,
+              "amplitude_95_ci": [
+                -0.36289239153327585,
+                0.6070550700850659
+              ]
+            },
+            {
+              "sigma_min_kms": 40.0,
+              "n": 348,
+              "amplitude": -0.0148232603770431,
+              "amplitude_95_ci": [
+                -0.518617298288816,
+                0.4889707775347298
+              ]
+            },
+            {
+              "sigma_min_kms": 50.0,
+              "n": 332,
+              "amplitude": -0.3692935833887781,
+              "amplitude_95_ci": [
+                -0.882322430527547,
+                0.14373526374999085
+              ]
+            },
+            {
+              "sigma_min_kms": 60.0,
+              "n": 315,
+              "amplitude": -0.3340941062820826,
+              "amplitude_95_ci": [
+                -0.8749407376548239,
+                0.20675252509065878
+              ]
+            },
+            {
+              "sigma_min_kms": 80.0,
+              "n": 243,
+              "amplitude": -0.3936420607235036,
+              "amplitude_95_ci": [
+                -1.0285654382255265,
+                0.24128131677851938
+              ]
+            },
+            {
+              "sigma_min_kms": 100.0,
+              "n": 170,
+              "amplitude": -1.037619985915792,
+              "amplitude_95_ci": [
+                -1.7742268901806453,
+                -0.30101308165093854
+              ]
+            }
+          ]
+        },
+        "T8_kmos3d_pivot_step_contrast": {
+          "all": {
+            "n_below": 308,
+            "n_above": 252,
+            "observed_step_dex": 0.09911258689718003,
+            "observed_step_ci95": [
+              0.03995852099752723,
+              0.1568616041734191
+            ],
+            "predicted_step_dex": 0.2476643700776694,
+            "predicted_step_residual_space_dex": -0.012808361990611949,
+            "observed_over_predicted": -7.738115691126301,
+            "note": "The smooth baseline absorbs most of the pivot kink, so the identifiable prediction is the residual-space step."
+          },
+          "clean": {
+            "n_below": 234,
+            "n_above": 126,
+            "observed_step_dex": 0.07631212346329681,
+            "observed_step_ci95": [
+              -0.0008282921348276177,
+              0.15417711874982232
+            ],
+            "predicted_step_dex": 0.18209804041284283,
+            "predicted_step_residual_space_dex": 0.008843089637457675,
+            "observed_over_predicted": 8.629577058684662,
+            "note": "The smooth baseline absorbs most of the pivot kink, so the identifiable prediction is the residual-space step."
+          },
+          "clean_sigma_gt50": {
+            "n_below": 206,
+            "n_above": 126,
+            "observed_step_dex": -0.010657103582294053,
+            "observed_step_ci95": [
+              -0.06426379806177282,
+              0.04699592719509191
+            ],
+            "predicted_step_dex": 0.17787777462775922,
+            "predicted_step_residual_space_dex": -0.02404327709336154,
+            "observed_over_predicted": 0.4432467147016547,
+            "note": "The smooth baseline absorbs most of the pivot kink, so the identifiable prediction is the residual-space step."
+          }
+        },
+        "T3_z_interaction_amplitude": {
+          "all": {
+            "n": 63,
+            "amplitude": 1.5222545740940887,
+            "amplitude_se": 1.2521027653092986,
+            "amplitude_95_ci": [
+              -0.984101423172133,
+              4.028610571360311
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.27624705268682137,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          },
+          "z_gt_3": {
+            "n": 47,
+            "amplitude": -3.556481115446057,
+            "amplitude_se": 5.434950354979964,
+            "amplitude_95_ci": [
+              -14.524654982557731,
+              7.411692751665616
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.21007459753739785,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          },
+          "z_gt_4": {
+            "n": 38,
+            "amplitude": -2.2526839538784813,
+            "amplitude_se": 9.057478845683143,
+            "amplitude_95_ci": [
+              -20.680263221744607,
+              16.174895313987644
+            ],
+            "canonical_amplitude": 1.0,
+            "interaction_orthogonal_variance_fraction": 0.27383558679360215,
+            "note": "Only the sigma^2 x sqrt(1+z) cross term is fitted; additive mass-dispersion baselines cannot absorb this component."
+          }
+        },
+        "T3_mass_excess_channel": {
+          "n": 62,
+          "z_min": 1.17,
+          "z_max": 7.61,
+          "predicted_spread_dex": 0.26972847689964763,
+          "raw_spearman_excess_pred": 0.4498142685735739,
+          "partial_rho_given_z": 0.1928560047477432,
+          "p_given_z": 0.1364580881417702,
+          "partial_rho_given_sigma_z": 0.1145692579628671,
+          "p_given_sigma_z": 0.3833958606119401,
+          "amplitude_linear_baseline": 0.8035740076485764,
+          "amplitude_linear_baseline_95_ci": [
+            -0.27726801008675683,
+            1.8844160253839097
+          ],
+          "amplitude_quadratic_baseline": 2.241507238161363,
+          "note": "Raw excess-pred correlation is largely the shared depth dependence; the discriminating content is the partial correlation and the flexible-baseline amplitude."
+        },
+        "methodology_note": "Mass-circularity-avoiding test on a combined catalog of N=85 galaxies; the 63 measured dispersions enter the fits while dispersion upper limits are retained as bounds. The canonical direct response is computed from measured dispersion and redshift with zero dependence on SED-fitted M* or Mdyn. The key test (T3) compares the response against raw dispersion and fits the amplitude of the fixed mass correction against a log(sigma)+z baseline. Separate anchor strata keep the high-z catalog clean: LEGA-C DR3 (T7, z~0.6-1.0, absorption) returns a benchmark-consistent amplitude in its BaStA golden subset under the prespecified baseline with direction-consistent above-pivot trends, but the sigma-structured amplitude is ~98% collinear with a flexible mass-dispersion baseline and therefore statistically unidentified; KMOS3D (T8, z~0.6-2.7, emission) shows a positive clean-subset amplitude that is carried by unresolved low-dispersion widths and is null-to-negative at sigma>50 km/s; neither stratum shows the predicted inverted trend below the sigma_ref pivot."
       }
     }
   }

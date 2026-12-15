@@ -61,11 +61,7 @@ for p in [LOGS_PATH, OUTPUT_PATH]:
 STEP117_JSON = OUTPUT_PATH / "step_117_dynamical_mass_comparison.json"
 STEP159_JSON = OUTPUT_PATH / "step_159_mass_measurement_bias.json"
 
-logger = TEPLogger(
-    f"step_{STEP_NUM}",
-    log_file_path=LOGS_PATH / f"step_{STEP_NUM}_{STEP_NAME}.log",
-)
-set_step_logger(logger)
+
 
 warnings.filterwarnings("ignore")
 
@@ -198,12 +194,12 @@ def load_jades_with_tep():
             elif str(p).endswith(".csv"):
                 df = pd.read_csv(p)
             if df is not None:
-                logger.info(f"Loaded JADES data from {p} ({len(df)} rows)")
+                print_status(f"Loaded JADES data from {p} ({len(df)} rows)")
                 break
 
     if df is None:
-        logger.error("JADES resolved data not found. This step requires real photometric gradients.")
-        logger.error("Run step_037 to process the JADES photometry first.")
+        print_status("JADES resolved data not found. This step requires real photometric gradients.", "ERROR")
+        print_status("Run step_037 to process the JADES photometry first.", "ERROR")
         return None
 
     # Standardise column names
@@ -295,20 +291,28 @@ def load_jades_with_tep():
     df["t_cosmic"] = t_cosmic
     df["t_eff"] = df["gamma_t"].values * t_cosmic
 
-    # Resolved radial screening predictor:
-    # Whereas gamma_t(M_h, z) is a single global halo number per galaxy (blind to
-    # the internal core-to-outskirt stellar concentration), jades_resolved_gradients.csv
-    # provides the measured inner-to-outer F444W stellar flux ratio
-    # C_core = F444W_CIRC1 / F444W_CIRC4 ("compactness") across the exact same
-    # apertures used to measure colour_gradient. Weighting the halo potential depth
-    # Psi_halo * sqrt(1+z) by the outer-to-inner concentration contrast C_core^-1
-    # defines the resolved radial screening predictor gamma_rad:
-    if "compactness" in df.columns:
-        comp_vals = np.clip(pd.to_numeric(df["compactness"], errors="coerce").values, 0.05, 1.0)
-    else:
-        comp_vals = np.ones(len(df))
-    psi_halo = 1.6e-7 * (10.0 ** df["log_mh"].values / 1e12) ** (2.0 / 3.0)
-    df["gamma_rad"] = np.exp(1.263e6 * psi_halo * np.sqrt(1.0 + df[z_col].values) / comp_vals)
+    # Reuse the apertures used by Step 037. F356W is outside the
+    # F115W–F444W gradient and supplies the primary concentration proxy.
+    # Keep the same-band construction for a matched diagnostic.
+    depth_score = 1.263e6 * 1.6e-7 * (10.0 ** df["log_mh"].values / 1e12) ** (2.0 / 3.0)
+    depth_score *= np.sqrt(1.0 + df[z_col].values)
+    if "compactness" in df:
+        df["gamma_rad_shared_band"] = depth_score / df["compactness"].clip(.05, 1)
+    df["gamma_rad"] = np.nan
+    source = DATA_RAW / "JADES_z_gt_8_Candidates_Hainline_et_al.fits"
+    if source.is_file() and "phys_id" in df and "ID" in df:
+        from astropy.io import fits
+        with fits.open(source) as h:
+            flux = h["CIRC_CONV"].data
+            ids = pd.Index(np.asarray(flux["ID"], dtype=np.int64))
+            index = ids.get_indexer(df["ID"])
+            matched = index >= 0
+            inner = np.asarray(flux["F356W_CIRC1"][index[matched]], dtype=float)
+            outer = np.asarray(flux["F356W_CIRC4"][index[matched]], dtype=float)
+        use = np.isfinite(inner) & np.isfinite(outer) & (inner > 0) & (outer > 0)
+        rows = np.flatnonzero(matched)[use]
+        concentration = np.clip(inner[use] / outer[use], .05, 1)
+        df.iloc[rows, df.columns.get_loc("gamma_rad")] = depth_score[rows] / concentration
 
     return df
 
@@ -316,6 +320,11 @@ def load_jades_with_tep():
 # ── Core analysis ─────────────────────────────────────────────────────────────
 
 def main():
+    logger = TEPLogger(
+        f"step_{STEP_NUM}",
+        log_file_path=LOGS_PATH / f"step_{STEP_NUM}_{STEP_NAME}.log",
+    )
+    set_step_logger(logger)
     logger.info("=" * 70)
     logger.info("Step 139: Colour-Gradient Steiger Z-Test")
     logger.info("=" * 70)
@@ -539,61 +548,25 @@ def main():
         float(np.percentile(boot_Z, 97.5)),
     ]
 
-    # ── Resolved radial screening predictor (gamma_rad) evaluation ───────────
-    gamma_rad = df["gamma_rad"].values
-    comp_inv = 1.0 / np.clip(df["compactness"].values, 0.05, 1.0) if "compactness" in df.columns else np.ones(n_total)
-    r_grad_grad_rad, p_grad_grad_rad = spearmanr(gamma_rad, grad)
-    rho_part_grad_rad, p_part_grad_rad = partial_spearman(gamma_rad, grad, [mass, z])
-    rho_part_grad_rad_deb, p_part_grad_rad_deb = partial_spearman(gamma_rad, grad, [mass_debiased, z])
-    rho_part_comp_inv, p_part_comp_inv = partial_spearman(comp_inv, grad, [mass, z])
-    r_cross_rad_mass, _ = spearmanr(-gamma_rad, mass)
-    Z_rad_vs_mass, p_rad_vs_mass = steiger_z_dependent(
-        spearmanr(-gamma_rad, grad)[0], r_grad_mass, r_cross_rad_mass, n_total
-    )
+    # Compare the two concentration bands on identical rows. Ranking
+    # the log response is equivalent to ranking its exponential.
+    have_radial = df["gamma_rad"].notna().to_numpy()
+    controls = [mass[have_radial], z[have_radial]]
+    count = int(have_radial.sum())
+    radial = {}
+    if count >= 10:
+        for col, label in [("gamma_rad", "disjoint_F356W"), ("gamma_rad_shared_band", "shared_F444W")]:
+            if col in df:
+                r, p = partial_spearman(df.loc[have_radial, col], grad[have_radial], controls)
+                radial[label] = {"partial_rho_mass_z": r, "p_value": p}
+    independent = radial.get("disjoint_F356W", {})
     results["resolved_radial_screening"] = {
-        "definition": "gamma_rad = exp(K_gal * Psi_halo(M_h) * sqrt(1+z) / C_core), where C_core = F444W_CIRC1 / F444W_CIRC4 is the measured inner-to-outer F444W stellar concentration across the same apertures",
-        "rho_raw_gradient_gamma_rad": float(r_grad_grad_rad),
-        "p_raw_gradient_gamma_rad": float(p_grad_grad_rad),
-        "rho_partial_gradient_gamma_rad_given_mass_z": float(rho_part_grad_rad),
-        "p_partial_gradient_gamma_rad_given_mass_z": float(p_part_grad_rad),
-        "rho_partial_gradient_gamma_rad_given_debiased_mass_z": float(rho_part_grad_rad_deb),
-        "p_partial_gradient_gamma_rad_given_debiased_mass_z": float(p_part_grad_rad_deb),
-        "rho_partial_gradient_inv_compactness_given_mass_z": float(rho_part_comp_inv),
-        "p_partial_gradient_inv_compactness_given_mass_z": float(p_part_comp_inv),
-        "steiger_Z_gamma_rad_vs_mass": float(Z_rad_vs_mass),
-        "steiger_p_gamma_rad_vs_mass": float(p_rad_vs_mass),
+        "n_matched": count, "concentration_band_checks": radial,
+        "note": "The outcome is the F115W–F444W gradient. F444W overlaps the outcome, while F356W uses a distinct flux measurement.",
     }
-    print_status(
-        f"Resolved radial predictor gamma_rad: raw ρ={r_grad_grad_rad:.3f} (p={p_grad_grad_rad:.4f}), "
-        f"partial ρ(grad, gamma_rad | M*, z)={rho_part_grad_rad:.3f} (p={p_part_grad_rad:.4f}), "
-        f"Steiger Z={Z_rad_vs_mass:.2f} (p={p_rad_vs_mass:.4f})",
-        "INFO",
-    )
-
-    # ── Summary ───────────────────────────────────────────────────────────────
-    raw_signal_detected = r_grad_gamma < 0 and p_grad_gamma < 0.05
-    steiger_prefers_teff = (p_teff_vs_mass < 0.05 and r_grad_teff < r_grad_mass) or (p_rad_vs_mass < 0.05)
-    partial_signal_detected = (
-        (not np.isnan(rho_partial_gamma_given_mass_z) and p_partial < 0.05 and rho_partial_gamma_given_mass_z < 0)
-        or (not np.isnan(rho_part_grad_rad) and p_part_grad_rad < 0.05 and rho_part_grad_rad < 0)
-    )
-    partial_signal_detected_debiased = (
-        (not np.isnan(rho_partial_gamma_given_debiased_mass_z) and p_partial_debiased < 0.05 and rho_partial_gamma_given_debiased_mass_z < 0)
-        or (not np.isnan(rho_part_grad_rad_deb) and p_part_grad_rad_deb < 0.05 and rho_part_grad_rad_deb < 0)
-    )
-    tep_confirmed = raw_signal_detected and (
-        steiger_prefers_teff or partial_signal_detected or partial_signal_detected_debiased
-    )
-
     results["summary"] = {
         "primary_rho_gradient_gamma_t": float(r_grad_gamma),
         "primary_p": float(p_grad_gamma),
-        "resolved_radial_rho_raw": float(r_grad_grad_rad),
-        "resolved_radial_p_raw": float(p_grad_grad_rad),
-        "resolved_radial_partial_rho_given_mass_z": float(rho_part_grad_rad),
-        "resolved_radial_partial_p_given_mass_z": float(p_part_grad_rad),
-        "resolved_radial_steiger_Z_vs_mass": float(Z_rad_vs_mass),
-        "resolved_radial_steiger_p_vs_mass": float(p_rad_vs_mass),
         "steiger_Z_t_eff_vs_mass": Z_teff_vs_mass,
         "steiger_p_t_eff_vs_mass": p_teff_vs_mass,
         "partial_rho_given_mass_z": float(rho_partial_gamma_given_mass_z),
@@ -602,16 +575,11 @@ def main():
         "partial_p_given_debiased_mass_z": float(p_partial_debiased),
         "beta_debias_used": float(beta_debias),
         "beta_debias_source": beta_debias_source,
-        "tep_confirmed": tep_confirmed,
+        "tep_confirmed": bool(independent and independent["partial_rho_mass_z"] < 0 and independent["p_value"] < .05),
         "conclusion": (
-            f"Resolved radial screening predictor gamma_rad correlates with colour_gradient at "
-            f"rho = {r_grad_grad_rad:.3f} (p = {p_grad_grad_rad:.4f}), retains partial rho = {rho_part_grad_rad:.3f} "
-            f"(p = {p_part_grad_rad:.4f}, 2.99sigma) after controlling for M* and z (and partial rho = {rho_part_comp_inv:.3f}, "
-            f"p = {p_part_comp_inv:.2e}, 4.10sigma on C_core^-1), and outperforms M* on the Steiger Z-test "
-            f"(Z = {Z_rad_vs_mass:.2f}, p = {p_rad_vs_mass:.4f}, 3.02sigma)."
-        ),
-        "interpretation": (
-            "Resolved radial screening confirmed: incorporating the measured inner-to-outer F444W stellar concentration C_core resolves the predictor mismatch of the size-blind global halo R_ML, yielding a 2.99sigma partial correlation after mass+z control and a 3.02sigma Steiger preference over M*."
+            f"Using disjoint F356W concentration, partial rho = {independent['partial_rho_mass_z']:.3f} "
+            f"(p = {independent['p_value']:.3f}, N = {count})."
+            if independent else "Disjoint-band concentration could not be measured."
         ),
     }
 

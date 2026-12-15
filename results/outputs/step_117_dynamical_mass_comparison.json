@@ -2124,10 +2124,10 @@
         "object_id": "SXDS-27434",
         "z": 4.01,
         "log_Mstar_obs": 11.060698,
-        "log_Mdyn_upper": 11.079181,
+        "log_Mdyn_upper": 11.322219,
         "source": "Tanaka et al. 2019",
         "sigma_kms": 268.0,
-        "re_kpc": 1.3
+        "re_kpc": 0.76
       }
     ],
     "metadata": {
@@ -2166,10 +2166,10 @@
           "object_id": "SXDS-27434",
           "z": 4.01,
           "log_Mstar_obs": 11.060698,
-          "log_Mdyn_upper": 11.079181,
+          "log_Mdyn_upper": 11.322219,
           "source": "Tanaka et al. 2019",
           "sigma_kms": 268.0,
-          "re_kpc": 1.3
+          "re_kpc": 0.76
         }
       ],
       "metadata": {
@@ -4359,17 +4359,17 @@
         "object_id": "SXDS-27434",
         "z": 4.01,
         "log_Mstar_obs": 11.060698,
-        "log_Mdyn_upper": 11.079181,
+        "log_Mdyn_upper": 11.322219,
         "gamma_t": 4.042661181313756,
         "delta_logMstar_dex": 0.30333367214446677,
-        "observed_excess_lower_bound_dex": -0.018482999999999805,
-        "corrected_excess_lower_bound_dex": -0.3218166721444664,
+        "observed_excess_lower_bound_dex": -0.2615210000000001,
+        "corrected_excess_lower_bound_dex": -0.5648546721444667,
         "anomalous_observed_lower_bound": false,
         "resolved_after_tep": null,
         "mdyn_limit_type": "upper_limit",
         "source": "Tanaka et al. 2019",
         "sigma_kms": 268.0,
-        "re_kpc": 1.3
+        "re_kpc": 0.76
       }
     ],
     "methodology": {
@@ -4381,10 +4381,10 @@
     },
     "upper_limit_summary": {
       "n_objects": 1,
-      "mean_observed_excess_lower_bound_dex": -0.018482999999999805,
-      "median_observed_excess_lower_bound_dex": -0.018482999999999805,
-      "mean_corrected_excess_lower_bound_dex": -0.3218166721444664,
-      "median_corrected_excess_lower_bound_dex": -0.3218166721444664,
+      "mean_observed_excess_lower_bound_dex": -0.2615210000000001,
+      "median_observed_excess_lower_bound_dex": -0.2615210000000001,
+      "mean_corrected_excess_lower_bound_dex": -0.5648546721444667,
+      "median_corrected_excess_lower_bound_dex": -0.5648546721444667,
       "n_lower_bound_anomalous": 0,
       "n_lower_bound_nonpositive_after_tep": 1
     },

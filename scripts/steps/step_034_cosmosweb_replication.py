@@ -54,7 +54,12 @@ def load_cosmosweb_data():
         return None
     
     df = pd.read_csv(cosmosweb_file)
-    print_status(f"Loaded COSMOS-Web z>8 sample: N = {len(df)}", "INFO")
+    if 'source_type' not in df.columns or not df['source_type'].eq(0).all():
+        raise ValueError(
+            "COSMOS-Web z>8 sample must enforce LePHARE galaxy class (source_type == 0). "
+            "Re-run step_033_cosmosweb_download.py first."
+        )
+    print_status(f"Loaded COSMOS-Web z>8 galaxy sample (source_type == 0): N = {len(df)}", "INFO")
     
     # Rename columns for consistency
     df = df.rename(columns={'z_phot': 'z_phot', 'log_Mstar': 'log_Mstar', 'dust': 'dust'})
@@ -82,13 +87,11 @@ def test_mass_dust_correlation(df, sample_name):
     print_status(f"MASS-DUST CORRELATION: {sample_name}", "INFO")
     print_status(f"{'='*60}", "INFO")
     
-    # Filter for valid dust measurements (dust > 0, like UNCOVER)
-    # Note: 65% of COSMOS-Web z>8 galaxies have dust=0, which may indicate
-    # missing data or detection limits. We filter to dust > 0 for fair comparison.
+    # LePHARE can select a zero-reddening template.
     df_valid = df.dropna(subset=['dust'])
-    df_valid = df_valid[df_valid['dust'] > 0]  # Changed from >= 0 to > 0
+    df_valid = df_valid[df_valid['dust'] >= 0]
     
-    print_status(f"Sample size (dust > 0): N = {len(df_valid)}", "INFO")
+    print_status(f"Sample size (dust >= 0): N = {len(df_valid)}", "INFO")
     print_status(f"Redshift range: z = {df_valid['z_phot'].min():.1f} - {df_valid['z_phot'].max():.1f}", "INFO")
     
     if len(df_valid) < 10:
@@ -132,7 +135,7 @@ def test_gamma_dust_correlation(df, sample_name):
     print_status(f"\nΓ_t-DUST CORRELATION: {sample_name}", "INFO")
     
     df_valid = df.dropna(subset=['dust'])
-    df_valid = df_valid[df_valid['dust'] > 0]  # Filter to dust > 0
+    df_valid = df_valid[df_valid['dust'] >= 0]  # Filter to dust >= 0
     df_valid = df_valid.dropna(subset=['gamma_t', 'log_Mstar']).copy()
     
     if len(df_valid) < 10:
@@ -165,7 +168,7 @@ def test_teff_dust_correlation(df, sample_name):
     print_status(f"\nt_eff-DUST CORRELATION: {sample_name}", "INFO")
     
     df_valid = df.dropna(subset=['dust'])
-    df_valid = df_valid[df_valid['dust'] > 0]  # Filter to dust > 0
+    df_valid = df_valid[df_valid['dust'] >= 0]  # Filter to dust >= 0
     
     if len(df_valid) < 10:
         return None
@@ -225,6 +228,14 @@ def main():
     
     results['cosmosweb_source'] = 'cosmosweb_real'
     results['cosmosweb_n'] = len(cosmosweb)
+    results['cosmosweb_selection'] = 'LePHARE type == 0 (galaxies only)'
+    step033_path = OUTPUT_PATH / "step_033_cosmosweb_download.json"
+    if step033_path.exists():
+        step033_meta = json.loads(step033_path.read_text())
+        if "qso_z8_audit" in step033_meta:
+            results['qso_exclusion_audit'] = step033_meta['qso_z8_audit']
+        if "audit_files" in step033_meta:
+            results['audit_files'] = step033_meta['audit_files']
     
     # Test mass-dust correlation
     mass_dust = test_mass_dust_correlation(cosmosweb, "COSMOS-Web z>8")

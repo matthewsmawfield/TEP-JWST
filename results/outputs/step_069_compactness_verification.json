@@ -1,9 +1,9 @@
 {
   "step": 87,
   "name": "Compactness Verification",
-  "n_matched": 40,
-  "calibration_k": 3.062027401483649e-11,
-  "mean_boost": 1.242357848043212,
-  "median_boost": 1.3225000450298197,
+  "n_matched": 39,
+  "calibration_k": 2.7495867801035486e-11,
+  "mean_boost": 1.2269629210053652,
+  "median_boost": 1.3158798083088967,
   "conclusion": "Resolved"
 }

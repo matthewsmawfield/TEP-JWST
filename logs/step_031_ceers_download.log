@@ -1,12 +1,17 @@
-[13:25:17] INFO        ======================================================================
-[13:25:17] INFO        STEP 34: CEERS Data Download and Processing
-[13:25:17] INFO        ======================================================================
-[13:25:17] INFO    
-[13:25:17] INFO    Already present: ceers_cat_v1.0.fits.gz (204.0 MB) — skipping download.
-[13:25:18] INFO        
-CEERS processed data already exists:
-[13:25:18] INFO          High-z sample (z > 4): N = 10483
-[13:25:18] INFO          z > 8 sample: N = 82
-[13:25:18] INFO    
-[13:25:18] INFO        Step 031 complete.
-[13:25:18] INFO        CEERS z > 8 sample ready for analysis: N = 82
+[23:38:22] INFO        ======================================================================
+[23:38:22] INFO        STEP 34: CEERS Data Download and Processing
+[23:38:22] INFO        ======================================================================
+[23:38:22] INFO    
+[23:38:22] INFO    Already present: ceers_cat_v1.0.fits.gz (204.0 MB) — skipping download.
+[23:38:22] INFO        
+Processing CEERS catalog...
+[23:38:24] INFO        Total sources: 87345
+[23:38:24] INFO        Saved 4721 high-z rows and 211 at z >= 8
+[23:38:24] INFO        
+z > 8 sample statistics:
+[23:38:24] INFO          z range: 8.01 - 11.93
+[23:38:24] INFO          log(M*) range: 6.85 - 11.19
+[23:38:24] INFO          E(B-V) range: 0.00 - 1.20
+[23:38:24] INFO    
+[23:38:24] INFO        Step 031 complete.
+[23:38:24] INFO        CEERS z > 8 sample ready for analysis: N = 211

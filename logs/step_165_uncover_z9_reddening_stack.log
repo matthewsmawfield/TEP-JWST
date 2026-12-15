@@ -1,6 +1,6 @@
-[14:01:23] INFO    ═══ STEP 165: UNCOVER z=9-12 stacked reddening surrogate
-[14:01:23] INFO        Selected N=122 galaxies at z=9-12 with dust2 posteriors
-[14:01:23] INFO          Posterior-broad subset: N=61, median σ_dust2=0.493
-[14:01:24] INFO        Built 4 contrasts: full q33/q67, full q25/q75, broad q33/q67, broad q25/q75
-[14:01:24] INFO        Primary broad-tail dust2 contrast Δ=0.287 with 95% CI [0.101, 0.480]
-[14:01:24] INFO        The posterior-broad z=9-12 tail shows a supportive stacked reddening contrast: high-Gamma_t objects are redder on average in dust2 and rest-frame colours even where individual posteriors are broad.
+[23:42:38] INFO    ═══ STEP 165: UNCOVER z=9-12 stacked reddening surrogate
+[23:42:38] INFO        Selected N=163 galaxies at z=9-12 with dust2 posteriors
+[23:42:38] INFO          Posterior-broad subset: N=82, median σ_dust2=0.516
+[23:42:39] INFO        Built 4 contrasts: full q33/q67, full q25/q75, broad q33/q67, broad q25/q75
+[23:42:39] INFO        Primary broad-tail dust2 contrast Δ=0.586 with 95% CI [0.490, 0.685]
+[23:42:39] INFO        The posterior-broad z=9-12 tail shows a supportive stacked reddening contrast: high-Gamma_t objects are redder on average in dust2 and rest-frame colours even where individual posteriors are broad.

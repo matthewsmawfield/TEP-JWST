@@ -1,59 +1,57 @@
-[13:28:40] INFO        ============================================================
-[13:28:40] INFO        STEP 152: UNCOVER DR4 Full SPS Catalog (MegaScience)
-[13:28:40] INFO        ============================================================
-[13:28:40] INFO    >>> Loading full DR4 SPS: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/data/raw/uncover/UNCOVER_DR4_SPS_catalog.fits
-[13:28:40] INFO        Full DR4 SPS: N = 74020
-[13:28:40] INFO        After quality cuts (z>4.0, M*>8.0, use_phot): N = 2628
-[13:28:40] INFO          z>5: N = 1690
-[13:28:40] INFO          z>7: N = 860
-[13:28:40] INFO          z>8: N = 731
-[13:28:40] INFO    >>> Applying TEP model (z from 'z_phot')...
-[13:28:40] INFO        Gamma_t computed for 2628 sources
-[13:28:40] INFO          Median Gamma_t: 0.626
-[13:28:40] INFO        Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/interim/step_152_uncover_dr4_full_sps.csv (N=2628)
-[13:28:40] INFO    >>> Analyzing TEP signal (full photometric SPS)...
-[13:28:40] INFO        ρ(Γ_t, dust2) [z_gt_4]: -0.155, p=1.3619751630539448e-15, N=2628
-[13:28:40] INFO        ρ(Γ_t, dust2) [z_gt_5]: -0.053, p=0.030859563942036, N=1690
-[13:28:40] INFO        ρ(Γ_t, dust2) [z_gt_7]: 0.170, p=5.328269504632924e-07, N=860
-[13:28:40] INFO        ρ(Γ_t, dust2) [z_gt_8]: 0.194, p=1.2556043993348065e-07, N=731
-[13:28:40] INFO        ρ(Γ_t, mwa) [z_gt_4]: 0.494, p=9.939829468580512e-162, N=2628
-[13:28:40] INFO        ρ(Γ_t, mwa) [z_gt_7]: 0.369, p=3.772549917969857e-29, N=860
-[13:28:40] INFO        ρ(Γ_t, met) [z>4]: -0.100, p=2.559400237018838e-07, N=2628
-[13:28:40] INFO        ρ_partial(Γ_t, dust2 | M*, z) [z>4]: 0.292, p=9.890337111914125e-53, N=2628
-[13:28:40] INFO          z=4-5: ρ=-0.018, p=0.5769545449693396, N=938
-[13:28:40] INFO          z=5-6: ρ=0.002, p=0.9697844125146667, N=505
-[13:28:40] INFO          z=6-7: ρ=-0.033, p=0.556780315950045, N=325
-[13:28:40] INFO          z=7-8: ρ=0.319, p=0.000223628631295081, N=129
-[13:28:40] INFO          z=8-9: ρ=0.631, p=1.3542627112908851e-08, N=66
-[13:28:40] INFO          z=9-12: ρ=0.092, p=0.3150665794360357, N=122
-[13:28:40] INFO        AGB threshold (t_eff>0.3 Gyr): dust2 ratio=0.50, p=1.0
-[13:28:40] INFO        ----------------------------------------
-[13:28:40] INFO    >>> Loading DR4 zspec SPS: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/data/raw/uncover/UNCOVER_DR4_SPS_zspec_catalog.fits
-[13:28:40] INFO        DR4 zspec SPS: N = 668
-[13:28:40] INFO        zspec after cuts (qual>=2, z>0.5, M*>8): N = 203
-[13:28:40] INFO          z>4: N = 53
-[13:28:40] INFO          z>5: N = 35
-[13:28:40] INFO          z>7: N = 12
-[13:28:40] INFO    >>> Applying TEP model (z from 'z_spec')...
-[13:28:40] INFO        Gamma_t computed for 203 sources
-[13:28:40] INFO          Median Gamma_t: 0.719
-[13:28:40] INFO        Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/interim/step_152_uncover_dr4_zspec.csv (N=203)
-[13:28:40] INFO    >>> Analyzing TEP signal (zspec SPS)...
-[13:28:40] INFO        ρ(Γ_t, dust2) [zspec, z_gt_2]: 0.529, p=5.405897143614269e-13, N=161
-[13:28:40] INFO        ρ(Γ_t, dust2) [zspec, z_gt_4]: 0.590, p=3.346100340763601e-06, N=53
-[13:28:40] INFO        ρ(Γ_t, dust2) [zspec, z_gt_5]: 0.664, p=1.3760757544294391e-05, N=35
-[13:28:40] INFO        Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_152_uncover_dr4_full_sps.json
-[13:28:40] INFO        ============================================================
-[13:28:40] INFO        SUMMARY
-[13:28:40] INFO          Full DR4 SPS (z>4, M*>8): N = 2628
-[13:28:40] INFO          z>7: N = 860
-[13:28:40] INFO          Upgrade vs step_01: 2628/2315 = 1.1×
-[13:28:40] INFO          Zspec SPS (qual>=2): N = 203
-[13:28:40] INFO          dust2_z_gt_4: ρ=-0.155, p=1.3619751630539448e-15, N=2628
-[13:28:40] INFO          dust2_z_gt_5: ρ=-0.053, p=0.030859563942036, N=1690
-[13:28:40] INFO          dust2_z_gt_7: ρ=0.170, p=5.328269504632924e-07, N=860
-[13:28:40] INFO          dust2_z_gt_8: ρ=0.194, p=1.2556043993348065e-07, N=731
-[13:28:40] INFO          mwa_z_gt_4: ρ=0.494, p=9.939829468580512e-162, N=2628
-[13:28:40] INFO          mwa_z_gt_7: ρ=0.369, p=3.772549917969857e-29, N=860
-[13:28:40] INFO          met_z_gt_4: ρ=-0.100, p=2.559400237018838e-07, N=2628
-[13:28:40] INFO        ============================================================
+[23:37:48] INFO        ============================================================
+[23:37:48] INFO        STEP 152: UNCOVER DR4 Full SPS Catalog (MegaScience)
+[23:37:48] INFO        ============================================================
+[23:37:48] INFO    >>> Loading full DR4 SPS: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/data/raw/uncover/UNCOVER_DR4_SPS_catalog.fits
+[23:37:48] INFO        Full DR4 SPS: N = 74020
+[23:37:48] INFO        After quality cuts (z>4.0, M*>8.0, use_phot): N = 2645
+[23:37:48] INFO          z>5: N = 1762
+[23:37:48] INFO          z>7: N = 946
+[23:37:48] INFO          z>8: N = 742
+[23:37:48] INFO    >>> Applying TEP model (z from 'z_phot')...
+[23:37:48] INFO        Median response: 0.617
+[23:37:48] INFO        Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/interim/step_152_uncover_dr4_full_sps.csv (N=2645)
+[23:37:48] INFO    >>> Analyzing TEP signal (full photometric SPS)...
+[23:37:48] INFO        ρ(Γ_t, dust2) [z_gt_4]: -0.134, p=4.88702459702757e-12, N=2645
+[23:37:48] INFO        ρ(Γ_t, dust2) [z_gt_5]: 0.027, p=0.2626822416395899, N=1762
+[23:37:48] INFO        ρ(Γ_t, dust2) [z_gt_7]: 0.522, p=2.8216637214092108e-67, N=946
+[23:37:48] INFO        ρ(Γ_t, dust2) [z_gt_8]: 0.551, p=5.11742855728701e-60, N=742
+[23:37:48] INFO        ρ(Γ_t, mwa) [z_gt_4]: 0.696, p=1e-300, N=2645
+[23:37:48] INFO        ρ(Γ_t, mwa) [z_gt_7]: 0.559, p=6.492564389209622e-79, N=946
+[23:37:48] INFO        ρ(Γ_t, met) [z>4]: -0.069, p=0.0003634397177716218, N=2645
+[23:37:48] INFO        ρ_partial(Γ_t, dust2 | M*, z) [z>4]: 0.260, p=3.585064883556297e-42, N=2645
+[23:37:48] INFO          z=4-5: ρ=0.024, p=0.4821705229602027, N=883
+[23:37:48] INFO          z=5-6: ρ=-0.136, p=0.003045263224978762, N=471
+[23:37:48] INFO          z=6-7: ρ=-0.008, p=0.8775604044547501, N=345
+[23:37:48] INFO          z=7-8: ρ=0.043, p=0.5417439666876798, N=204
+[23:37:48] INFO          z=8-9: ρ=0.455, p=9.659604747623946e-10, N=164
+[23:37:48] INFO          z=9-12: ρ=0.616, p=2.274117213463315e-18, N=163
+[23:37:48] INFO        AGB threshold (t_eff>0.3 Gyr): dust2 ratio=0.91, p=0.11218868190048448
+[23:37:48] INFO        ----------------------------------------
+[23:37:48] INFO    >>> Loading DR4 zspec SPS: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/data/raw/uncover/UNCOVER_DR4_SPS_zspec_catalog.fits
+[23:37:48] INFO        DR4 zspec SPS: N = 668
+[23:37:48] INFO        zspec after cuts (qual>=2, z>0.5, M*>8): N = 203
+[23:37:48] INFO          z>4: N = 53
+[23:37:48] INFO          z>5: N = 35
+[23:37:48] INFO          z>7: N = 12
+[23:37:48] INFO    >>> Applying TEP model (z from 'z_spec')...
+[23:37:48] INFO        Median response: 0.704
+[23:37:48] INFO        Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/interim/step_152_uncover_dr4_zspec.csv (N=203)
+[23:37:48] INFO    >>> Analyzing TEP signal (zspec SPS)...
+[23:37:48] INFO        ρ(Γ_t, dust2) [zspec, z_gt_2]: 0.527, p=7.215925652512644e-13, N=161
+[23:37:48] INFO        ρ(Γ_t, dust2) [zspec, z_gt_4]: 0.593, p=2.844564336679313e-06, N=53
+[23:37:48] INFO        ρ(Γ_t, dust2) [zspec, z_gt_5]: 0.662, p=1.4561904587468824e-05, N=35
+[23:37:48] INFO        Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_152_uncover_dr4_full_sps.json
+[23:37:48] INFO        ============================================================
+[23:37:48] INFO        SUMMARY
+[23:37:48] INFO          Full DR4 SPS (z>4, M*>8): N = 2645
+[23:37:48] INFO          z>7: N = 946
+[23:37:48] INFO          Upgrade vs step_01: 2645/2315 = 1.1×
+[23:37:48] INFO          Zspec SPS (qual>=2): N = 203
+[23:37:48] INFO          dust2_z_gt_4: ρ=-0.134, p=4.88702459702757e-12, N=2645
+[23:37:48] INFO          dust2_z_gt_5: ρ=0.027, p=0.2626822416395899, N=1762
+[23:37:48] INFO          dust2_z_gt_7: ρ=0.522, p=2.8216637214092108e-67, N=946
+[23:37:48] INFO          dust2_z_gt_8: ρ=0.551, p=5.11742855728701e-60, N=742
+[23:37:48] INFO          mwa_z_gt_4: ρ=0.696, p=1e-300, N=2645
+[23:37:48] INFO          mwa_z_gt_7: ρ=0.559, p=6.492564389209622e-79, N=946
+[23:37:48] INFO          met_z_gt_4: ρ=-0.069, p=0.0003634397177716218, N=2645
+[23:37:48] INFO        ============================================================

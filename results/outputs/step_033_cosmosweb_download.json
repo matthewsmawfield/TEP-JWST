@@ -1,5 +1,63 @@
 {
   "status": "SUCCESS",
-  "n_z8": 2606,
-  "catalog": "COSMOS-Web DR1 LePhare"
+  "catalog": "COSMOS-Web DR1 LePhare",
+  "galaxy_selection": "type == 0 (LePHARE galaxy class)",
+  "photometry_extension_note": "The local COSMOSWeb_mastercatalog_v1_lephare.fits file contains the LePHARE SED-fitting extension (type, zfinal, zpdf_*, zp_agn, chi2_*, mass_med, ebv_minchi2) and does not bundle the separate master photometry extension (warn_flag, flag_star_hsc). Selection therefore enforces LePHARE type == 0 and retains all LePHARE redshift/AGN diagnostics.",
+  "n_z8": 2511,
+  "n_highz": 49462,
+  "n_z8_qso_excluded": 95,
+  "n_highz_qso_excluded": 684,
+  "catalog_type_counts": {
+    "0": 760933,
+    "1": 16974,
+    "2": 6109
+  },
+  "qso_z8_audit": {
+    "n_qso_excluded": 95,
+    "n_galaxy_retained": 2511,
+    "n_total_before_type_cut": 2606,
+    "n_zfinal_eq_zp_agn": 95,
+    "max_abs_zfinal_minus_zp_agn": 0.0,
+    "median_zfinal_minus_zpdf_med": 6.730500000000001,
+    "p10_zfinal_minus_zpdf_med": 0.17584000000000016,
+    "p90_zfinal_minus_zpdf_med": 8.47316,
+    "mean_log_Mstar_qso": 8.439275789473685,
+    "mean_log_Mstar_galaxy": 8.765437905217047,
+    "mean_dust_qso": 0.3557894736842105,
+    "mean_dust_galaxy": 0.13930704898446836,
+    "spearman_mass_dust_qso_rho": 0.10830158909982814,
+    "spearman_mass_dust_qso_p": 0.2961636687601499
+  },
+  "qso_highz_audit": {
+    "n_qso_excluded": 684,
+    "n_galaxy_retained": 49462,
+    "n_total_before_type_cut": 50146,
+    "n_zfinal_eq_zp_agn": 684,
+    "max_abs_zfinal_minus_zp_agn": 0.0,
+    "median_zfinal_minus_zpdf_med": 0.99695,
+    "p10_zfinal_minus_zpdf_med": -0.3723199999999999,
+    "p90_zfinal_minus_zpdf_med": 6.624490000000001,
+    "mean_log_Mstar_qso": 8.712656169590643,
+    "mean_log_Mstar_galaxy": 8.526521780963167,
+    "mean_dust_qso": 0.32763157894736844,
+    "mean_dust_galaxy": -14.952316930168612,
+    "spearman_mass_dust_qso_rho": 0.16233606791587732,
+    "spearman_mass_dust_qso_p": 1.988277666558883e-05
+  },
+  "retained_columns": [
+    "z_phot",
+    "log_Mstar",
+    "source_type",
+    "dust",
+    "zpdf_med",
+    "zpdf_l68",
+    "zpdf_u68",
+    "zp_agn",
+    "chi2_best",
+    "chi2_agn"
+  ],
+  "audit_files": {
+    "z8_qso_excluded": "data/interim/cosmosweb_z8_qso_excluded.csv",
+    "highz_qso_excluded": "data/interim/cosmosweb_highz_qso_excluded.csv"
+  }
 }

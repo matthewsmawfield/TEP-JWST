@@ -48,9 +48,12 @@
       "object_id": "SXDS-27434",
       "z": 4.01,
       "log_Mstar_obs": 11.060698,
-      "log_Mdyn_upper": 11.079181,
+      "log_Mdyn_upper": 11.322219,
+      "log_Mdyn_source_estimate": 11.113943,
       "sigma_kms": 268.0,
-      "re_kpc": 1.3,
+      "re_kpc": 0.76,
+      "re_kpc_err": 0.20,
+      "re_kpc_upper": 1.3,
       "source": "Tanaka et al. 2019"
     }
   ]

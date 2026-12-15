@@ -45,7 +45,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]  # Repository root
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status  # Centralised logging
-from scripts.utils.tep_model import compute_gamma_t, compute_ml_response_self_consistent, stellar_to_halo_mass_behroozi_like, KAPPA_GAL  # Shared TEP model
+from scripts.utils.tep_model import compute_ml_response_self_consistent, cosmic_time_gyr, high_redshift_sps_exponent, KAPPA_GAL  # Shared TEP model
 from scripts.utils.p_value_utils import format_p_value, safe_json_default  # Safe p-value formatting & JSON serialiser
 
 STEP_NUM = "136"  # Pipeline step number
@@ -207,18 +207,11 @@ def load_survey(name, path, z_col, mass_col, dust_col, z_min=4.0, z_max=10.5, ma
     df = df[(df["z"] >= z_min) & (df["z"] <= z_max) & (df["log_Mstar"] >= mass_min)].copy()
     df = df.dropna(subset=["z", "log_Mstar", "dust"])
 
-    # Compute TEP quantities — the canonical bounded self-consistent response
-    # (the same variable written to the UNCOVER interim products by step_002),
-    # not the unbounded single-pass kernel, whose exponential tail reaches
-    # ~1e26 for extrapolated halo masses and breaks the OLS regression block.
-    from astropy.cosmology import Planck18 as cosmo
-
-    df["log_Mh"] = df.apply(
-        lambda r: stellar_to_halo_mass_behroozi_like(r["log_Mstar"], r["z"]), axis=1
+    z = df["z"].to_numpy()
+    df["gamma_t"], _ = compute_ml_response_self_consistent(
+        df["log_Mstar"].to_numpy(), z, n_sps=high_redshift_sps_exponent(z)
     )
-    r_ml_sc, _ = compute_ml_response_self_consistent(df["log_Mstar"].values, df["z"].values)
-    df["gamma_t"] = r_ml_sc
-    df["t_cosmic"] = df["z"].apply(lambda zz: cosmo.age(zz).value)
+    df["t_cosmic"] = cosmic_time_gyr(z)
     df["t_eff"] = df["gamma_t"] * df["t_cosmic"]
     df["dust_detected"] = (df["dust"] > 0).astype(int)
 
@@ -676,7 +669,18 @@ def main():
     subsample_results = []
     for label, sub_df in subsamples:
         logger.info(f"\nAnalyzing: {label} (N={len(sub_df)})")
+        # Results that pool optical depth and reddening use within-survey
+        # ranks. Positive-dust flags retain the native template decisions.
+        if sub_df["survey"].nunique() > 1:
+            sub_df = sub_df.copy()
+            sub_df["dust"] = sub_df.groupby("survey")["dust"].transform(
+                lambda values: (values.rank() - 0.5) / len(values)
+            )
+            scale = "within-survey midrank percentile"
+        else:
+            scale = "native survey attenuation scale"
         res = analyze_subsample(sub_df, label)
+        res["dust_scale"] = scale
         subsample_results.append(res)
 
         if not res.get("skipped"):
@@ -709,7 +713,11 @@ def main():
     logger.info("=" * 60)
     logger.info("AGB Threshold Discrimination")
     logger.info("=" * 60)
-    results["agb_threshold"] = analyze_agb_threshold(df, threshold_gyr=0.3)
+    results["agb_threshold_by_survey"] = {
+        survey: analyze_agb_threshold(rows, threshold_gyr=0.3)
+        for survey, rows in df.groupby("survey")
+    }
+    results["agb_threshold"] = results["agb_threshold_by_survey"]["UNCOVER"]
 
     agb = results["agb_threshold"]
     if not agb.get("skipped"):

@@ -36,8 +36,6 @@ import sys
 import numpy as np
 import pandas as pd
 from astropy.io import fits
-from astropy.cosmology import Planck18 as cosmo
-import astropy.units as u
 from pathlib import Path
 from scipy import stats
 import json
@@ -51,7 +49,9 @@ from scripts.utils.logger import TEPLogger, set_step_logger, print_status  # Cen
 from scripts.utils.p_value_utils import format_p_value, safe_json_default  # Safe p-value formatting & JSON serialiser
 from scripts.utils.downloader import smart_download  # Robust HTTP download utility
 from scripts.utils.tep_model import (
-    tep_alpha, compute_gamma_t as tep_gamma, isochrony_mass_bias  # Shared TEP model
+    compute_ml_response_self_consistent, cosmic_time_gyr,
+    high_redshift_sps_exponent, ml_inference_bias, stellar_to_halo_mass_behroozi_like,
+    tep_alpha,
 )
 
 STEP_NUM = "152"  # Pipeline step number
@@ -78,7 +78,6 @@ for p in [INTERIM_PATH, OUTPUT_PATH, LOGS_PATH]:
 logger = TEPLogger(f"step_{STEP_NUM}", log_file_path=LOGS_PATH / f"step_{STEP_NUM}_{STEP_NAME}.log")
 set_step_logger(logger)
 
-DELTA_LOG_MH = 2.0   # log(Mh) = log(M*) + 2.0 (consistent with tep_model.py and step_01/02)
 Z_MIN = 4.0
 LOG_MSTAR_MIN = 8.0
 
@@ -116,7 +115,8 @@ def load_full_sps():
             'dec': np.array(d['dec'], dtype=float),
             'use_phot': np.array(d['use_phot'], dtype=int),
             'z_spec': np.array(d['z_spec'], dtype=float),
-            'z_phot': np.array(d['z_ml'], dtype=float),
+            'z_phot': np.array(d['z_50'], dtype=float),
+            'z_ml': np.array(d['z_ml'], dtype=float),
             'z_16': np.array(d['z_16'], dtype=float),
             'z_84': np.array(d['z_84'], dtype=float),
             'log_Mstar': np.array(d['mstar_50'], dtype=float),
@@ -228,44 +228,17 @@ def apply_tep(df, z_col='z_phot'):
     """Apply TEP model to compute Gamma_t and related quantities."""
     print_status(f"Applying TEP model (z from '{z_col}')...", "PROCESS")
 
-    gamma_t = np.full(len(df), np.nan)
-    t_eff = np.full(len(df), np.nan)
-    log_mh = np.full(len(df), np.nan)
-    ml_bias = np.full(len(df), np.nan)
-    log_mstar_true = np.full(len(df), np.nan)
-    response_z = np.full(len(df), np.nan)
-
-    for i, row in df.iterrows():
-        z = row[z_col]
-        lms = row['log_Mstar']
-        if not (np.isfinite(z) and z > 0.1 and np.isfinite(lms) and lms > 5):
-            continue
-        lmh = lms + DELTA_LOG_MH
-        try:
-            gt = tep_gamma(lmh, z)
-            az = tep_alpha(z)
-            te = cosmo.age(z).to(u.Gyr).value * gt
-            bias = isochrony_mass_bias(gt)  # Linear ratio M_obs/M_true = Gamma_t^n
-            gamma_t[i] = gt
-            t_eff[i] = te
-            log_mh[i] = lmh
-            ml_bias[i] = bias
-            log_mstar_true[i] = lms - np.log10(bias)  # Convert linear ratio to dex correction
-            response_z[i] = az
-        except Exception:
-            pass
-
-    df['gamma_t'] = gamma_t
-    df['t_eff'] = t_eff
-    df['log_Mh'] = log_mh
-    df['ml_bias'] = ml_bias
-    df['log_Mstar_true'] = log_mstar_true
-    df['response_z'] = response_z
-
-    n_valid = np.sum(np.isfinite(df['gamma_t']))
-    print_status(f"Gamma_t computed for {n_valid} sources", "INFO")
-    med_gt = np.nanmedian(df['gamma_t'])
-    print_status(f"  Median Gamma_t: {med_gt:.3f}", "INFO")
+    z = df[z_col].to_numpy(dtype=float)
+    mass = df['log_Mstar'].to_numpy(dtype=float)
+    exponent = high_redshift_sps_exponent(z)
+    response, corrected_mass = compute_ml_response_self_consistent(mass, z, n_sps=exponent)
+    df['gamma_t'] = response
+    df['t_eff'] = cosmic_time_gyr(z) * response
+    df['log_Mh'] = stellar_to_halo_mass_behroozi_like(corrected_mass, z)
+    df['ml_bias'] = ml_inference_bias(response, exponent)
+    df['log_Mstar_true'] = corrected_mass
+    df['response_z'] = tep_alpha(z)
+    print_status(f"Median response: {np.median(response):.3f}", "INFO")
     return df
 
 

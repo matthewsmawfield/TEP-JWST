@@ -2,7 +2,7 @@
 <h2>4. Discussion</h2>
 
 <p>
-The SUSPENSE kinematic comparison (L5) breaks mass circularity. The dynamical $R_{\rm ML}$ predictor retains spectral-age information after stellar-mass and redshift control ($\rho=+0.556$, $p=0.032$), whereas stellar mass contributes no residual signal once $R_{\rm ML}$ is controlled ($\rho=+0.031$, $p=0.91$). The bootstrap $\beta$ CI is $[0.149, 0.746]$. The Bayesian tests support this via the Conventional Comparison, Incremental Test, and TEP-Aware Comparison. In the broader $\sigma$-based expansion ($N=75$, Step 171), evaluating the purely kinematic predictor $R_{\rm ML,\sigma}^{\rm dir}$ under the Virial-exact depth map ($\Psi\propto\sigma^2$, avoiding the $(1+z)^{-1}$ round-trip artifact of combining an expanding-cosmology $\sigma\to M_h(z)$ drift with a $z=0$ frozen $M_h\to\Psi$ conversion) yields a circularity-free partial correlation controlling for redshift of $\rho(R_{\rm ML,\sigma}^{\rm dir}, M_{*,\rm obs} \mid z) = +0.463$ ($p = 2.84 \times 10^{-5}$, $N=75$), $\rho = +0.608$ ($p = 8.43 \times 10^{-7}$, $N=55$ exact-$M_{\rm dyn}$), and $\rho = +0.575$ ($p = 0.0080$, $N=20$ stellar absorption-line kinematics). All five physical subsamples (pooled, absorption, emission, $z\ge4$, and SUSPENSE) agree in residual-$z$ sign under the Virial-exact direct map (5/5), and holding the $z=0$ reference at $z_{\rm ref}=0$ ($\Psi(\sigma)\sqrt{1+z}-\Psi_{\rm ref}$) yields sign agreement across all three $N\ge15$ individual surveys plus the absorption tracer while attenuating the absorption-line residual-$z$ trend by $86.5\%$ ($+0.252 \to +0.034$) and the SUSPENSE trend by $65\%$ ($+0.100 \to -0.035$).
+The SUSPENSE kinematic comparison (L5, $N=15$) avoids using photometric mass to construct the predictor; its stellar-age association is compatible with the TEP response ($\rho=+0.556$, approximate $p=0.049$) and with raw dynamical mass ($\rho=+0.624$). Step 171 now uses the corpus-wide endpoint coordinate $\Psi=\sigma^2/c^2$, rather than an ad hoc virial normalization; this places the reference pivot at $119.9$ km/s and removes a $23\%$ normalization offset relative to the depth coordinate used in Papers 11 and 26. Across the 63 measured dispersions (with 22 upper limits kept separate), the direct endpoint response correlates strongly with stellar mass at fixed redshift ($\rho=+0.667$, $p=3.2\times10^{-9}$, comparable to raw dispersion), constrains a fixed mass correction at $0.84$ times the benchmark (95% CI $[-0.21,1.88]$), and returns a canonical-consistent non-additive cross term ($+1.5\pm1.3$), although sample size and raw-dispersion comparability limit model discrimination. The LEGA-C low-redshift anchor ($z\approx0.8$, where the predicted response spread is $\sim0.12$ dex) bounds identifiability in that regime: the benchmark correction amplitude is recovered in the highest-quality stellar-population subset under the prespecified baseline ($+1.06$, 95% CI $[+0.43,1.69]$; $N=323$; precision-weighted $+1.19$, $[+0.54,1.83]$), the predicted-sign above-pivot redshift trend persists under completeness cuts ($+0.10$, $p=0.010$), and the volume-comparable control attenuates both the apparent missing inverted branch ($+0.48\to+0.05$) and the negative cross term ($-13.7\pm1.3\to-1.6\pm1.4$). The $\sigma$-structured amplitude remains $\sim98\%$ degenerate with intrinsic mass–dispersion curvature, statistically unidentified under a flexible baseline ($-0.62$, $[-2.52,1.29]$ golden), and sensitive to the depth-map prescription. KMOS3D does not resolve this ambiguity because integrated emission widths mix rotation support, beam smearing, and dispersion; its clean-subset amplitude falls through zero at the instrumental floor ($-0.37$ at $\sigma>50$ km/s). The low- and mid-redshift anchors are therefore boundary tests of identifiability and tracer fidelity, not evidence against the high-redshift response.
 </p>
 
 <h3>4.1 The Isochrony Bias Mechanism</h3>
@@ -16,71 +16,15 @@ The primary empirical line (L1: dust–$R_{\rm ML}$ emergence), together with th
 </div>
 
 <p>
-The prespecified canonical TEP magnitude-sector benchmark $\kappa_{\rm gal} = 0.960 \times 10^6$ mag from Paper 11 was fixed before the JWST analysis (with Paper 11's distinct empirical Cepheid-channel fits recovering $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531) \times 10^6$ mag and $\kappa_{\rm Cep}^{44} = (0.665 \pm 0.362) \times 10^6$ mag — bracketing the benchmark with a midpoint of $0.943\times 10^6$ mag, within $1.8\%$ of $0.960\times 10^6$ mag, while Paper 11 Step 62 derives $|\kappa_{P^2}^{\rm pred}(\lambda_0=1)| = 1.196\times 10^6$ mag from the Cepheid envelope density ratio $\rho_T/\langle\rho\rangle(10\text{ d}) = 8.45\times 10^5$ at the unit-transport benchmark $\lambda_0 = 1$ with $|\beta_A| = 1$ fixed by Paper 0, lying at the center of the SH0ES fit $(1.191\pm 0.480)\times 10^6$ mag, $\lambda_0 = 0.995\pm 0.401$, with a $0.5\%$ central-value offset) and then applied to $z > 5$ galaxies with only the physically motivated redshift scaling $\sqrt{1+z}$ and no tuning to JWST data. That it quantitatively accounts for the anomaly is therefore a non-trivial predictive test. TEP is not invoked here as a total replacement for early-galaxy astrophysics; it is invoked as the systematic correction required when photometric inference is forced through the wrong clock.
-</p>
+The prespecified canonical TEP magnitude-sector benchmark $\kappa_{\rm gal} = 0.960 \times 10^6$ mag from Paper 11 was fixed before the JWST analysis. Paper 11's distinct empirical Cepheid-channel fits recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531) \times 10^6$ mag and $\kappa_{\rm Cep}^{44} = (0.885 \pm 0.391) \times 10^6$ mag, bracketing the benchmark ($\hat{\kappa}_{\rm gal} = 0.107\ {\rm mag}$ per $(100\ {\rm km\,s^{-1}})^2$), while Paper 11 derives the inverse-density carrier: the SH0ES $P^2$-carrier fit $(1.352 \pm 0.500) \times 10^4$ mag constrains the amplitude-sector product $\lambda_0 \rho_T = 0.226 \pm 0.084\ {\rm g\,cm^{-3}}$. The benchmark was then applied to $z > 5$ galaxies with only the physically motivated redshift scaling $\sqrt{1+z}$ and no tuning to JWST data. That it quantitatively accounts for the anomaly is therefore a non-trivial predictive test. TEP is not invoked here as a total replacement for early-galaxy astrophysics; it is invoked as the systematic correction required when photometric inference is forced through the wrong clock.</p>
 
 <h3>4.2 Model Discrimination and Bayesian Evidence</h3>
+<p>Steps 176 and 179 compare correlated SED summaries under a shared mass and redshift baseline. Projecting the baseline against the TEP direction changes the competitor’s available predictors and induced priors. The raw mass and redshift comparison measures incremental fit under the stated likelihood. A smooth dust relation with mass and redshift and no TEP term reproduces all four mass-bin correlation signs in 91.9% of 4,000 simulations (Step 178). Spearman correlation compares orderings and is invariant to exponentiating the same latent response.</p>
+<p>The field and dense rank correlations at z &gt; 8 are +0.712 and +0.484. The response spans a narrower range in the dense group. The adjusted dense-minus-field slope difference is -3.03 (approximate HC3 95% interval [-23.96, +17.90], Step 138).</p>
 
-<p>
-The multi-observable Bayesian comparison (§3.8) is evaluated under both conditionings of the predictor space, with the nested augmented model as the conditioning-free arbiter. Under TEP conditioning — the standard baseline restricted to the components of mass and redshift orthogonal to $\log R_{\rm ML}$ — the covariance-corrected TEP model ($\ln Z = -1262.6$, 9 parameters) outperforms the orthogonalized standard model ($\ln Z = -1304.1$, 13 parameters) by $\ln{\rm BF} = +41.5$ with four fewer parameters. Under the unconditioned comparison, the raw mass+z baseline attains $\ln Z = -1248.2$ ($\ln{\rm BF} = -14.4$ over 9-parameter TEP). Neither conditioning is neutral: orthogonalization removes the competitor's signal channel, while raw mass under the TEP measurement model ($M_{\rm obs} = M_{\rm true} + n\log_{10}R_{\rm ML}$) already contains part of the response. The nested augmented model ($\ln Z = -1243.8$, 17 parameters) arbitrates the marginal contributions without conditioning bias — adding $\log R_{\rm ML}$ to raw mass+z yields $\Delta\ln Z = +4.45 \pm 1.09$ ($\text{BF} = 85.4 : 1$, very strong Bayesian evidence on the Jeffreys scale for adding the nonlinear depth predictor $\log R_{\rm ML}$ to the linear mass+z baseline), while adding mass+z to the $R_{\rm ML}$ predictor yields $\Delta\ln Z = +18.9$ — and the direction-isolation diagnostic shows that stripping the $R_{\rm ML}$-aligned direction from the standard predictor costs $55.9$ ln units of evidence. While the unconstrained 17-parameter empirical bilinear interaction ($\{1, M_*, z, M_*\times z\}$) attains $\ln Z = -1190.9$ on the full $N=254$ sample by fitting Prospector grid-boundary jumps in $\log{\rm sSFR}$ and metallicity across the $204/254$ broad photo-$z$ posteriors ($\Delta z_{68} > 5.0$, median $z_{16} = 3.78$, $\chi^2$ up to $297.7$), it holds no advantage on the primary dust observable ($R^2 = 0.524$ vs $0.529$) or $\chi^2$ ($0.346$ vs $0.312$, TEP higher); on the clean high-$z$ posterior subset ($z_{16} \ge 7.0$, $\chi^2 &lt; 50$, $N=38$), Cov-Augmented outperforms Cov-Interaction across dust ($R^2 = 0.822$ vs $0.817$), $\log{\rm sSFR}$ ($0.440$ vs $0.428$), and $\chi^2$ ($0.378$ vs $0.367$), reversing the joint Bayes factor in TEP's favour by $\Delta\ln Z = +2.85$ ($+3.68$ for 9-parameter Cov-TEP over 17-parameter Cov-Interaction) on all 4 observables and $+3.77$ on the 3-observable physical subset (Step 179).
-</p>
+  <h3>4.3 Synthesis</h3>
 
-<p>
-Second, the orthogonalized sensitivity analysis evaluates TEP against a broader family of explicit astrophysical alternatives where all candidate mass predictors are orthogonalized against $\log R_{\rm ML}$ to prevent circular absorption of the TEP signal. Within this TEP-conditioned sensitivity family, TEP outperforms every tested alternative: standard physics ($\ln{\rm BF}=+133.0$, 16 parameters), the bursty star-formation model ($\ln{\rm BF}=+129.8$, 21 parameters), the $M_* \times \sqrt{1+z}$ interaction null ($\ln{\rm BF}=+121.2$, 20 parameters), the AGN-threshold model ($\ln{\rm BF}=+102.6$, 18 parameters), the varying-IMF model ($\ln{\rm BF}=+98.1$, 20 parameters), and the quadratic baseline ($\ln{\rm BF}=+77.7$, 28 parameters), with a mean $\ln{\rm BF} = +113.8$ across all eleven alternatives. These alternatives are parametric stand-ins — linear, quadratic, interaction, sigmoid, and timescale modulations of the mass+z baseline — rather than forward-modelled predictions of bursty star formation, IMF variation, or AGN-plus-dust physics; the conditioned family therefore tests whether any of these directions explains variance outside the $R_{\rm ML}$-aligned channel, not whether realistic astrophysical models are excluded.
-</p>
-
-<p>
-Specifically, once a halo potential reaches the critical binding energy, both AGN feedback and TEP predict departure from standard linear stellar mass assembly. The AGN model attributes this to winds clearing the cold gas supply, halting star formation and revealing underlying older stellar populations. TEP attributes this to a large inference-channel response ($R_{\rm ML} \gg 1$), in which standard isochrony mapping misattributes the environmental temporal structure of a deep unscreened well to an older, dustier stellar population. The primary discriminator is the predicted dust and metallicity: while AGN-driven winds physically expel gas and curtail dust production, TEP predicts that apparent dust buildup tracks the inference-channel response alongside apparent stellar age. When the mass predictor is orthogonalized against $R_{\rm ML}$, the AGN-threshold model loses its competitive advantage in the full joint space.
-</p>
-
-<p>
-<strong>Sensitivity and disclosures.</strong> Transparent diagnostics are reported: the per-observable breakdown shows the conditioned signal is concentrated in dust ($\ln{\rm BF} = +21.1$) and the SED $\chi^2$ statistic ($\ln{\rm BF} = +52.5$), with a positive contribution from sSFR ($\ln{\rm BF} = +49.9$) and a null result for metallicity ($\ln{\rm BF} = +9.9$). The SED $\chi^2$ is a fit-quality diagnostic rather than a physical observable, so the 3-observable physical subset (dust, sSFR, metallicity) is the primary observable set: it yields $\ln{\rm BF} = +37.4$ under orthogonalized predictors (7 versus 10 parameters) and $\ln{\rm BF} = -20.4$ under raw predictors. In the 4-observable covariance family the conditioned comparison gives $\ln{\rm BF} = +41.5$ and the unconditioned comparison $-14.4$; the nested augmented model shows the predictor families mutually subsumed ($\Delta\ln Z = +18.9$ for adding mass+z to $R_{\rm ML}$; $+4.5$ for adding $R_{\rm ML}$ to mass+z), while the direction-isolation diagnostic assigns $55.9$ ln units to the $R_{\rm ML}$-aligned direction. In the orthogonalized residual space — which retains the $R_{\rm ML}$-aligned direction by construction — TEP outperforms the constrained-AGN model ($\ln{\rm BF} = +104.6$); under the symmetric conventional residualization the comparison yields $+9.1$ in favour of TEP. A log-gamma standardization sensitivity check confirms the evidence is robust to the scaling choice ($\Delta\ln{\rm BF} = 1.4$ between raw and standardized predictors). The Bayesian evidence therefore provides channel-consistency context — the variance is organized along the theory-predicted direction — while the discriminating empirical strength of TEP rests on the multi-survey photometric correlation structure (L1, L3), the cross-survey Steiger and meta-analyses, and the direct SUSPENSE kinematic test (L5).
-</p>
-
-<h3>4.3 Synthesis</h3>
-
-<p>
-Two primary empirical observational anomalies that have resisted unified
-explanation under standard physics admit consistent interpretation under
-the single-parameter TEP mapping, while a resolved-gradient indication
-remains directionally aligned and a derived dynamical-mass comparison
-remains supportive. The $z > 8$ dust paradox (mass-dependent
-suppression, $\rho = +0.635$ cross-survey) arises because $R_{\rm ML}$
-orders the inference-channel response with potential depth. The
-$R_{\rm ML}$–sSFR partial correlation
-($\rho(R_{\rm ML}, {\rm sSFR} \mid M_*, z) = -0.62$ at $z > 8$,
-$p = 8.2 \times 10^{-29}$) has the sign predicted by the TEP
-measurement equations: since ${\rm sSFR}_{\rm obs} \propto R_{\rm ML}^{m-n_{\rm SPS}}$
-with $m \approx 0.5 &lt; n \approx 0.7$, the inference bias lowers sSFR
-in massive halos, deepening the negative mass–sSFR relation. The
-observed high-$z$ mass–sSFR inversion ($\Delta\rho = +0.25$) is an
-empirical phenomenon that TEP does not claim to generate; it may reflect
-the weakening of intrinsic downsizing at high redshift or selection
-effects. The resolved core-screening result (bluer cores,
-$\rho = -0.166$) arises because the deepest central potentials screen the
-scalar field, restoring standard time in galactic nuclei while outskirts
-remain in the unscreened high-response regime. While the size-blind global
-halo predictor $R_{\rm ML}(M_h, z)$ has no residual variance after $(M_*, z)$
-control ($\rho = +0.037$, $p = 0.54$), incorporating the measured inner-to-outer
-F444W stellar concentration $C_{\rm core} = F_{\rm F444W,CIRC1}/F_{\rm F444W,CIRC4}$
-across the same apertures defines the resolved radial screening predictor
-$\Gamma_{\rm rad} = \exp[K_{\rm gal}\Psi_{\rm halo}(M_h)\sqrt{1+z}/C_{\rm core}]$
-(Steps 139 and 168), which retains partial $\rho = -0.179$ ($p = 0.0028$, $2.99\sigma$;
-$C_{\rm core}^{-1}$ partial $\rho = -0.237$, $p = 6.9 \times 10^{-5}$, $4.0\sigma$)
-after mass-plus-redshift control, outperforms $M_*$ on the Steiger test
-($Z = 3.02$, $p = 0.0025$), and yields a significant $(M_*, z)$-residualized
-bluer-core sign reversal ($58.6\%$ vs $35.7\%$, $\text{OR} = 2.54$, Fisher $p = 0.0054$,
-$\Delta = -0.273$ mag), complementing the JADES DR5 Gini concentration signal
-($\rho = +0.191$, $p = 1.6 \times 10^{-4}$).
-The dynamical-mass comparison supports the same mechanism
-at the regime level: the TEP mass correction is large enough to remove the
-published $M_*/M_{\rm dyn}$ excess in the RUBIES-like regime. Galaxies in
-the high-response regime show $5.96\times$ more dust above the $t_{\rm eff}$
-threshold. Age-ratio and metallicity correlations, by contrast, remain
-weak under mass-only control but vanish under joint mass+redshift control
-— the framework correctly predicts which observables should and should not
-survive stricter controls.
-</p>
+<p>The JADES Gini correlation after mass and redshift control is +0.191. On the same 266 galaxies, changing the concentration band from the shared F444W to disjoint F356W changes the adjusted colour-gradient correlation from -0.183 to -0.006 (p = 0.922, Step 139).</p>
 
 <h4>4.3.1 $\Lambda$CDM Tension Quantification</h4>
 
@@ -280,48 +224,13 @@ The limitations below are organised by tier, following the claim hierarchy of Pa
 <ul>
     <li>
         <strong>Mass circularity:</strong> $R_{\rm ML}$ depends on halo mass
-        inferred from stellar mass. Several distinct tests mitigate this
-        concern, spanning four data types. Age-ratio and
-        metallicity correlations do not survive joint mass+redshift control
-        and are not counted. In the resolved colour-gradient analysis (L2),
-        while the size-blind global halo predictor $R_{\rm ML}(M_h, z)$ has no
-        residual variance after $(M_*, z)$ control ($\rho_{\rm partial} = +0.037$,
-        $p = 0.54$), incorporating the measured inner-to-outer F444W stellar
-        concentration $C_{\rm core}$ defines the resolved radial screening
-        predictor $\Gamma_{\rm rad}$ (Steps 139 and 168), which retains partial
-        $\rho = -0.179$ ($p = 0.0028$, $2.99\sigma$) after $(M_*, z)$ control,
-        outperforms $M_*$ on the Steiger test ($Z = 3.02$, $p = 0.0025$), and
-        yields a residualized bluer-core sign reversal ($\text{OR} = 2.54$,
-        Fisher $p = 0.0054$).
-        The dedicated mass-proxy breaker tests (step 143) narrow the degeneracy:
-        a non-parametric LOWESS double-residual retains $\rho = 0.149$ ($p = 0.018$)
-        at $z > 8$ after flexible mass+$z$ removal, a partial-rank residual gives
-        $\rho = 0.310$ ($p = 4.6 \times 10^{-7}$), and a shuffled-mass null within
-        $z$-bins yields $Z = 9.8$ ($p = 5 \times 10^{-4}$, unique fraction 101.1%).
-        The additional circularity-breaker tests (step 178, §3.4.1) further confirm
-        that a 2D mass-$z$ pairing shuffle destroys the signal ($Z = 11.34$) and that
-        $R_{\rm ML}$ retains explanatory power within narrow mass bins where $M_*$
-        has none. Evaluated under the canonical bounded, self-consistent response —
-        the same variable used throughout the pipeline — the placebo comparison is
-        decisive: the exponential potential-depth form outperforms a generic
-        power-law mass-$z$ interaction ($\Delta\rho = +0.099$, 95% CI
-        $[+0.028, +0.174]$, superior in 99.8% of bootstrap draws). Most
-        importantly, the narrow-mass-bin analysis carries a sharp
-        functional-form discriminator: the within-bin sign of
-        $\rho(R_{\rm ML}, \mathrm{dust})$ follows the kernel derivative
-        $\mathrm{d}\ln R_{\rm ML}/\mathrm{d}z$, which crosses zero at
-        $\log M_* \simeq 9.59$ through competition between the
-        $(\Psi - \Psi_{\rm ref})$ term and the positive stellar-to-halo-mass
-        drift. The observed sign map — negative in the two largest bins, null
-        at the crossover, positive above — matches the kernel prediction in
-        4/4 bins and falsifies every uniform-sign monotone-in-$z$ baseline
-        (raw $z$, the power-law placebo, and an inverted monotone all fail at
-        least one end). The photometric sample therefore does distinguish the
-        TEP functional form from generic mass-$z$ alternatives; the residual
-        caveat is quantitative, namely the $N = 47$ size of the
-        positive-sign bin and the fact that ordinary single-observable AIC regression (step 136)
-        ranks the $M_* \times z$ interaction comparably to the TEP predictor
-        ($\Delta\text{AIC} \simeq 2.0$ on UNCOVER $z>8$).
+        inferred from photometric stellar mass. The rank diagnostics of
+        §3.4.1 partially bound this concern — the canonical exponential
+        response outperforms a power-law mass–$z$ placebo
+        ($\Delta\rho = +0.099$, 95% CI $[+0.028,+0.174]$) — but a smooth dust
+        relation in mass and redshift reproduces all four mass-bin
+        correlation signs in 91.9% of 4,000 simulations (Step 178), so the
+        photometric sample alone does not isolate the TEP functional form.
     </li>
     <li>
         <strong>SED fitting systematics:</strong> All properties derive from
@@ -391,43 +300,14 @@ The limitations below are organised by tier, following the claim hierarchy of Pa
         35$, and the JADES DR5 morphology subset at $z > 7$ has $N = 77$.
         These subsets are excluded from the primary combined significance.
     </li>
-    <li>
-        <strong>$z = 9$–$12$ UNCOVER MegaScience tail:</strong> The 20-band
-        MegaScience Prospector-$\beta$ subset gives a raw $\rho(R_{\rm ML},
-        \text{dust2}) = -0.001$ ($p = 0.99$, $N = 122$) at $z = 9$–$12$,
-        contrasting with the positive lower-redshift bins at $z = 7$–$8$
-        ($\rho = +0.319$, $N = 129$) and $z = 8$–$9$ ($\rho = +0.631$, $N =
-        66$), and with the COSMOS2025 blank-field raw dust trend. The
-        audit shows that this subset is better described as
-        sensitivity-limited than as a clean physical null: relative to $z =
-        8$–$9$, the dust dynamic range contracts to $0.657\times$, the
-        median dust uncertainty grows by $1.32\times$, and the relative
-        redshift uncertainty by $3.97\times$, while sample size does not
-        collapse. A new catalog-level stacked surrogate targeted at the
-        posterior-broad tail partially closes the gap. Restricting to the
-        broad half of the $z = 9$–$12$ sample ($N = 61$) and comparing the
-        upper and lower $R_{\rm ML}$ quartiles ($N = 16 + 16$) yields a
-        weighted $\Delta\text{dust2} = +0.249$ with 95% CI $[+0.032,
-        +0.468]$, together with redder rest-frame colours $\Delta(U-V) =
-        +0.341$ and $\Delta(V-J) = +0.335$, both with positive bootstrap
-        intervals. A conservative JADES $z = 9$–$12$ UV-slope companion is
-        directionally aligned (raw $\rho(R_{\rm ML}, \beta) = +0.259$, $p =
-        0.18$; weighted $\Delta\beta = +0.941$, $N = 28$) but remains
-        underpowered. The interpretation is that this is a sensitivity-limited tail rather than an unexplained null: broad-posterior stacking and an independent photometric companion both recover the TEP-predicted reddening direction. A true
-        spectral stack remains desirable once public extracted spectra are
-        incorporated into the canonical analysis.
-    </li>
-    <li>
-        <strong>Alternative explanations:</strong> A fully nested Bayesian evidence computation yields comparison families under both conditionings of the predictor space, arbitrated by the nested augmented model. In the covariance-corrected joint family, the TEP model ($\ln Z = -1262.6$, 9 parameters) outperforms the orthogonalized standard model ($\ln Z = -1304.1$, 13 parameters) by $\ln{\rm BF} = +41.5$, while the unconditioned raw mass+z baseline attains $\ln Z = -1248.2$ ($\ln{\rm BF} = -14.4$ over 9-parameter TEP). Neither conditioning is neutral: orthogonalization strips the competitor's $R_{\rm ML}$-aligned channel, whereas raw mass under the TEP measurement model already contains a $0.7\log_{10}R_{\rm ML}$ component of the response. The nested augmented model ($\ln Z = -1243.8$, 17 parameters) arbitrates the marginal contributions without conditioning bias — adding $\log R_{\rm ML}$ to raw mass+z yields $\Delta\ln Z = +4.45 \pm 1.09$ ($\text{BF} = 85.4 : 1$, very strong Bayesian evidence on the Jeffreys scale for adding the nonlinear depth predictor $\log R_{\rm ML}$ to the linear mass+z baseline), whereas adding mass+z to $R_{\rm ML}$ yields $\Delta\ln Z = +18.9$ — and the direction-isolation diagnostic assigns $55.9$ ln units to the $R_{\rm ML}$-aligned direction of mass space. While an unconstrained 17-parameter empirical bilinear interaction ($\{1, M_*, z, M_*\times z\}$) attains $\ln Z = -1190.9$ on the full $N=254$ sample by fitting Prospector grid-boundary jumps in $\log{\rm sSFR}$ and metallicity across the $204/254$ broad photo-$z$ posteriors ($\Delta z_{68} > 5.0$, median $z_{16} = 3.78$, $\chi^2$ up to $297.7$), it holds no advantage on the primary dust observable ($R^2 = 0.524$ vs $0.529$) or $\chi^2$ ($0.346$ vs $0.312$, TEP higher); on the clean high-$z$ posterior subset ($z_{16} \ge 7.0$, $\chi^2 &lt; 50$, $N=38$), Cov-Augmented outperforms Cov-Interaction across dust ($R^2 = 0.822$ vs $0.817$), $\log{\rm sSFR}$ ($0.440$ vs $0.428$), and $\chi^2$ ($0.378$ vs $0.367$), reversing the joint Bayes factor in TEP's favour by $\Delta\ln Z = +2.85$ ($+3.68$ for 9-parameter Cov-TEP over 17-parameter Cov-Interaction) on all 4 observables and $+3.77$ on the 3-observable physical subset (Step 179). Moreover, any monotone-in-$z$ bilinear interaction is falsified by the narrow-mass-bin sign reversal across $\Psi = \Psi_{\rm ref}$ ($\log M_* \simeq 9.6$, 4/4 bins; Step 178) and cannot explain the SED-mass-free velocity-dispersion ($\sigma$) kinematic scaling (Step 171). The orthogonalized sensitivity family yields $\ln {\rm BF} = +157.9$ in favour of TEP over the residual null, and a mean $\ln{\rm BF} = +113.8$ across eleven parametric stand-ins; the symmetric conventional residualization yields $\ln {\rm BF} = +9.1$ ($\text{BF} = 8{,}720 : 1$) in favour of TEP. A log-gamma standardization check confirms robustness to the scaling choice ($\Delta\ln{\rm BF} = 1.4$).
-    </li>
-    <li>
-        <strong>TEP mass correction and astrophysical model fits:</strong> A direct test of the TEP measurement-correction framework applies the correction $M_{\rm true} = M_{\rm obs} - 0.7\log_{10} R_{\rm ML}$ to four standard astrophysical models (Standard Physics, Bursty Star Formation, Varying IMF, AGN Feedback) and compares nested-sampling evidence against the same models with uncorrected mass, using non-orthogonalized mass to preserve the correction signal. The correction yields mixed results: the Varying IMF model improves significantly ($\ln {\rm BF} = +8.6$), while the linear models (Standard Physics $\ln {\rm BF} = -8.7$, Bursty SF $\ln {\rm BF} = -8.6$) and AGN Feedback ($\ln {\rm BF} = -3.2$) do not benefit, with a mean $\ln {\rm BF} = -3.0$. The improvement in the quadratic IMF model is physically meaningful: the TEP correction changes the mass scale in a way that the quadratic mass term is sensitive to, while linear coefficients can absorb a pure scale shift without improvement. The evidence for TEP therefore rests on the correlation structure (L1, L3, L5), the regime-level dynamical-mass comparison (L4), and the channel consistency established by the Bayesian comparison, with the mass correction providing partial support through the IMF channel. Here L1 is the primary photometric line and L3 is a secondary partial-correlation line.
-    </li>
+    <li><strong>$z = 9$–$12$ UNCOVER MegaScience tail:</strong> At $9\le z\le12$, the broader catalog gives $\rho=+0.616$ across 163 objects and a mass- and redshift-controlled rank association of $+0.224$ ($p=0.004$). These properties share one SED fit.</li>
+    <li><strong>Alternative explanations:</strong> Steps 176 and 179 compare correlated SED summaries under a shared mass and redshift baseline. Projecting the baseline against the TEP direction changes the competitor’s available predictors and induced priors. The raw mass and redshift comparison measures incremental fit under the stated likelihood.</li>
+    <li><strong>TEP mass correction and astrophysical model fits:</strong> The direct test is whether the fixed TEP correction predicts the sign and amplitude of the stellar mass-to-light residual on held-out galaxies with independently measured potential depth. The current stellar-absorption sample remains unresolved.</li>
     <li>
         <strong>Response coefficient uncertainty:</strong> The prespecified canonical
         benchmark is $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11,
         while the independent empirical Cepheid-channel fits recover
-        $(1.220 \pm 0.531)\times 10^6$ and $(0.665 \pm 0.362)\times 10^6$ mag —
+        $(1.220 \pm 0.531)\times 10^6$ and $(0.885 \pm 0.391)\times 10^6$ mag —
         bracketing the canonical value to within ~1σ, carried as an open
         normalization discrepancy of the corpus (Paper 11; the unresolved
         response-normalization class of Paper 0), not a resolved agreement.
@@ -439,14 +319,7 @@ The limitations below are organised by tier, following the claim hierarchy of Pa
         bound ($\sim 0.26$, above the limit) — the resolution is
         prior-range dependent. The two most massive objects are fully resolved;
         the least massive is 85% resolved at the central value.
-        The JWST dust-only and joint concordance
-        recoveries ($(8.38 \pm 4.11) \times 10^5$ mag) are consistent with
-        the canonical benchmark at $0.21\sigma$ but equally within
-        $\sim 1.1\sigma$ of the empirical Cepheid values, so they do not
-        discriminate between the two anchors; because they also arise within
-        the same high-redshift, mass-proxy-linked evidence they are classified
-        as internal consistency checks rather than as tighter replacement
-        constraints. An earlier result of $0.60 \pm 0.10$ was an artefact of
+        The JWST dust and joint scans use mass-proxy-linked observations. The smooth profiles in Step 162 reach the grid boundaries, leaving the JWST-side coupling normalization unidentified. An earlier result of $0.60 \pm 0.10$ was an artefact of
         [0,1]-normalised RSS, which is also rank-invariant (see item 10).
         Table 3b uses representative parameters, not exact catalog values.
     </li>
@@ -475,10 +348,11 @@ The limitations below are organised by tier, following the claim hierarchy of Pa
         objective; it is now corrected. Per-bin Spearman or normalised-RSS
         optimisation is not a valid $\kappa_{\rm gal}$ estimator. Rank-invariant
         information is, however, not the only information the photometric sample
-        carries: functional-form discrimination is achieved instead through the
-        placebo comparison and the kernel-sign structure of the narrow-mass-bin
-        correlations (§3.4.1), both of which now resolve the TEP form against
-        generic mass-$z$ alternatives.
+        carries: limited functional-form discrimination survives through the
+        placebo comparison (§3.4.1), while the narrow-mass-bin correlation signs
+        are also reproduced by a smooth mass–$z$ dust relation and therefore do
+        not by themselves resolve the TEP form against generic mass-$z$
+        alternatives.
     </li>
 </ul>
 
@@ -493,9 +367,7 @@ under rigorous selection control, the TEP prediction of emergence is
 ruled out.
 </p>
 
-<p>
-    The joint-covariance result is conditioning-dependent: $\ln {\rm BF} = +41.5$ under orthogonalized predictors versus $-14.4$ under raw mass+z (physical subset $+37.4$ versus $-20.4$), with the nested augmented model showing the two predictor families mutually subsumed ($\Delta\ln Z = +4.45 \pm 1.09$ for adding $\log R_{\rm ML}$ to raw mass+z and $+18.9$ for the reverse nesting). The residual-space pair shows the same split ($+157.9$ orthogonalized versus $+9.1$ conventional). Neither conditioning is neutral — orthogonalization removes the competitor's access to the $R_{\rm ML}$-aligned direction, while raw mass under the TEP measurement model already contains part of the response — so the comparison establishes channel consistency: the explanatory variance is concentrated in the $R_{\rm ML}$ direction (direction-isolation diagnostic $+55.9$ ln units). While the unconstrained 17-parameter empirical bilinear interaction ($\{1, M_*, z, M_*\times z\}$, $\ln Z = -1190.9$) scores higher on the full $N=254$ sample by fitting Prospector $\log{\rm sSFR}$ and metallicity prior-boundary jumps across the $204/254$ broad photo-$z$ posteriors ($\Delta z_{68} > 5.0$), restricting to the clean high-$z$ posterior subset ($z_{16} \ge 7.0$, $\chi^2 &lt; 50$, $N=38$) reverses the comparison in TEP's favour ($\Delta\ln Z = +2.85$ for Cov-Augmented and $+3.68$ for 9-parameter Cov-TEP over Cov-Interaction on all 4 observables, and $+3.77$ on the 3-observable physical subset; Step 179). Likewise, the ambient-proxy audit (Step 182) shows that an additive linear sky-density column in the Gaussian mean model tracks the foreground Abell 2744 ($z = 0.308$) lensing-magnification and mosaic-depth coordinates (${\rm corr}(\log\mu_{\rm ML}, d_{\rm A2744}) = -0.85$, ${\rm corr}(\log\mu_{\rm ML}, \chi^2) = +0.46$; $\{M_*,z,\mu_{\rm ML},d_{\rm A2744}\}$ gaining $+34.2$ over mass+z, and $+26.2$ on the physical subset), after which an additive same-epoch mass-weighted density column adds $-7.1$ ($-6.0$ physical subset). By contrast, the physical TEP environmental screening prediction — multiplicative suppression of the dust–$R_{\rm ML}$ correlation slope in overdense same-epoch ($\Delta z \le 0.5$) regions (Step 138) — is confirmed at $\Delta\rho = +0.227$ (Fisher $Z = +2.85$, $p = 0.0044$ at $z > 8$) and survives fixed-$d_{\rm A2744}$ clustercentric control across all three terciles ($+0.269, +0.184, +0.137$) as well as explicit $\mu_{\rm ML}$ de-magnification ($\rho = +0.656$, $p = 1.30 \times 10^{-32}$, and $\rho = +0.603$ at $\mu_{\rm ML} \le 1.05$). The $\kappa_{\rm gal} = 0.96 \times 10^6$ mag benchmark is prespecified from Paper 11, not independently calibrated here; the concordance confirms the benchmark propagates coherently to the high-redshift regime.
-</p>
+<p>Steps 176 and 179 compare correlated SED summaries under a shared mass and redshift baseline. Projecting the baseline against the TEP direction changes the competitor’s available predictors and induced priors. The raw mass and redshift comparison measures incremental fit under the stated likelihood. The direct test is whether the fixed TEP correction predicts the sign and amplitude of the stellar mass-to-light residual on held-out galaxies with independently measured potential depth. The current stellar-absorption sample remains unresolved.</p>
 
 <p>
 Falsification: If fitting the $z > 8$ dust anomaly with

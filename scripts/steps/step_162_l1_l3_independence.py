@@ -29,7 +29,6 @@ Date: February 2026
 import sys
 import json
 import os
-import warnings
 from concurrent.futures import ThreadPoolExecutor  # Sandbox-safe parallel bootstrap workers
 import multiprocessing as mp
 import numpy as np
@@ -38,97 +37,6 @@ from pathlib import Path
 from scipy import stats
 
 
-
-def _f1(y_true, y_pred):
-    tp = np.sum((y_true == 1) & (y_pred == 1))
-    fp = np.sum((y_true == 0) & (y_pred == 1))
-    fn = np.sum((y_true == 1) & (y_pred == 0))
-    prec = tp / max(tp + fp, 1)
-    rec = tp / max(tp + fn, 1)
-    return 2 * prec * rec / max(prec + rec, 1e-10)
-
-def _boot_worker_obs1_new(seeds, log_M, z, dust, kappa_gal_grid):
-    n = len(log_M)
-    best_alphas = []
-    for seed in seeds:
-        rng = np.random.RandomState(seed)
-        idx = rng.choice(n, n, replace=True)
-        bprofile = np.zeros(len(kappa_gal_grid))
-        for i, a0 in enumerate(kappa_gal_grid):
-            t_eff = _t_eff_for_alpha(log_M[idx], z[idx], a0)
-            r = np.corrcoef(dust[idx], t_eff**0.3)[0, 1]
-            bprofile[i] = r**2
-        best_alphas.append(float(kappa_gal_grid[np.argmax(bprofile)]))
-    return best_alphas
-
-def _boot_worker_obs2_new(seeds, log_M, z, true_dust, kappa_gal_grid):
-    n = len(log_M)
-    best_alphas = []
-    for seed in seeds:
-        rng = np.random.RandomState(seed)
-        idx = rng.choice(n, n, replace=True)
-        bprofile = np.zeros(len(kappa_gal_grid))
-        for i, a0 in enumerate(kappa_gal_grid):
-            t_eff = _t_eff_for_alpha(log_M[idx], z[idx], a0)
-            pred = (t_eff > 0.2).astype(int)
-            bprofile[i] = _f1(true_dust[idx], pred)
-        best_alphas.append(float(kappa_gal_grid[np.argmax(bprofile)]))
-    return best_alphas
-
-def _boot_worker_obs3_new(seeds, log_M_high, z_high, ssfr_high, rho_low_obs, kappa_gal_grid):
-    n = len(log_M_high)
-    best_alphas = []
-    for seed in seeds:
-        rng = np.random.RandomState(seed)
-        idx = rng.choice(n, n, replace=True)
-        b_log_M = log_M_high[idx]
-        b_z = z_high[idx]
-        b_ssfr = ssfr_high[idx]
-        bprofile = np.zeros(len(kappa_gal_grid))
-        for i, a0 in enumerate(kappa_gal_grid):
-            gt = _gamma_t_for_alpha(b_log_M, b_z, a0)
-            M_true = b_log_M - ALPHA_NUCLEAR * np.log10(np.maximum(gt, 0.01))
-            ssfr_true = b_ssfr - 0.45 * np.log10(np.maximum(gt, 0.01))
-            rho_corr, _ = stats.spearmanr(M_true, ssfr_true)
-            bprofile[i] = -abs(rho_corr - rho_low_obs)
-        best_alphas.append(float(kappa_gal_grid[np.argmax(bprofile)]))
-    return best_alphas
-
-def _boot_worker_obs4_new(seeds, boot_data, kappa_gal_grid):
-    # boot_data: list of (log_M, z, dust) tuples
-    best_alphas = []
-    for seed in seeds:
-        rng = np.random.RandomState(seed)
-        bprofile = np.zeros(len(kappa_gal_grid))
-        for i, a0 in enumerate(kappa_gal_grid):
-            r2s = []
-            for (log_M, z, dust) in boot_data:
-                idx = rng.choice(len(log_M), len(log_M), replace=True)
-                t_eff = _t_eff_for_alpha(log_M[idx], z[idx], a0)
-                log_t_eff = np.log10(np.maximum(t_eff, 1e-6))
-                r = np.corrcoef(dust[idx], log_t_eff)[0, 1]
-                r2s.append(r ** 2)
-            bprofile[i] = np.mean(r2s)
-        best_alphas.append(float(kappa_gal_grid[np.argmax(bprofile)]))
-    return best_alphas
-
-def _boot_worker_obs5_new(seeds, log_M, max_logM, z, kappa_gal_grid):
-    n = len(log_M)
-    best_alphas = []
-    for seed in seeds:
-        rng = np.random.RandomState(seed)
-        idx = rng.choice(n, n, replace=True)
-        b_log_M = log_M[idx]
-        b_max_logM = max_logM[idx]
-        b_z = z[idx]
-        bprofile = np.zeros(len(kappa_gal_grid))
-        for i, a0 in enumerate(kappa_gal_grid):
-            gt = _gamma_t_for_alpha(b_log_M, b_z, a0)
-            M_true = b_log_M - 0.7 * np.log10(np.maximum(gt, 0.01))
-            excess = M_true - b_max_logM
-            bprofile[i] = -np.sum(excess[excess > 0]**2)
-        best_alphas.append(float(kappa_gal_grid[np.argmax(bprofile)]))
-    return best_alphas
 
 # =============================================================================
 # PATHS
@@ -140,9 +48,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 from scripts.utils.p_value_utils import format_p_value, safe_json_default
 from scripts.utils.tep_model import (
-    compute_gamma_t, stellar_to_halo_mass, _cosmic_time_gyr,
-    stellar_to_halo_mass_behroozi_like, LOG_MH_REF, Z_REF,
-    ALPHA_NUCLEAR,
+    compute_ml_response_self_consistent, high_redshift_sps_exponent, cosmic_time_gyr,
 )
 
 STEP_NUM = "162"
@@ -211,17 +117,30 @@ def _run_bootstrap_batches(executor, worker, *worker_args, n_boot=N_BOOT, seed0=
     return np.asarray(boot_alphas, dtype=float)
 
 
-def _gamma_t_for_alpha(log_Mstar, z, alpha_0):
-    """Compute Γ_t from stellar mass for a given α₀."""
-    log_Mh = stellar_to_halo_mass(log_Mstar, z)
-    return compute_gamma_t(log_Mh, z, alpha_0)
+# The previous n=0.7 response and 0.45 sSFR suppression imply m=0.25.
+# Keep that SFR exponent and use the catalog's population exponent for mass.
+SFR_RESPONSE_EXPONENT = 0.25
 
 
-def _t_eff_for_alpha(log_Mstar, z, alpha_0):
-    """Compute t_eff from stellar mass for a given α₀."""
-    gamma_t = _gamma_t_for_alpha(log_Mstar, z, alpha_0)
-    t_cosmic = _cosmic_time_gyr(z)
-    return np.maximum(t_cosmic * gamma_t, 0.001)
+def _response_grid(mass, redshift):
+    """Precompute fixed per-galaxy predictions for the entire coupling grid."""
+    exponent = high_redshift_sps_exponent(redshift)
+    return np.stack([
+        compute_ml_response_self_consistent(
+            mass, redshift, kappa=kappa, n_sps=exponent
+        )[0]
+        for kappa in KAPPA_GAL_GRID
+    ])
+
+
+def _time_grid(mass, redshift):
+    return np.maximum(_response_grid(mass, redshift) * cosmic_time_gyr(redshift), .001)
+
+
+def _corrected_ssfr_grid(mass, redshift, ssfr):
+    log_r = np.log10(_response_grid(mass, redshift))
+    exponent = high_redshift_sps_exponent(redshift)
+    return mass - exponent * log_r, ssfr + (exponent - SFR_RESPONSE_EXPONENT) * log_r
 
 
 # =============================================================================
@@ -255,97 +174,83 @@ def load_cosmosweb():
     return df
 
 
-from functools import partial
-
-# =============================================================================
-# BOOTSTRAP WORKERS
-# =============================================================================
-
 def _f1(y_true, y_pred):
-    tp = np.sum((y_true == 1) & (y_pred == 1))
-    fp = np.sum((y_true == 0) & (y_pred == 1))
-    fn = np.sum((y_true == 1) & (y_pred == 0))
-    if tp == 0:
-        return 0.0
-    return tp / (tp + 0.5 * (fp + fn))
+    positive = np.sum(y_true) + np.sum(y_pred, axis=1)
+    matched = np.sum(y_true & y_pred, axis=1)
+    return 2 * matched / np.maximum(positive, 1)
 
-def _boot_worker_obs1(seed, n, log_M, z, dust, kappa_gal_grid):
-    rng = np.random.default_rng(seed)
-    idx = rng.choice(n, n, replace=True)
-    bprofile = np.zeros(len(kappa_gal_grid))
-    for i, a0 in enumerate(kappa_gal_grid):
-        t_eff = _t_eff_for_alpha(log_M[idx], z[idx], a0)
-        r = np.corrcoef(dust[idx], np.log10(np.maximum(t_eff, 1e-6)))[0, 1]
-        bprofile[i] = r**2
-    return kappa_gal_grid[np.argmax(bprofile)]
 
-def _boot_worker_obs2(seed, n, log_M, z, true_dust, kappa_gal_grid):
-    rng = np.random.default_rng(seed)
-    idx = rng.choice(n, n, replace=True)
-    bprofile = np.zeros(len(kappa_gal_grid))
-    for i, a0 in enumerate(kappa_gal_grid):
-        t_eff = _t_eff_for_alpha(log_M[idx], z[idx], a0)
-        pred = (t_eff > 0.3).astype(int)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            bprofile[i] = _f1(true_dust[idx], pred)
-    return kappa_gal_grid[np.argmax(bprofile)]
+def _r2_profile(y, predictors):
+    centered_y = y - y.mean()
+    centered = predictors - predictors.mean(axis=1, keepdims=True)
+    den = np.einsum("ij,ij->i", centered, centered) * np.sum(centered_y**2)
+    covariance = np.einsum("ij,j->i", centered, centered_y)
+    return np.divide(covariance**2, den, out=np.zeros_like(den), where=den > 0)
 
-def _boot_worker_obs3(seed, n_low, n_high, M_low, M_high, z_high, ssfr_low, ssfr_high, rho_low_obs, kappa_gal_grid):
-    rng = np.random.default_rng(seed)
-    idx_low = rng.choice(n_low, n_low, replace=True)
-    idx_high = rng.choice(n_high, n_high, replace=True)
-    b_M_low = M_low[idx_low]
-    b_M_high = M_high[idx_high]
-    b_z_high = z_high[idx_high]
-    b_ssfr_low = ssfr_low[idx_low]
-    b_ssfr_high = ssfr_high[idx_high]
-    
-    bprofile = np.zeros(len(kappa_gal_grid))
-    for i, a0 in enumerate(kappa_gal_grid):
-        gt = _gamma_t_for_alpha(b_M_high, b_z_high, a0)
-        ssfr_corr = b_ssfr_high - 0.7 * np.log10(np.maximum(gt, 0.01))
-        rho_corr, _ = stats.spearmanr(b_M_high, ssfr_corr)
-        bprofile[i] = -abs(rho_corr - rho_low_obs)
-        
-    return kappa_gal_grid[np.argmax(bprofile)]
 
-def _boot_worker_obs4(seed, boot_data, kappa_gal_grid):
-    rng = np.random.default_rng(seed)
-    bprofile = np.zeros(len(kappa_gal_grid))
-    for i, a0 in enumerate(kappa_gal_grid):
-        r2s = []
-        for (log_M, z, dust) in boot_data:
-            idx = rng.choice(len(log_M), len(log_M), replace=True)
-            t_eff = _t_eff_for_alpha(log_M[idx], z[idx], a0)
-            r = np.corrcoef(dust[idx], np.log10(np.maximum(t_eff, 1e-6)))[0, 1]
-            r2s.append(r ** 2)
-        bprofile[i] = np.mean(r2s)
-    return kappa_gal_grid[np.argmax(bprofile)]
+def _ssfr_profile(corrected_mass, corrected_ssfr, reference_rho):
+    return np.array([
+        -abs(stats.spearmanr(mass, ssfr).statistic - reference_rho)
+        for mass, ssfr in zip(corrected_mass, corrected_ssfr)
+    ])
 
-def _boot_worker_obs5(seed, n, log_M, max_logM, z, best_alpha, kappa_gal_grid):
-    rng = np.random.default_rng(seed)
-    idx = rng.choice(n, n, replace=True)
-    b_log_M = log_M[idx]
-    b_max_logM = max_logM[idx]
-    b_z = z[idx]
-    
-    bprofile = np.zeros(len(kappa_gal_grid))
-    for i, a0 in enumerate(kappa_gal_grid):
-        gt = _gamma_t_for_alpha(b_log_M, b_z, a0)
-        ml_bias = np.power(np.maximum(gt, 0.01), 0.7)
-        log_M_corr = b_log_M - np.log10(ml_bias)
-        n_res = np.sum(log_M_corr <= b_max_logM)
-        bprofile[i] = n_res / n
-        
-    return kappa_gal_grid[np.argmax(bprofile)]
+
+def _boot_worker_obs1_new(seeds, dust, predictors):
+    best = []
+    for seed in seeds:
+        idx = np.random.default_rng(seed).integers(0, len(dust), len(dust))
+        best.append(KAPPA_GAL_GRID[np.argmax(_r2_profile(dust[idx], predictors[:, idx]))])
+    return best
+
+
+def _boot_worker_obs2_new(seeds, dusty, predictions):
+    best = []
+    for seed in seeds:
+        idx = np.random.default_rng(seed).integers(0, len(dusty), len(dusty))
+        best.append(KAPPA_GAL_GRID[np.argmax(_f1(dusty[idx], predictions[:, idx]))])
+    return best
+
+
+def _boot_worker_obs3_new(seeds, corrected_mass, corrected_ssfr, low_mass, low_ssfr):
+    best = []
+    for seed in seeds:
+        rng = np.random.default_rng(seed)
+        low = rng.integers(0, len(low_mass), len(low_mass))
+        high = rng.integers(0, corrected_mass.shape[1], corrected_mass.shape[1])
+        reference = stats.spearmanr(low_mass[low], low_ssfr[low]).statistic
+        profile = _ssfr_profile(corrected_mass[:, high], corrected_ssfr[:, high], reference)
+        best.append(KAPPA_GAL_GRID[np.argmax(profile)])
+    return best
+
+
+def _boot_worker_obs4_new(seeds, surveys):
+    best = []
+    for seed in seeds:
+        rng = np.random.default_rng(seed)
+        scores = []
+        for dust, predictors in surveys:
+            # A draw holds the galaxies fixed across the entire kappa grid.
+            idx = rng.integers(0, len(dust), len(dust))
+            scores.append(_r2_profile(dust[idx], predictors[:, idx]))
+        best.append(KAPPA_GAL_GRID[np.argmax(np.mean(scores, axis=0))])
+    return best
+
+
+def _boot_worker_obs5_new(seeds, squared_excess):
+    best = []
+    for seed in seeds:
+        n = squared_excess.shape[1]
+        idx = np.random.default_rng(seed).integers(0, n, n)
+        best.append(KAPPA_GAL_GRID[np.argmin(squared_excess[:, idx].sum(axis=1))])
+    return best
+
 
 # =============================================================================
 # OBSERVABLE 1: Dust–Γ_t Correlation (UNCOVER z>8)
 # =============================================================================
 
 def obs1_dust_teff_r2(df_uncover, bootstrap_executor=None):
-    """For each kappa, compute Spearman rho(dust, sqrt(t_eff)) at z>6, M*>10^8.5."""
+    """For each kappa, compute squared Pearson correlation of dust with t_eff**0.3 at z>6, M*>10^8.5."""
     print_status("  Observable 1: Dust-t_eff Correlation (UNCOVER z>6, M*>8.5)", "INFO")
     sub = df_uncover[(df_uncover["z_phot"] > 6) & (df_uncover["log_Mstar"] > 8.5)].copy()
     sub = sub.dropna(subset=["dust"])
@@ -355,11 +260,8 @@ def obs1_dust_teff_r2(df_uncover, bootstrap_executor=None):
     n = len(sub)
     print_status(f"    N = {n}", "INFO")
 
-    profile = np.zeros(len(KAPPA_GAL_GRID))
-    for i, a0 in enumerate(KAPPA_GAL_GRID):
-        t_eff = _t_eff_for_alpha(log_M, z, a0)
-        r = np.corrcoef(dust, t_eff**0.3)[0, 1]
-        profile[i] = r**2
+    predictors = _time_grid(log_M, z)**0.3
+    profile = _r2_profile(dust, predictors)
 
     best_idx = np.argmax(profile)
     best_alpha = KAPPA_GAL_GRID[best_idx]
@@ -369,9 +271,7 @@ def obs1_dust_teff_r2(df_uncover, bootstrap_executor=None):
     print_status("    Bootstrapping CI...", "INFO")
     boot_alphas = _run_bootstrap_batches(
         bootstrap_executor,
-        _boot_worker_obs1_new,
-        log_M, z, dust,
-        KAPPA_GAL_GRID,
+        _boot_worker_obs1_new, dust, predictors,
     )
 
     ci_lo, ci_hi = np.percentile(boot_alphas, [16, 84])  # 1-sigma
@@ -379,12 +279,12 @@ def obs1_dust_teff_r2(df_uncover, bootstrap_executor=None):
     print_status(f"    Best kappa_gal = {best_alpha:.3e} [{ci_lo:.3e}, {ci_hi:.3e}], rho = {best_r:.3f}", "SUCCESS")
 
     return {
-        "name": "Dust-t_eff rank correlation (UNCOVER z>6)",
+        "name": "Dust-t_eff transformed Pearson correlation (UNCOVER z>6)",
         "short": "Dust-t_eff",
         "kappa_gal_best": float(best_alpha),
         "kappa_gal_ci": [float(ci_lo), float(ci_hi)],
         "metric_best": float(best_r),
-        "metric_name": "rho(dust, t_eff)",
+        "metric_name": "absolute Pearson r(dust, t_eff**0.3)",
         "n": int(n),
         "profile": profile.tolist(),
     }
@@ -402,11 +302,8 @@ def obs2_agb_threshold_f1(df_uncover, bootstrap_executor=None):
     y_true = (dust > dust_threshold).astype(int)
     print_status(f"    N = {n}, dust threshold = {dust_threshold:.3f}", "INFO")
 
-    profile = np.zeros(len(KAPPA_GAL_GRID))
-    for i, a0 in enumerate(KAPPA_GAL_GRID):
-        t_eff = _t_eff_for_alpha(log_M, z, a0)
-        pred = (t_eff > 0.2).astype(int)
-        profile[i] = _f1(y_true, pred)
+    predictions = _time_grid(log_M, z) > 0.2
+    profile = _f1(y_true, predictions)
 
     best_idx = np.argmax(profile)
     best_alpha = KAPPA_GAL_GRID[best_idx]
@@ -416,9 +313,7 @@ def obs2_agb_threshold_f1(df_uncover, bootstrap_executor=None):
     print_status("    Bootstrapping CI...", "INFO")
     boot_alphas = _run_bootstrap_batches(
         bootstrap_executor,
-        _boot_worker_obs2_new,
-        log_M, z, y_true,
-        KAPPA_GAL_GRID,
+        _boot_worker_obs2_new, y_true, predictions,
     )
 
     ci_lo, ci_hi = np.percentile(boot_alphas, [16, 84])
@@ -455,13 +350,8 @@ def obs3_ssfr_inversion(df_uncover, bootstrap_executor=None):
     z_high = high["z_phot"].values
     ssfr_high = high["log_ssfr"].values
 
-    profile = np.zeros(len(KAPPA_GAL_GRID))
-    for i, a0 in enumerate(KAPPA_GAL_GRID):
-        gt = _gamma_t_for_alpha(log_M_high, z_high, a0)
-        M_true = log_M_high - ALPHA_NUCLEAR * np.log10(np.maximum(gt, 0.01))
-        ssfr_true = ssfr_high - 0.45 * np.log10(np.maximum(gt, 0.01))
-        rho_corr, _ = stats.spearmanr(M_true, ssfr_true)
-        profile[i] = -abs(rho_corr - rho_low_obs)
+    corrected_mass, corrected_ssfr = _corrected_ssfr_grid(log_M_high, z_high, ssfr_high)
+    profile = _ssfr_profile(corrected_mass, corrected_ssfr, rho_low_obs)
 
     best_idx = np.argmax(profile)
     best_alpha = KAPPA_GAL_GRID[best_idx]
@@ -471,12 +361,8 @@ def obs3_ssfr_inversion(df_uncover, bootstrap_executor=None):
     print_status("    Bootstrapping CI...", "INFO")
     boot_alphas = _run_bootstrap_batches(
         bootstrap_executor,
-        _boot_worker_obs3_new,
-        log_M_high,
-        z_high,
-        ssfr_high,
-        rho_low_obs,
-        KAPPA_GAL_GRID,
+        _boot_worker_obs3_new, corrected_mass, corrected_ssfr,
+        low["log_Mstar"].to_numpy(), low["log_ssfr"].to_numpy(),
     )
 
     ci_lo, ci_hi = np.percentile(boot_alphas, [16, 84])
@@ -512,24 +398,12 @@ def obs4_cross_survey_r2(df_ceers, df_cosmosweb, bootstrap_executor=None):
         print_status("    Insufficient cross-survey data", "WARNING")
         return None
 
-    boot_data = []
-    total_n = 0
-    for name, sub in surveys:
-        log_M = sub["log_Mstar"].values
-        z = sub["z_phot"].values
-        dust = sub["dust"].values
-        boot_data.append((log_M, z, dust))
-        total_n += len(dust)
-
-    profile = np.zeros(len(KAPPA_GAL_GRID))
-    for i, a0 in enumerate(KAPPA_GAL_GRID):
-        r2s = []
-        for log_M, z, dust in boot_data:
-            t_eff = _t_eff_for_alpha(log_M, z, a0)
-            log_t_eff = np.log10(np.maximum(t_eff, 1e-6))
-            r = np.corrcoef(dust, log_t_eff)[0, 1]
-            r2s.append(r ** 2)
-        profile[i] = np.mean(r2s)
+    boot_data = [
+        (sub["dust"].to_numpy(), np.log10(_time_grid(sub["log_Mstar"].to_numpy(), sub["z_phot"].to_numpy())))
+        for _, sub in surveys
+    ]
+    total_n = sum(len(dust) for dust, _ in boot_data)
+    profile = np.mean([_r2_profile(dust, predictors) for dust, predictors in boot_data], axis=0)
 
     best_idx = np.argmax(profile)
     best_alpha = KAPPA_GAL_GRID[best_idx]
@@ -539,9 +413,7 @@ def obs4_cross_survey_r2(df_ceers, df_cosmosweb, bootstrap_executor=None):
     print_status("    Bootstrapping CI...", "INFO")
     boot_alphas = _run_bootstrap_batches(
         bootstrap_executor,
-        _boot_worker_obs4_new,
-        boot_data,
-        KAPPA_GAL_GRID,
+        _boot_worker_obs4_new, boot_data,
     )
 
     ci_lo, ci_hi = np.percentile(boot_alphas, [16, 84])
@@ -598,12 +470,10 @@ def obs5_impossible_resolution(df_uncover, df_ceers, df_cosmosweb, bootstrap_exe
     max_logM_impossible = max_logM[impossible_mask]
     z_impossible = z[impossible_mask]
 
-    profile = np.zeros(len(KAPPA_GAL_GRID))
-    for i, a0 in enumerate(KAPPA_GAL_GRID):
-        gt = _gamma_t_for_alpha(log_M_impossible, z_impossible, a0)
-        M_true = log_M_impossible - 0.7 * np.log10(np.maximum(gt, 0.01))
-        excess = M_true - max_logM_impossible
-        profile[i] = -np.sum(excess[excess > 0]**2)
+    log_response = np.log10(_response_grid(log_M_impossible, z_impossible))
+    corrected_mass = log_M_impossible - high_redshift_sps_exponent(z_impossible) * log_response
+    squared_excess = np.maximum(corrected_mass - max_logM_impossible, 0)**2
+    profile = -squared_excess.sum(axis=1)
 
     best_idx = np.argmax(profile)
     best_alpha = KAPPA_GAL_GRID[best_idx]
@@ -613,11 +483,7 @@ def obs5_impossible_resolution(df_uncover, df_ceers, df_cosmosweb, bootstrap_exe
     print_status("    Bootstrapping CI...", "INFO")
     boot_alphas = _run_bootstrap_batches(
         bootstrap_executor,
-        _boot_worker_obs5_new,
-        log_M_impossible,
-        max_logM_impossible,
-        z_impossible,
-        KAPPA_GAL_GRID,
+        _boot_worker_obs5_new, squared_excess,
     )
 
     ci_lo, ci_hi = np.percentile(boot_alphas, [16, 84])
@@ -661,57 +527,38 @@ def compute_concordance(observables):
     smooth_indices = [
         i for i, o in enumerate(observables)
         if o["short"] not in ["Mass Limit", "AGB F1"]
-        and sigmas[i] < GRID_HALF_RANGE
+        and 0 < sigmas[i] < GRID_HALF_RANGE
         and i not in boundary_hit_indices
     ]
-
-    if len(smooth_indices) == 0:
-        # Fallback: use all non-boundary observables without informativeness cut
-        smooth_indices = [i for i, o in enumerate(observables)
-                          if o["short"] not in ["Mass Limit", "AGB F1"]
-                          and i not in boundary_hit_indices]
-    if len(smooth_indices) == 0:
-        # Last resort: use all observables with sigma floor
-        smooth_indices = list(range(len(observables)))
 
     # Flag which observables were excluded and why
     uninformative_shorts = [observables[i]["short"] for i in range(len(observables))
                             if i not in smooth_indices]
     boundary_hit_shorts = [observables[i]["short"] for i in boundary_hit_indices]
 
-    # Weighted mean using only informative observables
-    # Apply sigma floor to prevent numerical issues
-    smooth_alphas = [alphas[i] for i in smooth_indices]
-    smooth_sigmas = [max(sigmas[i], SIGMA_FLOOR) for i in smooth_indices]
-    weights = [1.0 / s**2 for s in smooth_sigmas]
-    w_sum = sum(weights)
-    alpha_wm = sum(a * w for a, w in zip(smooth_alphas, weights)) / w_sum
-    sigma_wm = 1.0 / np.sqrt(w_sum)
-
-    # Concordance chi2 among informative observables only
-    chi2 = sum(((alphas[i] - alpha_wm) / max(sigmas[i], 1.0))**2 for i in smooth_indices)
+    alpha_wm = sigma_wm = chi2 = p_concordance = max_tension = None
     ndof = max(len(smooth_indices) - 1, 0)
-    p_concordance = float(max(1 - stats.chi2.cdf(chi2, ndof), 1e-300)) if ndof > 0 else 1.0
-
-    # Maximum tension between any two informative observables
-    max_tension = 0.0
-    for ii in range(len(smooth_indices)):
-        for jj in range(ii + 1, len(smooth_indices)):
-            i, j = smooth_indices[ii], smooth_indices[jj]
-            sep = abs(alphas[i] - alphas[j])
-            combined_sigma = np.sqrt(sigmas[i]**2 + sigmas[j]**2)
-            if combined_sigma > 0:
-                tension = sep / combined_sigma
-                max_tension = max(max_tension, tension)
+    if smooth_indices:
+        estimates = np.asarray([alphas[i] for i in smooth_indices])
+        uncertainty = np.asarray([max(sigmas[i], SIGMA_FLOOR) for i in smooth_indices])
+        weights = 1 / uncertainty**2
+        alpha_wm = float(np.average(estimates, weights=weights))
+        sigma_wm = float(np.sqrt(1 / weights.sum()))
+        if ndof:
+            chi2 = float(np.sum(((estimates - alpha_wm) / uncertainty)**2))
+            p_concordance = float(max(stats.chi2.sf(chi2, ndof), 1e-300))
+            separations = np.abs(estimates[:, None] - estimates)
+            pairwise_sigma = np.hypot(uncertainty[:, None], uncertainty)
+            max_tension = float(np.max(separations / pairwise_sigma))
 
     return {
-        "kappa_gal_weighted_mean": float(alpha_wm),
-        "kappa_gal_weighted_sigma": float(sigma_wm),
-        "chi2_concordance": float(chi2),
+        "kappa_gal_weighted_mean": alpha_wm,
+        "kappa_gal_weighted_sigma": sigma_wm,
+        "chi2_concordance": chi2,
         "ndof": ndof,
-        "p_concordance": float(p_concordance),
-        "max_pairwise_tension_sigma": float(max_tension),
-        "concordant": bool(p_concordance > 0.05),
+        "p_concordance": p_concordance,
+        "max_pairwise_tension_sigma": max_tension,
+        "concordant": p_concordance > 0.05 if p_concordance is not None else None,
         "individual_alphas": alphas,
         "individual_sigmas": sigmas,
         "uninformative_observables": uninformative_shorts,
@@ -730,7 +577,6 @@ def generate_figure(observables, concordance, output_path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Rectangle
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 6), gridspec_kw={"width_ratios": [2, 3]})
 
@@ -749,15 +595,17 @@ def generate_figure(observables, concordance, output_path):
         xerr_hi = max(ci[1] - best, 0.0)
         ax1.errorbar(
             best, i, xerr=[[xerr_lo], [xerr_hi]],
-            fmt="o", color=color, markersize=8, capsize=5, linewidth=2,
+            fmt=">" if best == KAPPA_GAL_GRID[-1] else "<" if best == KAPPA_GAL_GRID[0] else "o",
+            color=color, markersize=8, capsize=5, linewidth=2,
             label=obs["short"]
         )
 
     # Weighted mean band
     wm = concordance["kappa_gal_weighted_mean"]
     ws = concordance["kappa_gal_weighted_sigma"]
-    ax1.axvspan(wm - ws, wm + ws, alpha=0.15, color="gray", zorder=0)
-    ax1.axvline(wm, color="gray", linestyle="--", linewidth=1.5, alpha=0.7)
+    if wm is not None:
+        ax1.axvspan(wm - ws, wm + ws, alpha=0.15, color="gray", zorder=0)
+        ax1.axvline(wm, color="gray", linestyle="--", linewidth=1.5, alpha=0.7)
 
     # Cepheid KAPPA_GAL = 9.6e5 ± 4.0e5
     ax1.axvspan(EXTERNAL_CEPHEID_KAPPA_GAL - EXTERNAL_CEPHEID_KAPPA_GAL_SIGMA, EXTERNAL_CEPHEID_KAPPA_GAL + EXTERNAL_CEPHEID_KAPPA_GAL_SIGMA, alpha=0.08, color="orange", zorder=0)
@@ -767,11 +615,7 @@ def generate_figure(observables, concordance, output_path):
     ax1.set_yticks(y_positions)
     ax1.set_yticklabels([o["short"] for o in observables], fontsize=10)
     ax1.set_xlabel("κ_gal (mag)", fontsize=12)
-    ax1.set_title(
-        f"TEP Concordance (χ² = {concordance['chi2_concordance']:.1f}, "
-        f"p = {concordance['p_concordance']:.3f})",
-        fontsize=11
-    )
+    ax1.set_title("Coupling grid maxima and bootstrap intervals", fontsize=11)
     ax1.legend(fontsize=8, loc="lower right")
     ax1.set_xlim(0, 20e5)
     ax1.invert_yaxis()
@@ -782,30 +626,20 @@ def generate_figure(observables, concordance, output_path):
         profile = np.array(obs["profile"])
         color = colors[i % len(colors)]
 
-        # Normalize profile to [0, 1]
-        if obs["short"] == "sSFR Inversion":
-            # This is stored as positive distance → invert for likelihood
-            profile_norm = 1 - profile / max(profile.max(), 1e-10)
-        elif obs["short"] == "Anomalous Gal.":
-            profile_norm = profile / max(profile.max(), 1e-10)
-        else:
-            pmin, pmax = profile.min(), profile.max()
-            if pmax - pmin > 1e-10:
-                profile_norm = (profile - pmin) / (pmax - pmin)
-            else:
-                profile_norm = np.ones_like(profile) * 0.5
+        pmin, pmax = profile.min(), profile.max()
+        profile_norm = (profile - pmin) / (pmax - pmin) if pmax - pmin > 1e-10 else np.full_like(profile, .5)
 
         ax2.plot(KAPPA_GAL_GRID, profile_norm, color=color, linewidth=2,
                  label=obs["short"], alpha=0.85)
 
-    ax2.axvline(concordance["kappa_gal_weighted_mean"], color="gray",
-                linestyle="--", linewidth=1.5, alpha=0.7, label="Weighted mean")
+    if wm is not None:
+        ax2.axvline(wm, color="gray", linestyle="--", linewidth=1.5, alpha=0.7, label="Weighted mean")
     ax2.axvline(EXTERNAL_CEPHEID_KAPPA_GAL, color="orange", linestyle=":", linewidth=1.5, alpha=0.7,
                 label="External Cepheid κ_gal")
 
     ax2.set_xlabel("κ_gal (mag)", fontsize=12)
-    ax2.set_ylabel("Normalized likelihood", fontsize=12)
-    ax2.set_title("Independent Likelihood Profiles", fontsize=11)
+    ax2.set_ylabel("Scaled fit score", fontsize=12)
+    ax2.set_title("Exploratory fit profiles", fontsize=11)
     ax2.legend(fontsize=8, loc="upper right")
     ax2.set_xlim(0, 20e5)
     ax2.set_ylim(-0.05, 1.1)
@@ -840,7 +674,7 @@ def main():
     print_status(f"  UNCOVER: {len(df_uncover)}, CEERS: {n_ceers}, COSMOS-Web: {n_cosmosweb}", "INFO")
 
     # Run each observable
-    print_status("\nScanning κ_gal grid (N=100, bootstrap N=200)...", "INFO")
+    print_status(f"\nScanning κ_gal grid (N={len(KAPPA_GAL_GRID)}, bootstrap N={N_BOOT})...", "INFO")
     observables = []
 
     def run_observables(bootstrap_executor):
@@ -874,55 +708,26 @@ def main():
 
     concordance = compute_concordance(observables)
 
-    print_status(f"  Weighted mean κ_gal = {concordance['kappa_gal_weighted_mean']:.3e} ± {concordance['kappa_gal_weighted_sigma']:.3e} mag", "INFO")
-    print_status(f"  Concordance χ² = {concordance['chi2_concordance']:.2f} (ndof = {concordance['ndof']})", "INFO")
-    print_status(f"  p(concordance) = {concordance['p_concordance']:.4f}", "INFO")
-    print_status(f"  Max pairwise tension = {concordance['max_pairwise_tension_sigma']:.2f}σ", "INFO")
-    print_status(f"  Concordant (p > 0.05): {concordance['concordant']}", "INFO")
-
-    # Comparison to Cepheid
-    concordance["jwst_recovered_kappa_gal"] = float(concordance["kappa_gal_weighted_mean"])
-    concordance["jwst_recovered_sigma"] = float(concordance["kappa_gal_weighted_sigma"])
-    cepheid_tension = abs(concordance["kappa_gal_weighted_mean"] - EXTERNAL_CEPHEID_KAPPA_GAL) / max(
-        np.sqrt(concordance["kappa_gal_weighted_sigma"]**2 + EXTERNAL_CEPHEID_KAPPA_GAL_SIGMA**2), 0.01
+    mean = concordance["kappa_gal_weighted_mean"]
+    sigma = concordance["kappa_gal_weighted_sigma"]
+    tension = None
+    if mean is not None:
+        tension = float(abs(mean - EXTERNAL_CEPHEID_KAPPA_GAL)
+                        / np.hypot(sigma, EXTERNAL_CEPHEID_KAPPA_GAL_SIGMA))
+    benchmark = {"kappa_gal": EXTERNAL_CEPHEID_KAPPA_GAL, "sigma": EXTERNAL_CEPHEID_KAPPA_GAL_SIGMA}
+    verdict = (
+        "No smooth observable identifies an interior coupling estimate on the tested grid."
+        if mean is None else
+        f"Exploratory interior summary: {mean:.3e} ± {sigma:.3e} mag. "
+        "The contributing estimates share galaxies and SED measurements."
     )
-    print_status(f"  Tension with external Cepheid κ_gal = {EXTERNAL_CEPHEID_KAPPA_GAL:.3e} ± {EXTERNAL_CEPHEID_KAPPA_GAL_SIGMA:.3e} mag: {cepheid_tension:.2f}σ", "INFO")
-    concordance["cepheid_tension_sigma"] = float(cepheid_tension)
-    concordance["cepheid_reference"] = {
-        "kappa_gal": EXTERNAL_CEPHEID_KAPPA_GAL,
-        "sigma": EXTERNAL_CEPHEID_KAPPA_GAL_SIGMA,
-    }
-    concordance["external_cepheid_tension_sigma"] = float(cepheid_tension)
-    concordance["external_cepheid_reference"] = {
-        "kappa_gal": EXTERNAL_CEPHEID_KAPPA_GAL,
-        "sigma": EXTERNAL_CEPHEID_KAPPA_GAL_SIGMA,
-    }
-
-    # Verdict
-    n_info = concordance.get("n_informative", len(observables))
-    if concordance["concordant"] and cepheid_tension < 2:
-        verdict = (
-            f"PASS: {n_info} informative observables are mutually concordant and consistent "
-            f"with the external Cepheid calibration ({cepheid_tension:.1f}\u03c3 tension)"
-        )
-    elif cepheid_tension < 2:
-        verdict = (
-            f"PARTIAL CONFIRMATION: Weighted mean is within {cepheid_tension:.1f}\u03c3 of the "
-            f"Cepheid anchor (internal scatter present but anchor-consistent; "
-            f"flat observables excluded from weighted mean)"
-        )
-    elif concordance["concordant"]:
-        verdict = (
-            f"PARTIAL: Observables are mutually concordant but in tension ({cepheid_tension:.1f}\u03c3) "
-            f"with the external Cepheid calibration"
-        )
-    else:
-        verdict = (
-            f"FAIL: Observables do not agree on \u03ba_gal and tension with Cepheid is "
-            f"{cepheid_tension:.1f}\u03c3 (> 2\u03c3)"
-        )
-    concordance["verdict"] = verdict
-    print_status(f"\n  VERDICT: {verdict}", "INFO")
+    concordance.update({
+        "jwst_recovered_kappa_gal": mean, "jwst_recovered_sigma": sigma,
+        "cepheid_tension_sigma": tension, "external_cepheid_tension_sigma": tension,
+        "cepheid_reference": benchmark, "external_cepheid_reference": benchmark,
+        "verdict": verdict,
+    })
+    print_status(verdict)
 
     # Generate figure
     print_status("\nGenerating concordance figure...", "INFO")
@@ -932,7 +737,9 @@ def main():
     # Save results
     results = {
         "step": f"step_{STEP_NUM}",
-        "name": "TEP Concordance — Independent \u03b1\u2080 Recovery",
+        "name": "Exploratory coupling consistency across overlapping observables",
+        "sfr_response_exponent_assumed": SFR_RESPONSE_EXPONENT,
+        "note": "The weighted summary assumes independent estimates and is descriptive. Several observables reuse galaxies and SED measurements.",
         "observables": [{k: v for k, v in o.items() if k != "profile"} for o in observables],
         "concordance": concordance,
         "kappa_gal_grid": {"min": float(KAPPA_GAL_GRID[0]), "max": float(KAPPA_GAL_GRID[-1]), "n": len(KAPPA_GAL_GRID)},
@@ -944,12 +751,7 @@ def main():
     print_status(f"\nResults saved to {out_file}", "INFO")
 
     print_status("\n" + "=" * 65, "INFO")
-    headline = (
-        f"HEADLINE: {n_info}/{len(observables)} informative observables recover "
-        f"\u03ba_gal = {concordance['kappa_gal_weighted_mean']:.2e} \u00b1 {concordance['kappa_gal_weighted_sigma']:.2e} "
-        f"(\u03c7\u00b2 = {concordance['chi2_concordance']:.1f}, p = {concordance['p_concordance']:.3f}, "
-        f"Cepheid tension = {cepheid_tension:.1f}\u03c3)"
-    )
+    headline = f"{concordance['n_informative']} interior smooth profiles out of {len(observables)} checks."
     print_status(headline, "INFO")
     print_status("=" * 65, "INFO")
 

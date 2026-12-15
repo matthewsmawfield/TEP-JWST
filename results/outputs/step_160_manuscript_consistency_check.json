@@ -2,13 +2,43 @@
   "step": "step_160",
   "description": "Automated manuscript-to-JSON consistency checks for defensibility",
   "summary": {
-    "checks_total": 21,
-    "checks_passed": 20,
-    "checks_skipped": 1,
+    "checks_total": 22,
+    "checks_passed": 22,
+    "checks_skipped": 0,
     "checks_failed": 0,
     "status": "PASS"
   },
   "checks": [
+    {
+      "name": "kinematic_sample_and_estimates_match_outputs",
+      "expected": [
+        "Step 171 combines 85 galaxies",
+        "fits use 63 measured dispersions",
+        "22 dispersion upper limits",
+        "$p=0.049$",
+        "$0.84$ times the fixed prediction",
+        "$[-0.21,1.88]$"
+      ],
+      "found": {
+        "results": [
+          "Step 171 combines 85 galaxies",
+          "fits use 63 measured dispersions",
+          "22 dispersion upper limits",
+          "$p=0.049$",
+          "$0.84$ times the fixed prediction",
+          "$[-0.21,1.88]$"
+        ],
+        "manuscript": [
+          "Step 171 combines 85 galaxies",
+          "fits use 63 measured dispersions",
+          "22 dispersion upper limits",
+          "$p=0.049$",
+          "$0.84$ times the fixed prediction",
+          "$[-0.21,1.88]$"
+        ]
+      },
+      "pass": true
+    },
     {
       "name": "conclusion_reproducibility_wording_is_reader_facing",
       "expected": {
@@ -26,13 +56,13 @@
       "pass": true
     },
     {
-      "name": "new_results_heading_and_list_count",
+      "name": "survey_table_matches_live_catalog_estimates",
       "expected": [
-        6,
-        7,
-        8
+        "Table 7. Dust and",
+        "+0.646",
+        "+0.560",
+        "+0.740"
       ],
-      "found": 8,
       "pass": true
     },
     {
@@ -296,8 +326,9 @@
     },
     {
       "name": "step158_z_gt_2_partial_rho_present",
-      "pass": null,
-      "note": "step_158 output does not expose a live reproducible z>2 partial-rho token; check skipped"
+      "expected": "0.119",
+      "found": true,
+      "pass": true
     },
     {
       "name": "step159_suppression_values_present_in_discussion",

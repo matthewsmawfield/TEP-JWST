@@ -16,7 +16,7 @@
   </div>
   <p>
     The theory assumes a disformal coupling where non-gravitational matter couples to a causal matter metric $\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu} + B(\phi)\nabla_\mu\phi\nabla_\nu\phi$, where the conformal sector is dominant for clock observables. The JWST response normalization
-    $K_{\rm gal}$ is informed by the prespecified canonical magnitude-sector response benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11 (where empirical Cepheid analyses recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531)\times 10^6$ and $\kappa_{\rm Cep}^{44} = (0.665 \pm 0.362)\times 10^6$ mag). It is a transferred galaxy-sector effective normalization,
+    $K_{\rm gal}$ is informed by the prespecified canonical magnitude-sector response benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11 (where empirical Cepheid analyses recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531)\times 10^6$ and $\kappa_{\rm Cep}^{44} = (0.885 \pm 0.391)\times 10^6$ mag). It is a transferred galaxy-sector effective normalization,
     not the empirical Cepheid coefficient itself and not a microscopic scalar coupling.
     $K_{\rm gal}$ is not identified with bare couplings ($\beta_A$, $\kappa_{\rm Cep}$,
     or $\alpha_{\rm clock}$). A microscopic mapping requires a solved transfer function
@@ -179,7 +179,7 @@
   <h4>A.1.5b Observable Response Coefficient and the $R_{\rm ML}$ Kernel</h4>
   <p>
     The JWST response normalization $K_{\rm gal}$ is informed by the prespecified canonical magnitude-sector
-    response benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11 (where distinct empirical Cepheid-channel analyses recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531) \times 10^6$ mag and $\kappa_{\rm Cep}^{44} = (0.665 \pm 0.362) \times 10^6$ mag).
+    response benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11 (where distinct empirical Cepheid-channel analyses recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531) \times 10^6$ mag and $\kappa_{\rm Cep}^{44} = (0.885 \pm 0.391) \times 10^6$ mag).
     It is a transferred galaxy-sector effective normalization, not the empirical Cepheid coefficient
     itself and not a microscopic scalar coupling. Paper 11 measures $\kappa_{\rm Cep}$
     from Cepheid period-luminosity residuals. The conversion to the exponential
@@ -851,7 +851,7 @@
 
   <h5>A.1.9.7 Semi-Analytic CMB Power Spectrum Computation</h5>
   <p>
-    Alongside the completed native <code>hi_class</code> Boltzmann integrations in Paper 18 (which confirm Planck TTTEEE, lensing, and $\sigma_8$ consistency across both the screened active-scalar and CDM-free $\omega_{\rm cdm}=0$ preferred-foliation branches; Paper 0 §8), a standalone semi-analytic computation of the CMB
+    Alongside the completed native <code>hi_class</code> Boltzmann integrations in Paper 18 (which test Planck TTTEEE, lensing, and $\sigma_8$ consistency on the screened active-scalar branch and separately evaluate a conditional zero-separate-particle-CDM Causal Area Reciprocity effective-fluid fixed point, with independent native scalar routing still open; Paper 0 §8), a standalone semi-analytic computation of the CMB
     TT angular power spectrum deviations was performed inside this repository. This uses the
     Eisenstein &amp; Hu (1998) transfer function, the scale-dependent growth
     ODE from §A.1.9.6, and perturbative ISW/lensing corrections to estimate
@@ -1068,7 +1068,7 @@
       late-time growth via $G_{\rm eff}(k,z)$. These CAMB calculations are conventional-background compatibility embeddings on the inverse-power $n=1$ branch — the potential family excluded by Paper 0's constraint F1 under $\beta_A = -1$ — used to demonstrate that a screened scalar sector need not spoil observed CMB/growth phenomenology; they are a proxy for the screened-scalar sector, not the canonical static-space TEP cosmological solution, and the viability result transfers to canonical $V(\phi)$ only conditionally. This is justified because
       the scalar field is frozen during the radiation era ($T^\mu_\mu
       \approx 0$; §A.1.7), so the primary acoustic peaks at $z \sim 1089$
-      are unmodified, as independently verified by the completed native coupled scalar-field Boltzmann integrations (<code>hi_class</code>) in Paper 18 ($\Delta\chi^2 = -0.11$ on the screened active-scalar branch and $\Delta\chi^2 = -0.06$, $\Delta\text{AIC} = -2.06$ on the CDM-free $\omega_{\rm cdm}=0$ preferred-foliation Planck TTTEEE + lensing + BAO + Pantheon+ closure; Paper 0 §8).
+      are unmodified, as independently verified by the completed native coupled scalar-field Boltzmann integrations (<code>hi_class</code>) in Paper 18 ($\Delta\chi^2 = -0.11$ on the screened active-scalar branch and $\Delta\chi^2 = -0.06$, $\Delta\text{AIC} = -2.06$ on the conditional zero-separate-particle-CDM Causal Area Reciprocity effective-fluid fixed-point evaluation of Planck TTTEEE + lensing + BAO + Pantheon+ (not a completed independent native scalar closure); Paper 0 §8).
     </p>
   </div>
 
@@ -1194,15 +1194,15 @@
     canonical kinetic term $K(\phi)(\partial\phi)^2$ is generalized to a
     non-linear form $P(X,\phi)$ with $X =
     -\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi$. A
-    Dirac-Born-Infeld structure $P(X) = -\Lambda_X^4\sqrt{1 - 2X/\Lambda_X^4} +
-    \Lambda_X^4 - V(\phi)$ enforces a maximum gradient $|\nabla\phi| \leq
-    \Lambda_X^2$, producing gradient saturation in dense environments. The
-    ceiling $\Lambda_X$ is a gradient/shear scale, not a density scale — in
-    the corpus's working kinetic completion it takes the value
-    $\Lambda_X = \sqrt{M_{\rm Pl}H_0} \approx 1.9$ meV (Paper 0) — while
+    Dirac-Born-Infeld structure $P(X) = -\Lambda_T^4\sqrt{1 - 2X/\Lambda_T^4} +
+    \Lambda_T^4 - V(\phi)$ enforces a maximum gradient $|\nabla\phi| \leq
+    \Lambda_T^2$, producing gradient saturation in dense environments. The
+    ceiling $\Lambda_T$ is a gradient/shear scale, not a density scale — in
+    the corpus's chronometric kinetic completion it is derived directly from the cosmic clock-drift rate as
+    $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} \approx 1.9$ meV (Paper 0) — while
     the saturation density $\rho_T \approx 20$ g/cm³ is supplied by the
     amplitude/geometric sector (the quartic normalization and the
-    $R_T(M)$ law); no identification $\rho_T \equiv \Lambda_X^4$ is made.
+    $R_T(M)$ law); no identification $\rho_T \equiv \Lambda_T^4$ is made.
     The resulting
     screening is sometimes described as "Vainshtein-like" in the literature,
     though strictly Vainshtein screening refers to Galileon-type derivative
@@ -1247,7 +1247,7 @@
         <tr>
           <td>Free parameters</td>
           <td>$\Lambda$, $n$ (potential shape)</td>
-          <td>Gradient ceiling $\Lambda_X$ (shear scale); $\rho_T$ from the amplitude sector</td>
+          <td>Gradient ceiling $\Lambda_T$ (derived cosmic-drift shear scale); $\rho_T$ from the amplitude sector</td>
         </tr>
         <tr>
           <td>Consistency with §A.1 action</td>
@@ -1307,7 +1307,7 @@
       hierarchy. Paper 11 noted that the
       screening mechanism "remains to be derived from first principles"
       and that the phenomenology "mimics chameleon or Vainshtein
-      screening." This agnostic position has now been superseded: Paper 0 v0.18 assigns local screening to the nested two-body operator $\mathcal{R}(s)=\mathcal{S}_\Sigma(X_{\rm env})^2\,y(s)$ — the effective pairwise projection of the master environmental operator $\mathcal{S}_\Sigma(\mathcal{E})$ under the selected two-branch kinetic completion $P(X,\phi)=-V(\phi)+\frac{2k}{3\Lambda_X^2}X|X|^{1/2}+\frac{X|X|}{\Lambda_X^4}$ ($P_{,X}(\xi)=k\sqrt{\xi}+2\xi$, $k\simeq 16.03$, alongside the unit-term high-gradient benchmark $P=X-V+X|X|/\Lambda_X^4$), with machine-checked benchmarks. The robust
+      screening." This agnostic position has now been superseded: Paper 0 v0.19 assigns local screening to the nested two-body operator $\mathcal{R}(s)=\mathcal{S}_\Sigma(X_{\rm env})^2\,y(s)$ — the effective pairwise projection of the master environmental operator $\mathcal{S}_\Sigma(\mathcal{E})$ under the two-branch chronometric kinetic completion $\Lambda_T^4\mathcal{P}(\xi)-V(\phi)=-V(\phi)+\frac{2k}{3\Lambda_T^2}X|X|^{1/2}+\frac{X|X|}{\Lambda_T^4}$ ($\mathcal{P}'(\xi)=k\sqrt{\xi}+2\xi$, $k\simeq 16.03$, alongside the unit-term high-gradient benchmark $P=X-V+X|X|/\Lambda_T^4$), with machine-checked benchmarks. The robust
       empirical finding — the saturation scale $\rho_T \approx 20$
       g/cm³ and the resulting screening hierarchy — is anchored to this operator structure. The chameleon and DBI mechanisms remain candidate alternative completions.
     </p>
@@ -1835,89 +1835,20 @@ def compute_ml_response(log_Mh, z, kappa=None):
     </table>
   </div>
 
-  <h3>B.5 DJA NIRSpec H$\alpha$/H$\beta$ Balmer Decrement</h3>
-  <p>
-    This table reports the current DJA v4.4 Balmer-decrement analysis. It is
-    kept as a supplementary spectroscopic check and is not part of the
-    primary evidence count because the mass+redshift-controlled partial,
-    while significant for the full $z > 2$ sample, is driven primarily by
-    the $z = 2$–$4$ bin and weakens at higher redshift.
-  </p>
+  <h3>B.5 DJA NIRSpec Balmer Decrement</h3>
+  <p>The attenuation proxy is the H$\alpha$+[N II] blend divided by H$\beta$. The response predictor uses SED mass and spectroscopic redshift. The confidence intervals resample galaxies and recalculate the partial rank correlation with the same controls. The full sample and the $z=2$–$4$ bin show a positive partial association. Each higher-redshift bin has an interval that spans zero.</p>
   <div class="data-table">
     <table>
-      <caption>
-        Table B5: DJA NIRSpec H$\alpha$/H$\beta$ Balmer decrement — current
-        supplementary spectroscopic analysis (DJA v4.4)
-      </caption>
+      <caption>Table B5. DJA Balmer-ratio associations</caption>
       <thead>
-        <tr>
-          <th>Sample</th>
-          <th>$N$</th>
-          <th>Raw $\rho$</th>
-          <th>Partial $\rho$ ($\mid M_*, z$)</th>
-          <th>$p$ (partial)</th>
-          <th>Bootstrap 95% CI</th>
-          <th>Median H$\alpha$/H$\beta$</th>
-        </tr>
+        <tr><th>Sample</th><th>$N$</th><th>Raw $\rho$</th><th>Partial $\rho$</th><th>Partial $p$</th><th>Partial bootstrap 95% CI</th><th>Median ratio</th></tr>
       </thead>
       <tbody>
-        <tr>
-          <td>$z = 2$–$4$</td>
-          <td>1,603</td>
-          <td>$+0.590$</td>
-          <td>$+0.163$</td>
-          <td>$5.2 \times 10^{-11}$</td>
-          <td>$[+0.552, +0.622]$</td>
-          <td>3.52</td>
-        </tr>
-        <tr>
-          <td>$z = 4$–$5$</td>
-          <td>712</td>
-          <td>$+0.441$</td>
-          <td>$+0.070$</td>
-          <td>$0.062$</td>
-          <td>$[+0.387, +0.511]$</td>
-          <td>3.08</td>
-        </tr>
-        <tr>
-          <td>$z = 5$–$6$</td>
-          <td>584</td>
-          <td>$+0.335$</td>
-          <td>$+0.030$</td>
-          <td>$0.48$</td>
-          <td>$[+0.244, +0.414]$</td>
-          <td>3.03</td>
-        </tr>
-        <tr>
-          <td>$z = 6$–$7$</td>
-          <td>286</td>
-          <td>$+0.422$</td>
-          <td>$+0.112$</td>
-          <td>$0.058$</td>
-          <td>$[+0.331, +0.514]$</td>
-          <td>3.27</td>
-        </tr>
-        <tr>
-          <td>$z &gt; 2$ (all)</td>
-          <td>3,259</td>
-          <td>$+0.474$</td>
-          <td>$+0.123$</td>
-          <td>$1.9 \times 10^{-12}$</td>
-          <td>—</td>
-          <td>—</td>
-        </tr>
-        <tr>
-          <td colspan="7">
-            <em
-              >Overall result: the raw Balmer decrement
-              correlates positively with $R_{\rm ML}$, and the
-              mass+redshift-controlled partial remains significant
-              for the full $z &gt; 2$ sample, though the signal is
-              driven primarily by the $z = 2$–$4$ bin. This analysis
-              is kept as supplementary rather than primary evidence.</em
-            >
-          </td>
-        </tr>
+        <tr><td>z=2-4</td><td>1,603</td><td>$+0.589$</td><td>$+0.158$</td><td>2.2e-10</td><td>$[+0.103,+0.207]$</td><td>3.52</td></tr>
+        <tr><td>z=4-5</td><td>712</td><td>$+0.447$</td><td>$+0.065$</td><td>0.083</td><td>$[-0.001,+0.134]$</td><td>3.08</td></tr>
+        <tr><td>z=5-6</td><td>584</td><td>$+0.351$</td><td>$+0.009$</td><td>0.83</td><td>$[-0.080,+0.086]$</td><td>3.03</td></tr>
+        <tr><td>z=6-7</td><td>286</td><td>$+0.428$</td><td>$+0.069$</td><td>0.25</td><td>$[-0.056,+0.182]$</td><td>3.27</td></tr>
+        <tr><td>z &gt; 2</td><td>3,259</td><td>$+0.491$</td><td>$+0.119$</td><td>1.1e-11</td><td>$[+0.082,+0.153]$</td><td>3.27</td></tr>
       </tbody>
     </table>
   </div>

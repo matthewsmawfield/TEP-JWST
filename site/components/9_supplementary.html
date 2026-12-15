@@ -39,12 +39,7 @@
   <h4>C.1.2 Gravitational Wave Constraints</h4>
   <p>
     The coincident detection of GW170817 and GRB170817A constrains
-    $|c_\gamma - c_g|/c \lesssim 10^{-15}$ (Abbott et al. 2017). In TEP,
-    gravitational waves propagate on $g_{\mu\nu}$ null cones while photons
-    propagate on $\tilde{g}_{\mu\nu}$ null cones. In the conformal limit
-    ($B(\phi) = 0$), these cones coincide precisely, satisfying the
-    constraint. The disformal term $B(\phi)$ is constrained to be small at
-    late times by GW170817, ensuring $c_g = c_\gamma$ to the required precision.
+    $|c_\gamma - c_g|/c \lesssim 10^{-15}$ (Abbott et al. 2017). At $B=0$, the quadratic tensor and Maxwell actions on the specified background share a characteristic cone (Paper 0, Appendix A5), including where the lapse and spatial ruler factors differ. GW170817 bounds a differential delay integrated along the observed path.
   </p>
 
   <h4>C.1.3 Binary Pulsar Constraints</h4>
@@ -62,14 +57,7 @@
   </p>
 
   <h4>C.1.4 Screening Threshold Verification from JWST Data</h4>
-  <p>
-    While $\rho_T$ is calibrated from Paper 6, the JWST data provide
-    ancillary real-data confirmation of spatial screening via the Core Screening signature (§3.5): JADES massive galaxies exhibit bluer cores with raw mass-gradient trend $\rho = -0.166$ ($p = 5.7 \times 10^{-3}$; $N = 277$). While the size-blind global halo predictor $R_{\rm ML}(M_h, z)$ cannot resolve internal radial structure once $(M_*, z)$ or debiased $(M_*, z)$ are regressed out ($\rho_{\rm partial} = +0.037$, $p = 0.54$ and $+0.039$, $p = 0.52$), incorporating the measured inner-to-outer F444W stellar concentration $C_{\rm core} = F_{\rm F444W,CIRC1}/F_{\rm F444W,CIRC4}$ across the same apertures defines the resolved radial screening predictor $\Gamma_{\rm rad} = \exp[K_{\rm gal}\Psi_{\rm halo}(M_h)\sqrt{1+z}/C_{\rm core}]$ (Steps 139 and 168), which retains partial $\rho = -0.179$ ($p = 0.0028$, $2.99\sigma$; $C_{\rm core}^{-1}$ partial $\rho = -0.237$, $p = 6.9 \times 10^{-5}$, $4.0\sigma$) after $(M_*, z)$ control, outperforms $M_*$ on the Steiger test ($Z = 3.02$, $p = 0.0025$), and yields a significant $(M_*, z)$-residualized bluer-core sign reversal ($58.6\%$ vs $35.7\%$, $\text{OR} = 2.54$, Fisher $p = 0.0054$, $\Delta = -0.273$ mag), alongside the JADES DR5 Gini morphology signal ($\rho_{\rm partial} = +0.191$, $p = 1.6 \times 10^{-4}$ for $N = 384$, Step 155; GOODS-S $\rho = +0.120$, $p = 3.6 \times 10^{-3}$ for $N = 588$, Step 156). In
-    screened scalar-tensor theories, the suppression in extended objects is
-    governed by the local flattening of Temporal Topology (vanishing
-    Temporal Shear) that depends on the object's potential depth and
-    radial concentration profile.
-  </p>
+  <p>The JADES Gini correlation after mass and redshift control is +0.191. On the same 266 galaxies, changing the concentration band from the shared F444W to disjoint F356W changes the adjusted colour-gradient correlation from -0.183 to -0.006 (p = 0.922, Step 139).</p>
 
   <h4>C.1.5 Testable Predictions Beyond Current Bounds</h4>
   <p>
@@ -109,7 +97,7 @@
         <tr><th>Pipeline step(s)</th><th>Response-kernel $n_{\rm ref}$</th><th>Correction-stage $n_{\rm SPS}$</th><th>Role</th></tr>
       </thead>
       <tbody>
-        <tr><td>002, 032, 034, 081</td><td>0.7 at all $z$</td><td>0.7 ($z\le4$); 0.9 ($4&lt;z\le6$); 0.5 ($z&gt;6$)</td><td>UNCOVER, CEERS, COSMOS-Web, and cross-survey catalogue construction</td></tr>
+        <tr><td>002, 032, 034, 081</td><td>0.7 at all $z$</td><td>0.7 ($z \le 4$); 0.9 ($4 &lt; z \le 6$); 0.5 ($z &gt; 6$)</td><td>UNCOVER, CEERS, COSMOS-Web, and cross-survey catalogue construction</td></tr>
         <tr><td>146, 174, 176</td><td>0.7 at all $z$</td><td>0.7</td><td>Stellar-mass-function and joint-evidence corrections</td></tr>
         <tr><td>076</td><td>0.7 at all $z$</td><td>0.3–1.0 scan</td><td>Sensitivity and continuity validation; no production exponent is fitted</td></tr>
       </tbody>
@@ -411,8 +399,8 @@
         </tr>
         <tr>
           <td>Cross-Survey Systematics</td>
-          <td>$\rho$ scatter = 0.024 across surveys</td>
-          <td>Consistent across survey analyses</td>
+          <td>Three-survey $z>8$ fixed effect $\rho = +0.722$, $Q = 25.0$, $I^2 = 92.0\%$</td>
+          <td>Consistent positive sign across surveys ($p_Q = 3.7\times 10^{-6}$)</td>
         </tr>
         <tr>
           <td>AGN Discrimination Power</td>
@@ -426,7 +414,7 @@
         </tr>
         <tr>
           <td>Hubble Connection</td>
-          <td>JWST-side pipeline consistency check (step 133): $H_0^{\rm TEP} = 67.8$ km/s/Mpc from simplified two-halo scaling — an order-of-magnitude illustration, not an independent prediction — consistent in direction with Paper 11 (v0.12: $H_0 = 67.83 \pm 1.56$; TEP-CMB $0.68\sigma$); fitted $\kappa_{\rm Cep}$, not derived from first principles</td>
+          <td>JWST-side pipeline consistency check (step 133): $H_0^{\rm TEP} = 67.8$ km/s/Mpc from simplified two-halo scaling — an order-of-magnitude illustration, not an independent prediction — consistent in direction with Paper 11 (v0.13: $H_0 = 67.83 \pm 1.56$; multi-block $68.69 \pm 1.45$; TEP-CMB $0.68\sigma$); fitted $\kappa_{\rm Cep}$, not derived from first principles</td>
           <td>Simplified partial reconstruction; consistent with Paper 11</td>
         </tr>
         <tr>
@@ -450,17 +438,15 @@
     results no longer rely on the retired selection-function Monte Carlo
     analysis. Instead, the evidence comes from the mass-proxy breaker and
     cross-survey systematics checks: at $z > 8$, non-parametric residual tests retain the dust–$R_{\rm ML}$ signal after mass+$z$ removal (LOWESS $\rho = 0.149$; partial-rank $\rho = 0.310$), and shuffled-mass null tests show the observed correlation exceeds mass-ordering expectations by $Z = 9.8$, with 101.1% of the signal attributable to the non-linear $R_{\rm ML}$ form
-    rather than to mass ordering alone. The mass-to-light correction uses the declared primary high-redshift value $n_{\rm SPS}=0.5$ (and the SMF sensitivity value $n_{\rm SPS}=0.7$), while the response normalization remains fixed at $n_{\rm ref}=0.7$; a single k-fold cross-validation gives mean $n_{\rm SPS}=0.82 \pm 0.07$. Cross-survey dust correlations show
-    low scatter ($\rho_{\rm std} = 0.025$), arguing against survey-specific
-    artifacts.
+    rather than to mass ordering alone. The mass-to-light correction uses the declared primary high-redshift value $n_{\rm SPS}=0.5$ (and the SMF sensitivity value $n_{\rm SPS}=0.7$), while the response normalization remains fixed at $n_{\rm ref}=0.7$; a single k-fold cross-validation gives mean $n_{\rm SPS}=0.82 \pm 0.07$. Cross-survey dust correlations share a robust positive sign across all three fields ($\rho = +0.646, +0.560, +0.740$; fixed-effect $+0.722, 95\%\text{ CI } [+0.704, +0.739]$), with real cross-survey estimator heterogeneity ($I^2 = 92.0\%$).
   </p>
   <p>
     <strong>Hubble tension:</strong> The JWST-side pipeline (step 133)
     yields $H_0^{\rm TEP} = 67.8$ km/s/Mpc from the simplified two-halo approximation — an order-of-magnitude illustration, a conservative lower bound consistent in direction with the full Paper 11 reconstruction. The residual offset from the ladder value (73.04) belongs to Paper 11's model-conditioned endpoint calibration response, not an independently measured path-integrated shear. The full
-    conditional reconstruction is provided in Paper 11 (v0.12), where the
+    conditional reconstruction is provided in Paper 11 (v0.13), where the
     unified host-level reconstruction of 37 SN Ia hosts yields $H_0 = 67.83 \pm 1.56$
     km/s/Mpc, in concordance with Planck at $0.26\sigma$ ($0.36\sigma$
-    bootstrap; TEP-CMB internal consistency at $0.68\sigma$); the JWST pipeline value is a
+    bootstrap; TEP-CMB internal consistency at $0.68\sigma$; multi-block likelihood $68.69 \pm 1.45$); the JWST pipeline value is a
     conservative lower bound from the crude area-distance scaling.
   </p>
   <p>

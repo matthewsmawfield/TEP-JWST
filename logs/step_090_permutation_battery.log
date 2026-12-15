@@ -1,25 +1,25 @@
-[13:26:07] INFO    ═══ STEP 090: Permutation Battery
-[13:26:07] INFO        Surveys loaded: ['UNCOVER', 'CEERS', 'COSMOS-Web']
-[13:26:07] INFO        Config: n_perm=2000, nulls=['none', 'mass', 'z', 'mass_z'], z_min=8.0
-[13:26:07] INFO    
-[13:26:07] INFO    >>> Analysis: dust_positive_only (dust_positive_only=True)
-[13:26:07] INFO          UNCOVER: N=254
-[13:26:07] INFO          CEERS: N=82
-[13:26:07] INFO          COSMOS-Web: N=918
-[13:26:07] INFO          Meta-fixed observed: z=0.00, p=1.000e+00
-[13:26:07] INFO          Null=none: meta z_perm=0.00, p_perm=1.000e+00
-[13:26:07] INFO          Null=mass: meta z_perm=0.00, p_perm=1.000e+00
-[13:26:07] INFO          Null=z: meta z_perm=0.00, p_perm=1.000e+00
-[13:26:08] INFO          Null=mass_z: meta z_perm=0.00, p_perm=1.000e+00
-[13:26:08] INFO    
-[13:26:08] INFO    >>> Analysis: all_dust (dust_positive_only=False)
-[13:26:08] INFO          UNCOVER: N=254
-[13:26:08] INFO          CEERS: N=82
-[13:26:08] INFO          COSMOS-Web: N=2606
-[13:26:08] INFO          Meta-fixed observed: z=0.00, p=1.000e+00
-[13:26:08] INFO          Null=none: meta z_perm=0.00, p_perm=1.000e+00
-[13:26:08] INFO          Null=mass: meta z_perm=0.00, p_perm=1.000e+00
-[13:26:08] INFO          Null=z: meta z_perm=0.00, p_perm=1.000e+00
-[13:26:09] INFO          Null=mass_z: meta z_perm=0.00, p_perm=1.000e+00
-[13:26:09] INFO    
-[13:26:09] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_090_permutation_battery.json
+[21:54:07] INFO    ═══ STEP 090: Permutation Battery
+[21:54:07] INFO        Surveys loaded: ['UNCOVER', 'CEERS', 'COSMOS-Web']
+[21:54:07] INFO        Config: n_perm=2000, nulls=['none', 'mass', 'z', 'mass_z'], z_min=8.0
+[21:54:07] INFO    
+[21:54:07] INFO    >>> Analysis: dust_positive_only (dust_positive_only=True)
+[21:54:07] INFO          UNCOVER: N=254
+[21:54:07] INFO          CEERS: N=118
+[21:54:07] INFO          COSMOS-Web: N=845
+[21:54:07] INFO          Meta-fixed observed: z=0.00, p=1.000e+00
+[21:54:07] INFO          Null=none: meta z_perm=0.00, p_perm=1.000e+00
+[21:54:08] INFO          Null=mass: meta z_perm=0.00, p_perm=1.000e+00
+[21:54:08] INFO          Null=z: meta z_perm=0.00, p_perm=1.000e+00
+[21:54:08] INFO          Null=mass_z: meta z_perm=0.00, p_perm=1.000e+00
+[21:54:08] INFO    
+[21:54:08] INFO    >>> Analysis: all_dust (dust_positive_only=False)
+[21:54:08] INFO          UNCOVER: N=254
+[21:54:08] INFO          CEERS: N=211
+[21:54:08] INFO          COSMOS-Web: N=2511
+[21:54:08] INFO          Meta-fixed observed: z=0.00, p=1.000e+00
+[21:54:08] INFO          Null=none: meta z_perm=0.00, p_perm=1.000e+00
+[21:54:09] INFO          Null=mass: meta z_perm=0.00, p_perm=1.000e+00
+[21:54:09] INFO          Null=z: meta z_perm=0.00, p_perm=1.000e+00
+[21:54:09] INFO          Null=mass_z: meta z_perm=0.00, p_perm=1.000e+00
+[21:54:09] INFO    
+[21:54:09] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_090_permutation_battery.json

@@ -1,112 +1,45 @@
 {
-  "step": "Step 137: Cross-Survey Generalization Test",
-  "description": "Tests whether t_eff (0 parameters) generalizes better across surveys than a fitted polynomial (M*, z, M*\u00d7z; 4 parameters). Uses continuous dust prediction (Spearman \u03c1 and OLS R\u00b2) for leave-one-survey-out.",
-  "surveys": {
-    "UNCOVER": {
-      "n": 254
-    },
-    "CEERS": {
-      "n": 71
-    },
-    "COSMOS-Web": {
-      "n": 2340
-    }
-  },
-  "within_survey": [
-    {
-      "survey": "UNCOVER",
-      "n": 254,
-      "rho_teff": 0.328536304503439,
-      "p_teff": 8.336364473355369e-08,
-      "rho_mstar": 0.6005719233944862,
-      "p_mstar": 2.749164192772937e-26,
-      "poly_cv_r2": 0.4904351138050179,
-      "teff_cv_r2": -0.06899544048223993
-    },
-    {
-      "survey": "CEERS",
-      "n": 71,
-      "rho_teff": 0.651945003353454,
-      "p_teff": 7.353716298067796e-10,
-      "rho_mstar": 0.7948692152917504,
-      "p_mstar": 1.277456067602502e-16,
-      "poly_cv_r2": 0.556747418839693,
-      "teff_cv_r2": -1.3794063108080384e+48
-    },
-    {
-      "survey": "COSMOS-Web",
-      "n": 2340,
-      "rho_teff": 0.6963801132011056,
-      "p_teff": 1e-300,
-      "rho_mstar": 0.7062116183488133,
-      "p_mstar": 1e-300,
-      "poly_cv_r2": 0.5083586758881823,
-      "teff_cv_r2": -122482.00064978401
-    }
-  ],
+  "step": "137",
+  "description": "Leave-one-survey-out prediction of within-survey attenuation rank.",
   "leave_one_out": [
     {
       "test_survey": "UNCOVER",
-      "train_surveys": [
-        "CEERS",
-        "COSMOS-Web"
-      ],
-      "n_train": 2411,
       "n_test": 254,
-      "poly_r2_cross": -1.830979326975751,
-      "poly_r2_within": 0.4904351138050179,
-      "poly_r2_drop": 2.321414440780769,
-      "rho_poly_cross": 0.5822733039560475,
-      "p_poly_cross": 1.880615950024691e-24,
-      "rho_teff_cross": 0.328536304503439,
-      "p_teff_cross": 8.336364473355369e-08,
-      "teff_rho_advantage": -0.25373699945260847
+      "n_train": 2446,
+      "rho_held_out": {
+        "linear": 0.6401437497597152,
+        "bilinear": 0.6401876875365003,
+        "tep_augmented": 0.6410971995159521
+      },
+      "tep_minus_bilinear_rho": 0.0009095119794517714
     },
     {
       "test_survey": "CEERS",
-      "train_surveys": [
-        "UNCOVER",
-        "COSMOS-Web"
-      ],
-      "n_train": 2594,
-      "n_test": 71,
-      "poly_r2_cross": 0.15133856678677782,
-      "poly_r2_within": 0.556747418839693,
-      "poly_r2_drop": 0.4054088520529152,
-      "rho_poly_cross": 0.7894701542588866,
-      "p_poly_cross": 2.8398653794180267e-16,
-      "rho_teff_cross": 0.651945003353454,
-      "p_teff_cross": 7.353716298067796e-10,
-      "teff_rho_advantage": -0.1375251509054326
+      "n_test": 150,
+      "n_train": 2550,
+      "rho_held_out": {
+        "linear": 0.5781028738346472,
+        "bilinear": 0.5791371812114712,
+        "tep_augmented": 0.5716009778245404
+      },
+      "tep_minus_bilinear_rho": -0.007536203386930729
     },
     {
       "test_survey": "COSMOS-Web",
-      "train_surveys": [
-        "UNCOVER",
-        "CEERS"
-      ],
-      "n_train": 325,
-      "n_test": 2340,
-      "poly_r2_cross": -6.145213595221661,
-      "poly_r2_within": 0.5083586758881823,
-      "poly_r2_drop": 6.6535722711098435,
-      "rho_poly_cross": 0.722587039085377,
-      "p_poly_cross": 1e-300,
-      "rho_teff_cross": 0.6963801132011056,
-      "p_teff_cross": 1e-300,
-      "teff_rho_advantage": -0.026206925884271426
+      "n_test": 2296,
+      "n_train": 404,
+      "rho_held_out": {
+        "linear": 0.7367643103905295,
+        "bilinear": 0.7365447512970398,
+        "tep_augmented": 0.7346771831415291
+      },
+      "tep_minus_bilinear_rho": -0.0018675681555107015
     }
   ],
   "summary": {
     "n_tests": 3,
-    "mean_teff_rho_advantage": -0.1391563587474375,
-    "teff_rho_wins": 0,
-    "mean_poly_r2_drop": 3.1267985213145093,
-    "individual_advantages": {
-      "UNCOVER": -0.25373699945260847,
-      "CEERS": -0.1375251509054326,
-      "COSMOS-Web": -0.026206925884271426
-    },
-    "interpretation": "Polynomial generalizes comparably or better than t_eff."
+    "tep_augmented_rho_wins": 1,
+    "mean_tep_minus_bilinear_rho": -0.0028314198543298863,
+    "interpretation": "This tests transfer of dust ordering. Absolute attenuation calibration is survey dependent."
   }
 }

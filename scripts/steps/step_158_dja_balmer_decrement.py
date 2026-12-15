@@ -33,10 +33,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]  # Repository root
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status  # Centralised logging
-from scripts.utils.rank_stats import partial_rank_correlation  # Partial Spearman helper
+from scripts.utils.rank_stats import bootstrap_partial_rank_ci, partial_rank_correlation  # Partial Spearman helper
 from scripts.utils.tep_model import (
-    compute_gamma_t,
-    stellar_to_halo_mass_behroozi_like,  # Shared TEP model
+    compute_ml_response_self_consistent, high_redshift_sps_exponent,
 )
 from scripts.utils.downloader import smart_download  # Robust HTTP download utility
 
@@ -71,20 +70,8 @@ SNR_MIN = 3.0  # minimum SNR for both lines
 
 def partial_spearman(x, y, controls):
     """Spearman partial correlation after regressing out control variables."""
-    rho, p, _ = partial_rank_correlation(x, y, controls)
+    rho, p, _ = partial_rank_correlation(x, y, controls, adjust_dof=True)
     return float(rho), float(p)
-
-
-def bootstrap_ci(x, y, n_boot=200, seed=42):
-    """Bootstrap 95% CI for Spearman rho."""
-    rng = np.random.default_rng(seed)
-    n = len(x)
-    boot_rhos = []
-    for _ in range(n_boot):
-        idx = rng.integers(0, n, n)
-        r, _ = spearmanr(x[idx], y[idx])
-        boot_rhos.append(float(r))
-    return float(np.percentile(boot_rhos, 2.5)), float(np.percentile(boot_rhos, 97.5))
 
 
 def try_download_dja():
@@ -317,15 +304,12 @@ def analyze_bin(sub, z_lo, z_hi, label, has_mass):
         sub_valid = sub.dropna(subset=["log_Mstar", "gamma_t", "log_balmer"])
         if len(sub_valid) >= 10:
             try:
-                p_rho, p_p = partial_spearman(
-                    sub_valid["gamma_t"].values,
-                    sub_valid["log_balmer"].values,
-                    controls=[sub_valid["log_Mstar"].values, sub_valid["z_spec"].values]
-                )
+                controls = sub_valid[["log_Mstar", "z_spec"]].to_numpy()
+                x_partial = sub_valid["gamma_t"].to_numpy()
+                y_partial = sub_valid["log_balmer"].to_numpy()
+                p_rho, p_p = partial_spearman(x_partial, y_partial, controls)
                 p_p = max(float(p_p), 1e-300)
-                ci_lo, ci_hi = bootstrap_ci(
-                    sub_valid["gamma_t"].values, sub_valid["log_balmer"].values
-                )
+                ci_lo, ci_hi = bootstrap_partial_rank_ci(x_partial, y_partial, controls, n_boot=500)
                 res.update({
                     "partial_rho": p_rho,
                     "partial_p":   p_p,
@@ -370,10 +354,10 @@ def run():
     if has_mass:
         from astropy.cosmology import Planck18 as cosmo
         valid = df[df["log_Mstar"].notna() & (df["log_Mstar"] > 5)].copy()
-        valid["log_Mh"] = stellar_to_halo_mass_behroozi_like(
-            valid["log_Mstar"].values, valid["z_spec"].values
+        redshift = valid["z_spec"].to_numpy()
+        valid["gamma_t"], _ = compute_ml_response_self_consistent(
+            valid["log_Mstar"].to_numpy(), redshift, n_sps=high_redshift_sps_exponent(redshift)
         )
-        valid["gamma_t"] = compute_gamma_t(valid["log_Mh"].values, valid["z_spec"].values)
         df = valid
 
     # Also compute t_cosmic for all (as fallback predictor)
@@ -399,20 +383,18 @@ def run():
 
     # Partial rho (full sample)
     partial_rho_full, partial_p_full = None, None
+    partial_ci_full = None
     if has_mass and "gamma_t" in df.columns:
         valid_all = df.dropna(subset=["gamma_t", "log_balmer", "log_Mstar", "z_spec"])
         valid_all = valid_all[valid_all["z_spec"] > 2]
         if len(valid_all) >= 20:
             try:
-                partial_rho_full, partial_p_full = partial_spearman(
-                    valid_all["gamma_t"].values,
-                    valid_all["log_balmer"].values,
-                    controls=[valid_all["log_Mstar"].values, valid_all["z_spec"].values]
-                )
+                controls = valid_all[["log_Mstar", "z_spec"]].to_numpy()
+                x_partial = valid_all["gamma_t"].to_numpy()
+                y_partial = valid_all["log_balmer"].to_numpy()
+                partial_rho_full, partial_p_full = partial_spearman(x_partial, y_partial, controls)
                 partial_p_full = max(partial_p_full, 1e-300)
-                ci_lo_full, ci_hi_full = bootstrap_ci(
-                    valid_all["gamma_t"].values, valid_all["log_balmer"].values
-                )
+                partial_ci_full = bootstrap_partial_rank_ci(x_partial, y_partial, controls, n_boot=500).tolist()
                 logger.info(
                     f"  Full z>2 partial rho: {partial_rho_full:.3f}, p={partial_p_full:.2e}, "
                     f"N={len(valid_all):,}"
@@ -470,6 +452,8 @@ def run():
         "p_full":           float(p_full)   if p_full   is not None else None,
         "partial_rho_full": float(partial_rho_full) if partial_rho_full is not None else None,
         "partial_p_full":   float(partial_p_full)   if partial_p_full   is not None else None,
+        "partial_ci_95_full": partial_ci_full,
+        "median_balmer_ratio_full": float(df_gt2["balmer_ratio"].median()) if len(df_gt2) else None,
         "redshift_bins":    bin_results,
         "note": result_note,
         "caveat": (

@@ -11,12 +11,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import spearmanr
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 from scripts.utils.p_value_utils import safe_json_default
+from scripts.utils.rank_stats import partial_rank_correlation
 
 STEP_NUM = "164"
 STEP_NAME = "uncover_z9_null_audit"
@@ -65,9 +67,25 @@ def main():
     n_with_mass = int(z9_12['log_Mstar'].notna().sum()) if 'log_Mstar' in z9_12.columns else 0
     n_with_teff = int(z9_12['t_eff'].notna().sum()) if 't_eff' in z9_12.columns else 0
     
-    # Null branch assessment
-    is_null_branch = n_with_dust < 5
-    
+    # Report the observed effect and its incremental rank association.
+    # Availability determines whether an estimate is possible.
+    effect = None
+    if dust_col:
+        variables = z9_12[[dust_col, 'gamma_t', 'log_Mstar', z_col]].dropna()
+        if len(variables) >= 5:
+            dust, response, mass, redshift = variables.to_numpy().T
+            rho, p = spearmanr(response, dust)
+            rho_mass, p_mass = spearmanr(mass, dust)
+            partial, p_partial, _ = partial_rank_correlation(response, dust, np.column_stack([mass, redshift]))
+            effect = {
+                'n': len(variables),
+                'response_dust_rho': float(rho), 'response_dust_p': float(p),
+                'mass_dust_rho': float(rho_mass), 'mass_dust_p': float(p_mass),
+                'partial_response_dust_rho_given_mass_z': float(partial),
+                'partial_response_dust_p_given_mass_z': float(p_partial),
+            }
+    is_null_branch = effect is None
+
     results = {
         "test": "Step 164: UNCOVER z=9-12 Null Branch Audit",
         "status": "complete",
@@ -77,9 +95,10 @@ def main():
             "n_with_mass": n_with_mass,
             "n_with_teff": n_with_teff
         },
+        "direct_rank_correlations": effect,
         "null_audit_context": {
             "is_null_branch": bool(is_null_branch),
-            "reason": "Insufficient dust measurements for L1-style correlation" if is_null_branch else "Adequate data for analysis",
+            "reason": "Insufficient dust measurements for L1-style correlation" if is_null_branch else "Adequate data for analysis. Read the rank estimates to assess the result.",
             "recommendation": "Use stacked reddening surrogate (step_165)" if is_null_branch else "Direct analysis possible"
         }
     }

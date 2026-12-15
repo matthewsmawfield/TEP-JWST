@@ -1,27 +1,27 @@
-[13:30:12] INFO    ═══ STEP 161: Multi-Dataset L1 Combination
-[13:30:12] INFO        Combining all independent L1 dust-Gamma_t confirmations
-[13:30:12] INFO    
-[13:30:12] INFO        Individual dataset significance:
-[13:30:12] INFO          UNCOVER z>8: rho=0.6458, N=254, z=11.6σ
-[13:30:12] INFO          CEERS z>8: rho=0.6554, N=82, z=6.6σ
-[13:30:12] INFO          COSMOS-Web z>8: rho=0.6301, N=918, z=21.5σ
-[13:30:12] INFO          NIRSpec Balmer z>2: rho=0.1362, N=3259, z=7.7σ [partial] [SPECTROSCOPIC — no SED fitting]
-[13:30:12] INFO    
-[13:30:12] INFO        Fisher combination (4 independent datasets, 8 dof):
-[13:30:12] INFO          chi2 = 725.3,  p = 2.611e-151
-[13:30:12] INFO          Combined significance: z = 26.2σ
-[13:30:12] INFO          Stouffer Z = 23.7σ
-[13:30:12] INFO    
-[13:30:12] INFO        Conservative (3 photometric surveys z>8 only):
-[13:30:12] INFO          z = 25.1σ
-[13:30:12] INFO        Spectroscopic-only (NIRSpec Balmer, immune to SED systematics):
-[13:30:12] INFO          partial-rho branch is null after M*, z control (rho=0.136, p=0.000)
-[13:30:12] INFO    
-[13:30:12] INFO        Independence rationale:
-[13:30:12] INFO          4 distinct sky fields (COSMOS, EGS, GOODS-N, multi-field)
-[13:30:12] INFO          3 photometric SED pipelines (Prospector, EAZY, LePhare)
-[13:30:12] INFO          2 dust estimators in reproducible combination
-[13:30:12] INFO          Spectroscopic test is immune to SED-fitting systematics
-[13:30:12] INFO          Between-field p-values: no within-field clustering correction needed
-[13:30:12] INFO        Results saved to results/outputs/step_161_multi_dataset_l1_combination.json
-[13:30:12] INFO        Step 161 complete.
+[12:42:11] INFO    ═══ STEP 161: Multi-Dataset L1 Combination
+[12:42:11] INFO        Summarizing L1 dust-response associations
+[12:42:11] INFO    
+[12:42:11] INFO        Individual dataset significance:
+[12:42:11] INFO          UNCOVER z>8: rho=0.6458, N=254, z=11.6σ
+[12:42:11] INFO          CEERS z>8: rho=0.5595, N=211, z=8.8σ
+[12:42:11] INFO          COSMOS-Web z>8: rho=0.7396, N=2511, z=37.0σ
+[12:42:11] INFO          NIRSpec Balmer z>2: rho=0.1186, N=3259, z=6.7σ [partial] [SPECTROSCOPIC — no SED fitting]
+[12:42:11] INFO    
+[12:42:11] INFO        Descriptive Fisher calculation (4 datasets, 8 nominal dof):
+[12:42:11] INFO          chi2 = 1656.2,  p = 0.000e+00
+[12:42:11] INFO          Combined significance: z = 37.0σ
+[12:42:11] INFO          Stouffer Z = 32.1σ
+[12:42:11] INFO    
+[12:42:11] INFO        Conservative (3 photometric surveys z>8 only):
+[12:42:11] INFO          z = 37.0σ
+[12:42:11] INFO        Spectroscopic-only (NIRSpec Balmer, immune to SED systematics):
+[12:42:11] INFO          partial correlation after M*, z control (rho=0.119, p=0.000)
+[12:42:11] INFO    
+[12:42:11] INFO        Independence rationale:
+[12:42:11] INFO          4 distinct sky fields (Abell 2744, COSMOS, EGS, multi-field)
+[12:42:11] INFO          2 photometric SED pipelines (Prospector and LePHARE)
+[12:42:11] INFO          3 dust estimators in reproducible combination
+[12:42:11] INFO          The Balmer attenuation proxy comes from spectroscopy; mass-based predictors can still use SED inputs.
+[12:42:11] INFO          The supplementary multi-field branch can overlap the photometric samples.
+[12:42:11] INFO        Results saved to results/outputs/step_161_multi_dataset_l1_combination.json
+[12:42:11] INFO        Step 161 complete.

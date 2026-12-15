@@ -1,26 +1,28 @@
 {
   "step": "step_162",
-  "name": "TEP Concordance \u2014 Independent \u03b1\u2080 Recovery",
+  "name": "Exploratory coupling consistency across overlapping observables",
+  "sfr_response_exponent_assumed": 0.25,
+  "note": "The weighted summary assumes independent estimates and is descriptive. Several observables reuse galaxies and SED measurements.",
   "observables": [
     {
-      "name": "Dust-t_eff rank correlation (UNCOVER z>6)",
+      "name": "Dust-t_eff transformed Pearson correlation (UNCOVER z>6)",
       "short": "Dust-t_eff",
       "kappa_gal_best": 100000.0,
       "kappa_gal_ci": [
         100000.0,
         100000.0
       ],
-      "metric_best": 0.37850349755949336,
-      "metric_name": "rho(dust, t_eff)",
+      "metric_best": 0.3819441755629905,
+      "metric_name": "absolute Pearson r(dust, t_eff**0.3)",
       "n": 227
     },
     {
       "name": "AGB Threshold F1 (UNCOVER z>8)",
       "short": "AGB F1",
-      "kappa_gal_best": 1309090.909090909,
+      "kappa_gal_best": 1328282.8282828282,
       "kappa_gal_ci": [
-        1099515.1515151514,
-        1309090.909090909
+        1115636.3636363633,
+        1334424.2424242422
       ],
       "metric_best": 0.9411764705882353,
       "metric_name": "F1",
@@ -29,12 +31,12 @@
     {
       "name": "sSFR Inversion Correction (UNCOVER M*>8.5)",
       "short": "sSFR Inversion",
-      "kappa_gal_best": 1174747.4747474748,
+      "kappa_gal_best": 100000.0,
       "kappa_gal_ci": [
-        598989.898989899,
-        1669131.3131313124
+        100000.0,
+        100000.0
       ],
-      "metric_best": 0.00016735156933250783,
+      "metric_best": 0.24159948340988904,
       "metric_name": "|delta_rho_corrected - rho_low|",
       "n": 139
     },
@@ -43,12 +45,12 @@
       "short": "Cross-Survey",
       "kappa_gal_best": 2000000.0,
       "kappa_gal_ci": [
-        1056525.2525252525,
-        1884848.4848484846
+        2000000.0,
+        2000000.0
       ],
-      "metric_best": 0.07480640122094419,
+      "metric_best": 0.41954669665941846,
       "metric_name": "mean R2(dust, log t_eff)",
-      "n": 4029
+      "n": 3929
     },
     {
       "name": "Anomalous Galaxy Mass Limit Resolution (z>7)",
@@ -58,59 +60,61 @@
         2000000.0,
         2000000.0
       ],
-      "metric_best": 5.596259871207962,
+      "metric_best": 27.17881426622643,
       "metric_name": "mass boundary excess loss",
-      "n": 123
+      "n": 108
     }
   ],
   "concordance": {
-    "kappa_gal_weighted_mean": 1174747.4747474748,
-    "kappa_gal_weighted_sigma": 535070.7070707066,
-    "chi2_concordance": 0.0,
+    "kappa_gal_weighted_mean": null,
+    "kappa_gal_weighted_sigma": null,
+    "chi2_concordance": null,
     "ndof": 0,
-    "p_concordance": 1.0,
-    "max_pairwise_tension_sigma": 0.0,
-    "concordant": true,
+    "p_concordance": null,
+    "max_pairwise_tension_sigma": null,
+    "concordant": null,
     "individual_alphas": [
       100000.0,
-      1309090.909090909,
-      1174747.4747474748,
+      1328282.8282828282,
+      100000.0,
       2000000.0,
       2000000.0
     ],
     "individual_sigmas": [
       0.0,
-      104787.87878787878,
-      535070.7070707066,
-      414161.61616161605,
+      109393.93939393945,
+      0.0,
+      0.0,
       0.0
     ],
     "uninformative_observables": [
       "Dust-t_eff",
       "AGB F1",
+      "sSFR Inversion",
       "Cross-Survey",
       "Mass Limit"
     ],
     "boundary_hit_observables": [
       "Dust-t_eff",
+      "sSFR Inversion",
       "Cross-Survey",
       "Mass Limit"
     ],
-    "n_informative": 1,
+    "n_informative": 0,
     "sigma_floor": 95000.0,
-    "jwst_recovered_kappa_gal": 1174747.4747474748,
-    "jwst_recovered_sigma": 535070.7070707066,
-    "cepheid_tension_sigma": 0.3214506440839798,
+    "jwst_recovered_kappa_gal": null,
+    "jwst_recovered_sigma": null,
+    "cepheid_tension_sigma": null,
+    "external_cepheid_tension_sigma": null,
     "cepheid_reference": {
       "kappa_gal": 960000.0,
       "sigma": 400000.0
     },
-    "external_cepheid_tension_sigma": 0.3214506440839798,
     "external_cepheid_reference": {
       "kappa_gal": 960000.0,
       "sigma": 400000.0
     },
-    "verdict": "PASS: 1 informative observables are mutually concordant and consistent with the external Cepheid calibration (0.3\u03c3 tension)"
+    "verdict": "No smooth observable identifies an interior coupling estimate on the tested grid."
   },
   "kappa_gal_grid": {
     "min": 100000.0,

@@ -6,17 +6,17 @@
     "n": 254,
     "rho_observed": 0.6457648560030902,
     "p_observed": 2.2986036547901105e-31,
-    "rho_shuffled_mean": -0.014342009091458312,
-    "rho_shuffled_std": 0.05820149390515544,
+    "rho_shuffled_mean": -0.012903172124409813,
+    "rho_shuffled_std": 0.060511391418647045,
     "rho_shuffled_ci_95": [
-      -0.12928937969012883,
-      0.09941579233542092
+      -0.13323012227517128,
+      0.10593809899547248
     ],
-    "z_score": 11.341751230135982,
+    "z_score": 10.88502532639708,
     "p_empirical": 0.0004997501249375312,
     "n_shuffles": 2000,
     "n_extreme": 0,
-    "interpretation": "Signal destroyed by 2D shuffle"
+    "interpretation": "Object-pairing diagnostic. The shuffle also destroys ordinary mass\u2013dust trends, so it provides no mechanism-specific comparison."
   },
   "test_b_placebo_rml": {
     "n": 254,
@@ -33,136 +33,49 @@
     "real_rho_bootstrap_mean": 0.643629510971425,
     "placebo_rho_bootstrap_mean": 0.5450081842573421,
     "n_bootstrap": 2000,
-    "interpretation": "Real R_ML significantly outperforms placebo \u2014 functional form matters"
+    "interpretation": "This compares two orderings. Spearman correlation is invariant under the exponential of the same latent score."
   },
   "test_c_narrow_mass_bins": {
     "bins": {
-      "log_M* [8.0, 8.5]": {
+      "[8, 8.5)": {
         "n": 1429,
-        "z_range": [
-          4.002425419412574,
-          9.980602884595935
-        ],
-        "median_log_Mh": 9.872397887619943,
-        "median_psi_over_psi_ref": 0.03815914117597555,
         "rho_rml_dust": -0.3660015528866638,
         "p_rml_dust": 1.561632011248997e-46,
-        "rho_mass_dust": -0.029349726550566297,
-        "p_mass_dust": 0.26753816362318406,
         "rho_z_dust": 0.36351444628314505,
-        "p_z_dust": 6.9986597727209615e-46,
-        "rho_placebo_dust": 0.27977919252772093,
-        "p_placebo_dust": 4.1393730160137635e-27,
-        "rho_mzr_dust": -0.2855088598883107,
-        "p_mzr_dust": 3.292223045384694e-28,
-        "rho_rml_z": -0.9876166027197189,
-        "kernel_dlndz_at_bin_center": -0.03684382009576462,
-        "kernel_sign_pred": -1.0,
-        "sign_match_kernel": true,
-        "r_ml_range_log10": 0.09390999830802065
+        "fixed_mass_derivative_positive_fraction": 0.0,
+        "null_matching_sign_fraction": 1.0
       },
-      "log_M* [8.5, 9.0]": {
+      "[8.5, 9.0)": {
         "n": 491,
-        "z_range": [
-          4.004050805475196,
-          9.938033354199804
-        ],
-        "median_log_Mh": 10.39283734607655,
-        "median_psi_over_psi_ref": 0.08483171181896913,
         "rho_rml_dust": -0.47248735070999237,
         "p_rml_dust": 1.1329129365401514e-28,
-        "rho_mass_dust": -0.010836165970039101,
-        "p_mass_dust": 0.8107113631046727,
         "rho_z_dust": 0.49755063517632975,
-        "p_z_dust": 4.522997800781145e-32,
-        "rho_placebo_dust": 0.4321537804928738,
-        "p_placebo_dust": 9.258510389751837e-24,
-        "rho_mzr_dust": -0.40112822238825485,
-        "p_mzr_dust": 2.0953242670957115e-20,
-        "rho_rml_z": -0.9300113846144489,
-        "kernel_dlndz_at_bin_center": -0.03376002452517836,
-        "kernel_sign_pred": -1.0,
-        "sign_match_kernel": true,
-        "r_ml_range_log10": 0.08729660201194443
+        "fixed_mass_derivative_positive_fraction": 0.0,
+        "null_matching_sign_fraction": 1.0
       },
-      "log_M* [9.0, 9.5]": {
+      "[9, 9.5)": {
         "n": 171,
-        "z_range": [
-          4.002411898151671,
-          9.97240684246926
-        ],
-        "median_log_Mh": 10.933792302799612,
-        "median_psi_over_psi_ref": 0.19462331632364346,
         "rho_rml_dust": -0.00011279909760721916,
         "p_rml_dust": 0.9988317213461184,
-        "rho_mass_dust": 0.14776441788465694,
-        "p_mass_dust": 0.053768245175356125,
         "rho_z_dust": 0.18955768353853172,
-        "p_z_dust": 0.013022144716961585,
-        "rho_placebo_dust": 0.3215686274509804,
-        "p_placebo_dust": 1.797373075412604e-05,
-        "rho_mzr_dust": -0.041838865289077695,
-        "p_mzr_dust": 0.586896229935784,
-        "rho_rml_z": -0.6235894112847098,
-        "kernel_dlndz_at_bin_center": -0.027277905206306095,
-        "kernel_sign_pred": -1.0,
-        "sign_match_kernel": true,
-        "r_ml_range_log10": 0.08614816685524353
+        "fixed_mass_derivative_positive_fraction": 0.011695906432748537,
+        "null_matching_sign_fraction": 0.945
       },
-      "log_M* [9.5, 10.0]": {
+      "[9.5, 10.0)": {
         "n": 47,
-        "z_range": [
-          4.007773836989081,
-          9.94551404556666
-        ],
-        "median_log_Mh": 11.508336584767358,
-        "median_psi_over_psi_ref": 0.47013695467924305,
         "rho_rml_dust": 0.36447733580018504,
         "p_rml_dust": 0.011777224073325604,
-        "rho_mass_dust": 0.3567298797409805,
-        "p_mass_dust": 0.013841923393817117,
         "rho_z_dust": 0.43952358926919516,
-        "p_z_dust": 0.001994371520977307,
-        "rho_placebo_dust": 0.449468085106383,
-        "p_placebo_dust": 0.0015274265187914498,
-        "rho_mzr_dust": -0.2141535615171138,
-        "p_mzr_dust": 0.1483289958758899,
-        "rho_rml_z": 0.29463459759481964,
-        "kernel_dlndz_at_bin_center": 0.012971878560208264,
-        "kernel_sign_pred": 1.0,
-        "sign_match_kernel": true,
-        "r_ml_range_log10": 0.13312926100025577
-      },
-      "log_M* [10.0, 10.5]": {
-        "n": 17,
-        "note": "insufficient sample"
+        "fixed_mass_derivative_positive_fraction": 0.5106382978723404,
+        "null_matching_sign_fraction": 0.9725
       }
     },
-    "n_bins_significant": 3,
     "n_bins_tested": 4,
-    "sign_map": {
-      "n_bins_kernel_sign_match": 4,
-      "n_bins_kernel_sign_discordant": 0,
-      "monotone_z_baselines_falsified": true,
-      "has_significant_negative_bin": true,
-      "has_significant_positive_bin": true,
-      "crossover": {
-        "log_Mstar_cross": 9.58885778572803,
-        "log_Mh_cross": 11.323169909180194,
-        "psi_over_psi_ref_at_cross": 0.3538180131885773,
-        "note": "Interpolated zero of the kernel-side dlnR_ML/dz at bin centres. The crossover sits below Psi_ref because the positive within-bin SMHM drift (dPsi/dz > 0 at fixed stellar mass) contributes a positive term."
-      }
-    },
-    "interpretation": "Within-bin sign map matches the reference-depth kernel in 4/4 bins (0 discordant at p<0.05); the observed negative-to-positive transition falsifies every uniform-sign monotone-in-z baseline (yes). The within-bin correlation probes the z-ordering of the response, not the mass axis directly; its discriminating content is the sign structure."
+    "null_draws": 4000,
+    "null_all_measured_signs_fraction": 0.91925,
+    "interpretation": "A dataset-calibrated counterexample to sign-map specificity. The simulation includes ordinary smooth mass and redshift trends and no TEP response in the dust model."
   },
   "overall": {
-    "n_tests": 3,
-    "n_passed": 3,
-    "verdicts": [
-      "PASS: 2D shuffle \u2014 Signal destroyed by 2D shuffle",
-      "PASS: Placebo R_ML \u2014 Real R_ML significantly outperforms placebo \u2014 functional form matters",
-      "PASS: Mass-bin sign structure \u2014 Within-bin sign map matches the reference-depth kernel in 4/4 bins (0 discordant at p<0.05); the observed negative-to-positive transition falsifies every uniform-sign monotone-in-z baseline (yes). The within-bin correlation probes the z-ordering of the response, not the mass axis directly; its discriminating content is the sign structure."
-    ],
-    "assessment": "3/3 circularity-breaking tests passed"
+    "assessment": "The three tests describe object pairing and rank structure. The mass-bin null directly tests whether the reported sign pattern is specific to the response."
   }
 }

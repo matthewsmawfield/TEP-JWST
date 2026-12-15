@@ -1,11 +1,11 @@
 {
   "step": "161",
-  "description": "Multi-dataset L1 combination: independent dust-Gamma_t confirmations",
+  "description": "Multi-dataset L1 dust-response associations",
   "datasets": [
     {
       "name": "UNCOVER z>8",
-      "field": "GOODS-N",
-      "pipeline": "Prospector/BEAGLE",
+      "field": "Abell 2744",
+      "pipeline": "Prospector",
       "dust_proxy": "photometric Av",
       "n": 254,
       "rho": 0.6457648560030902,
@@ -17,26 +17,26 @@
     {
       "name": "CEERS z>8",
       "field": "EGS",
-      "pipeline": "EAZY",
-      "dust_proxy": "photometric Av",
-      "n": 82,
-      "rho": 0.6553585616177448,
-      "p": 2.3777409735840506e-11,
+      "pipeline": "LePHARE",
+      "dust_proxy": "photometric E(B-V)",
+      "n": 211,
+      "rho": 0.5595494741733317,
+      "p": 8.805745586482749e-19,
       "is_partial": false,
       "is_spectroscopic": false,
-      "z_sigma": 6.578396662758689
+      "z_sigma": 8.771619341815063
     },
     {
       "name": "COSMOS-Web z>8",
       "field": "COSMOS",
-      "pipeline": "LePhare",
-      "dust_proxy": "photometric Av",
-      "n": 918,
-      "rho": 0.630082166606122,
-      "p": 1.0114008879501573e-102,
+      "pipeline": "LePHARE",
+      "dust_proxy": "photometric E(B-V)",
+      "n": 2511,
+      "rho": 0.7395875399540592,
+      "p": 1e-300,
       "is_partial": false,
       "is_spectroscopic": false,
-      "z_sigma": 21.48784600257244
+      "z_sigma": 37.0470962993612
     },
     {
       "name": "NIRSpec Balmer z>2",
@@ -44,63 +44,63 @@
       "pipeline": "msaexp spectroscopic",
       "dust_proxy": "spectroscopic Ha/Hb ratio (partial, controls for M*, z)",
       "n": 3259,
-      "rho": 0.1361557367214274,
-      "p": 5.893493240198233e-15,
+      "rho": 0.11863582513294864,
+      "p": 1.1061940371324665e-11,
       "is_partial": true,
       "is_spectroscopic": true,
-      "z_sigma": 7.7183233587083615
+      "z_sigma": 6.691272126307326
     }
   ],
   "fisher_combination": {
     "n_datasets": 4,
-    "chi2": 725.2547835972528,
+    "chi2": 1656.249173989494,
     "df": 8,
-    "p": 2.610677033594914e-151,
-    "z_sigma": 26.174245762159654,
-    "stouffer_z": 23.687599666888424
+    "p": 0.0,
+    "z_sigma": 37.0470962993612,
+    "stouffer_z": 32.050310538610475
   },
   "conservative_photometric_only": {
     "n_datasets": 3,
-    "chi2": 659.7249286108135,
+    "chi2": 1605.7941525999402,
     "df": 6,
-    "p": 3.0256656648036136e-139,
-    "z_sigma": 25.092194779729972,
+    "p": 0.0,
+    "z_sigma": 37.0470962993612,
     "note": "3 photometric surveys z>8 only (UNCOVER, CEERS, COSMOS-Web)"
   },
   "spectroscopic_only": {
     "n_datasets": 1,
-    "rho": 0.1361557367214274,
+    "rho": 0.11863582513294864,
     "n": 3259,
-    "p": 5.893493240198233e-15,
-    "z_sigma": 7.7183233587083615,
-    "note": "NIRSpec Ha/Hb Balmer decrement \u2014 supplementary SED-free branch; mass+z-controlled partial is null in the live reproducible run"
+    "p": 1.1061940371324665e-11,
+    "z_sigma": 6.691272126307326,
+    "note": "NIRSpec Ha/Hb Balmer decrement \u2014 supplementary spectroscopic attenuation with an SED-mass-based predictor"
   },
   "independence_rationale": {
     "n_fields": 4,
     "fields": [
+      "Abell 2744",
       "COSMOS",
       "EGS",
-      "GOODS-N",
       "multi-field"
     ],
-    "n_sed_pipelines": 3,
+    "n_sed_pipelines": 2,
     "sed_pipelines": [
-      "Prospector/BEAGLE",
-      "EAZY",
-      "LePhare"
+      "Prospector",
+      "LePHARE"
     ],
-    "n_dust_proxies": 2,
+    "n_dust_proxies": 3,
     "dust_proxies": [
       "photometric Av",
+      "photometric E(B-V)",
       "spectroscopic Ha/Hb ratio (partial, controls for M*, z)"
     ],
-    "note": "Between-field combination requires no within-field clustering correction"
+    "note": "The multi-field spectral branch can overlap the primary photometric surveys."
   },
   "summary": {
-    "headline_z": 26.174245762159654,
-    "headline_p": 2.610677033594914e-151,
-    "conservative_z": 25.092194779729972,
-    "spectroscopic_z": 7.7183233587083615,
-    "key_result": "L1 dust-Gamma_t observed across the three primary JWST photometric surveys (Fisher z = 25sigma); adding the supplementary NIRSpec Ha/Hb branch leaves the 4-dataset Fisher combination at 26sigma, while the Balmer partial-rho branch itself is null after M*, z control (rho=0.136, p=0.000)."
+    "headline_z": 37.0470962993612,
+    "headline_p": 0.0,
+    "conservative_z": 37.0470962993612,
+    "spectroscopic_z": 6.691272126307326,
+    "key_result": "L1 dust-Gamma_t observed across the three primary JWST photometric surveys (Fisher z = 37sigma); adding the supplementary NIRSpec Ha/Hb branch leaves the all-branch descriptive Fisher combination at 37sigma, and the Balmer branch gives the reported partial correlation after M*, z control (rho=0.119, p=0.000)."
   }
 }

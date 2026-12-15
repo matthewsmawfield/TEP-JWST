@@ -3,8 +3,8 @@
   "description": "Give a gradient-boosted ML model every available feature and let it learn ANY function to predict dust. Then add Gamma_t. If Gamma_t provides measurable lift, it encodes information no function of standard features can replicate.",
   "surveys_loaded": {
     "UNCOVER": 2157,
-    "CEERS": 10300,
-    "COSMOS-Web": 50057
+    "CEERS": 4685,
+    "COSMOS-Web": 49378
   },
   "test_1_within_survey": {
     "n": 2157,
@@ -300,117 +300,117 @@
   "test_2_cross_survey": {
     "UNCOVER_to_CEERS": {
       "n_train": 2157,
-      "n_test": 9985,
+      "n_test": 4685,
       "mass_z_poly": {
-        "R2": -2.5796291031315697,
-        "RMSE": 1.8378728566267981,
-        "rho": -0.35732083990051705,
-        "p": 1.7252994715111105e-298,
+        "R2": -4.7234534584454915,
+        "RMSE": 0.4521248579143802,
+        "rho": -0.029025135348496364,
+        "p": 0.046969673951713115,
         "n_features": 8
       },
       "mass_z_poly+gamma_t": {
-        "R2": -2.721832376099785,
-        "RMSE": 1.8740227265224356,
-        "rho": -0.45466779050893863,
-        "p": 1e-300,
+        "R2": -4.791354440770352,
+        "RMSE": 0.4547988733268911,
+        "rho": -0.024606624242104476,
+        "p": 0.09217072667021309,
         "n_features": 10
       },
-      "gamma_t_cross_survey_lift": -0.14220327296821544
+      "gamma_t_cross_survey_lift": -0.06790098232486041
     },
     "UNCOVER_to_COSMOS-Web": {
       "n_train": 2157,
-      "n_test": 50057,
+      "n_test": 49378,
       "mass_z_poly": {
-        "R2": -0.0158331627916819,
-        "RMSE": 122.01277858630472,
-        "rho": -0.11395378042063257,
-        "p": 2.6757290926276375e-144,
+        "R2": -0.016050037622276525,
+        "RMSE": 122.84879075249141,
+        "rho": -0.12786855284966303,
+        "p": 4.9264216052035695e-179,
         "n_features": 8
       },
       "mass_z_poly+gamma_t": {
-        "R2": -0.016013876047991538,
-        "RMSE": 122.02363093233926,
-        "rho": -0.12177352384483044,
-        "p": 1.2034885762620223e-164,
+        "R2": -0.016230784330961257,
+        "RMSE": 122.85971714703953,
+        "rho": -0.13667870564694504,
+        "p": 1.6930676186480198e-204,
         "n_features": 10
       },
-      "gamma_t_cross_survey_lift": -0.0001807132563096392
+      "gamma_t_cross_survey_lift": -0.00018074670868473142
     },
     "CEERS_to_UNCOVER": {
-      "n_train": 9985,
+      "n_train": 4685,
       "n_test": 2157,
       "mass_z_poly": {
-        "R2": -2.352578187531562,
-        "RMSE": 0.8321571050980392,
-        "rho": 0.10973552385724779,
-        "p": 3.2389490180089455e-07,
+        "R2": -0.4900361737270893,
+        "RMSE": 0.5547716684378486,
+        "rho": -0.13059233937220283,
+        "p": 1.1451683481683921e-09,
         "n_features": 8
       },
       "mass_z_poly+gamma_t": {
-        "R2": -2.3480523035501166,
-        "RMSE": 0.8315952213415644,
-        "rho": 0.11804798805677068,
-        "p": 3.8277323989590676e-08,
+        "R2": -0.4874955036861701,
+        "RMSE": 0.5542984943201609,
+        "rho": -0.12937091442456883,
+        "p": 1.6364103352284688e-09,
         "n_features": 10
       },
-      "gamma_t_cross_survey_lift": 0.004525883981445489
+      "gamma_t_cross_survey_lift": 0.0025406700409191796
     },
     "CEERS_to_COSMOS-Web": {
-      "n_train": 9985,
-      "n_test": 50057,
+      "n_train": 4685,
+      "n_test": 49378,
       "mass_z_poly": {
-        "R2": -0.011830051304392075,
-        "RMSE": 121.7721323287165,
-        "rho": 0.3554067542028439,
+        "R2": -0.015309390934212797,
+        "RMSE": 122.80400745739927,
+        "rho": 0.3628393031814772,
         "p": 1e-300,
         "n_features": 8
       },
       "mass_z_poly+gamma_t": {
-        "R2": -0.011846097599357286,
-        "RMSE": 121.77309789788718,
-        "rho": 0.3532884953298936,
+        "R2": -0.015300435596182105,
+        "RMSE": 122.80346587183276,
+        "rho": 0.3629575075906989,
         "p": 1e-300,
         "n_features": 10
       },
-      "gamma_t_cross_survey_lift": -1.6046294965210706e-05
+      "gamma_t_cross_survey_lift": 8.955338030691706e-06
     },
     "COSMOS-Web_to_UNCOVER": {
-      "n_train": 50057,
+      "n_train": 49378,
       "n_test": 2157,
       "mass_z_poly": {
-        "R2": -74.97931585783712,
-        "RMSE": 3.9615355488499215,
-        "rho": 0.2312048503607074,
-        "p": 1.4439443539050536e-27,
+        "R2": -72.35600202868257,
+        "RMSE": 3.892545475352989,
+        "rho": 0.2530049328492652,
+        "p": 7.466563911147065e-33,
         "n_features": 8
       },
       "mass_z_poly+gamma_t": {
-        "R2": -101.44316187206351,
-        "RMSE": 4.599994953614813,
-        "rho": 0.2919800185569788,
-        "p": 1.174469455903192e-43,
+        "R2": -113.82190889556128,
+        "RMSE": 4.8699920180264895,
+        "rho": 0.2607949023121186,
+        "p": 7.157743455317852e-35,
         "n_features": 10
       },
-      "gamma_t_cross_survey_lift": -26.46384601422639
+      "gamma_t_cross_survey_lift": -41.46590686687871
     },
     "COSMOS-Web_to_CEERS": {
-      "n_train": 50057,
-      "n_test": 9985,
+      "n_train": 49378,
+      "n_test": 4685,
       "mass_z_poly": {
-        "R2": -100054.75197735154,
-        "RMSE": 307.26810267545125,
-        "rho": 0.5461538695820279,
-        "p": 1e-300,
+        "R2": -353551.92822433735,
+        "RMSE": 112.37159020856348,
+        "rho": 0.10706354297901682,
+        "p": 2.0216677584007084e-13,
         "n_features": 8
       },
       "mass_z_poly+gamma_t": {
-        "R2": -98737.96111702634,
-        "RMSE": 305.23949426807127,
-        "rho": 0.5231832870771856,
-        "p": 1e-300,
+        "R2": -324193.59604674985,
+        "RMSE": 107.6049359126238,
+        "rho": 0.02913343641274659,
+        "p": 0.04615323782859826,
         "n_features": 10
       },
-      "gamma_t_cross_survey_lift": 1316.7908603252
+      "gamma_t_cross_survey_lift": 29358.332177587494
     }
   },
   "test_3_information_theory": {
@@ -443,10 +443,10 @@
     "verdicts": [
       "WITHIN-SURVEY: \u0393_t lift is negligible once flexible survey-specific features are available (\u0394R\u00b2=-0.0095)",
       "SINGLE-FEATURE: z wins (\u0393_t R\u00b2=-0.031, M* R\u00b2=-0.140, z R\u00b2=0.032)",
-      "CROSS-SURVEY: \u0393_t \u0394\u03c1 positive in 2/6 pairs (mean \u0394\u03c1=-0.0102). All flexible transfer models fail cross-survey (R\u00b2 << 0), so the relevant comparison is retained rank information rather than within-survey fit quality.",
+      "CROSS-SURVEY: \u0393_t \u0394\u03c1 positive in 4/6 pairs (mean \u0394\u03c1=-0.0122). All flexible transfer models fail cross-survey (R\u00b2 << 0), so the relevant comparison is retained rank information rather than within-survey fit quality.",
       "PERMUTATION: joint \u0393_t feature permutation lowers GBR R\u00b2 by 0.0407 on average",
       "INFO THEORY: I(\u0393_t; dust | M*, z) not significant (z=0.0)"
     ],
-    "conclusion": "WITHIN-SURVEY: \u0393_t lift is negligible once flexible survey-specific features are available (\u0394R\u00b2=-0.0095) | SINGLE-FEATURE: z wins (\u0393_t R\u00b2=-0.031, M* R\u00b2=-0.140, z R\u00b2=0.032) | CROSS-SURVEY: \u0393_t \u0394\u03c1 positive in 2/6 pairs (mean \u0394\u03c1=-0.0102). All flexible transfer models fail cross-survey (R\u00b2 << 0), so the relevant comparison is retained rank information rather than within-survey fit quality. | PERMUTATION: joint \u0393_t feature permutation lowers GBR R\u00b2 by 0.0407 on average | INFO THEORY: I(\u0393_t; dust | M*, z) not significant (z=0.0)"
+    "conclusion": "WITHIN-SURVEY: \u0393_t lift is negligible once flexible survey-specific features are available (\u0394R\u00b2=-0.0095) | SINGLE-FEATURE: z wins (\u0393_t R\u00b2=-0.031, M* R\u00b2=-0.140, z R\u00b2=0.032) | CROSS-SURVEY: \u0393_t \u0394\u03c1 positive in 4/6 pairs (mean \u0394\u03c1=-0.0122). All flexible transfer models fail cross-survey (R\u00b2 << 0), so the relevant comparison is retained rank information rather than within-survey fit quality. | PERMUTATION: joint \u0393_t feature permutation lowers GBR R\u00b2 by 0.0407 on average | INFO THEORY: I(\u0393_t; dust | M*, z) not significant (z=0.0)"
   }
 }

@@ -1,5 +1,4 @@
-v0.9 (Kos) — 24 October 2026 — Within-bin redshift control, expanded 75-galaxy kinematic test, and clean-posterior Bayesian model comparison
+v0.10 (Kos) — 15 December 2026 — Expanded SUSPENSE stellar-kinematic test and high-redshift spectroscopic gold-sample synthesis
 
-- Resolved the apparent z = 5–7 dust dip as a within-bin redshift Simpson's paradox, leaving intermediate redshifts null and sharpening the z > 8 dust–potential correlation
-- Expanded the circularity-free stellar velocity-dispersion kinematic test to 75 galaxies and confirmed resolved inside-out core screening using measured stellar core concentrations
-- Showed that on the quality-controlled clean high-redshift posterior subset, the TEP model outperforms unconstrained empirical polynomial interactions across dust, specific star-formation rate, and fit quality
+- Expanded the high-redshift stellar-kinematic evaluation using SUSPENSE and the Danhaive et al. (2025) gold sub-sample alongside KMOS3D and LEGA-C anchors, recovering a partial rank correlation rho = +0.556 between predicted chronometric depth and inferred stellar age
+- Hardened quasi-stellar-object contamination exclusions in COSMOS-Web and UNCOVER DR4 and synchronized companion citation versions

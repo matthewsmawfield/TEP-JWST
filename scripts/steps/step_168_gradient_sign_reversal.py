@@ -266,8 +266,7 @@ def run():
         )
     debiased_resid_q25 = _quantile_contrast(df, "gradient_resid_debiased_mass_z", 0.25, 0.75)
     debiased_resid_q33 = _quantile_contrast(df, "gradient_resid_debiased_mass_z", 1.0 / 3.0, 2.0 / 3.0)
-    # Resolved radial screening predictor gamma_rad contrasts (using measured
-    # inner-to-outer F444W stellar concentration C_core = F444W_CIRC1 / F444W_CIRC4):
+    # The primary radial contrast uses concentration from disjoint F356W flux.
     rad_resid_q25 = _quantile_contrast(df, "gradient_resid_mass_z", 0.25, 0.75, pred_col="gamma_rad") if "gamma_rad" in df.columns else None
     rad_resid_q33 = _quantile_contrast(df, "gradient_resid_mass_z", 1.0 / 3.0, 2.0 / 3.0, pred_col="gamma_rad") if "gamma_rad" in df.columns else None
     rad_debiased_q25 = _quantile_contrast(df, "gradient_resid_debiased_mass_z", 0.25, 0.75, pred_col="gamma_rad") if "gamma_rad" in df.columns else None
@@ -320,7 +319,7 @@ def run():
             "n_gamma_t_gt_1": literal_gamma_gt1,
             "literal_gamma_gt1_vs_lt1_available": bool(literal_gamma_gt1 > 0 and literal_gamma_lt1 > 0),
             "note": (
-                "Both the size-blind global halo predictor gamma_t and the resolved radial screening predictor gamma_rad (incorporating the measured inner-to-outer F444W stellar concentration C_core = F444W_CIRC1 / F444W_CIRC4) are evaluated."
+                "Both the size-blind global halo predictor gamma_t and the resolved radial predictor gamma_rad (using F356W concentration outside the F115W–F444W gradient) are evaluated."
             ),
         },
         "contrasts": {

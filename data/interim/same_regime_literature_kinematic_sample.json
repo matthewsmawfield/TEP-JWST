@@ -258,7 +258,7 @@
       "re_kpc": 2.45,
       "v_over_sigma0": 13.9,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 10.8,
+      "log_Mdyn": 10.8,
       "sigma_kms_upper": 39.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -362,7 +362,7 @@
       "re_kpc": 1.05,
       "v_over_sigma0": 2.4,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.82,
+      "log_Mdyn": 9.82,
       "sigma_kms_upper": 63.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -375,7 +375,7 @@
       "re_kpc": 1.4,
       "v_over_sigma0": 1.7,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.08,
+      "log_Mdyn": 9.08,
       "sigma_kms_upper": 32.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -414,7 +414,7 @@
       "re_kpc": 1.1,
       "v_over_sigma0": 2.1,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.94,
+      "log_Mdyn": 9.94,
       "sigma_kms_upper": 68.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -466,7 +466,7 @@
       "re_kpc": 0.88,
       "v_over_sigma0": 1.0,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.45,
+      "log_Mdyn": 9.45,
       "sigma_kms_upper": 56.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -479,7 +479,7 @@
       "re_kpc": 3.42,
       "v_over_sigma0": 4.7,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.84,
+      "log_Mdyn": 9.84,
       "sigma_kms_upper": 28.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -505,7 +505,7 @@
       "re_kpc": 1.32,
       "v_over_sigma0": 1.9,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.78,
+      "log_Mdyn": 9.78,
       "sigma_kms_upper": 61.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -531,7 +531,7 @@
       "re_kpc": 1.85,
       "v_over_sigma0": 1.4,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 10.3,
+      "log_Mdyn": 10.3,
       "sigma_kms_upper": 98.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -544,7 +544,7 @@
       "re_kpc": 2.24,
       "v_over_sigma0": 1.6,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.24,
+      "log_Mdyn": 9.24,
       "sigma_kms_upper": 32.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -557,7 +557,7 @@
       "re_kpc": 0.91,
       "v_over_sigma0": 6.3,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.48,
+      "log_Mdyn": 9.48,
       "sigma_kms_upper": 27.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -570,7 +570,7 @@
       "re_kpc": 1.66,
       "v_over_sigma0": 3.7,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.76,
+      "log_Mdyn": 9.76,
       "sigma_kms_upper": 39.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -583,7 +583,7 @@
       "re_kpc": 1.34,
       "v_over_sigma0": 3.7,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.61,
+      "log_Mdyn": 9.61,
       "sigma_kms_upper": 37.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -609,7 +609,7 @@
       "re_kpc": 1.02,
       "v_over_sigma0": 2.1,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 8.99,
+      "log_Mdyn": 8.99,
       "sigma_kms_upper": 29.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"
@@ -635,7 +635,7 @@
       "re_kpc": 1.11,
       "v_over_sigma0": 3.9,
       "v_over_sigma0_upper": false,
-      "log_Mdyn_upper": 9.77,
+      "log_Mdyn": 9.77,
       "sigma_kms_upper": 44.0,
       "source": "Danhaive et al. 2025",
       "sample_group": "danhaive_2025_gold"

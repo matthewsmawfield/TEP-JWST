@@ -1,20 +1,20 @@
-[13:25:35] INFO    ═══ STEP 069: Compactness Verification
-[13:25:35] INFO    >>> Loading LRD Catalog (Kokorev)...
-[13:25:35] INFO        Loaded 260 LRDs with valid sizes.
-[13:25:35] INFO    >>> Loading Survey Catalogs...
-[13:25:35] INFO        Loaded CEERS: 10483
-[13:25:35] INFO    >>> Matching LRDs to CEERS...
-[13:25:35] INFO        Found 40 matches in CEERS
-[13:25:35] INFO    ✓   Total matched LRDs with Mass: 40
-[13:25:35] INFO        Calibrated k (Phi->Gamma): 3.06e-11
-[13:25:35] INFO    ✓   Saved figure to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/figures/circularity_check_compactness.png
-[13:25:35] INFO    ✓   Report saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/circularity_resolution_stats.txt
-[13:25:35] INFO        CIRCULARITY RESOLUTION STATISTICS
+[21:59:12] INFO    ═══ STEP 069: Compactness Verification
+[21:59:12] INFO    >>> Loading LRD Catalog (Kokorev)...
+[21:59:12] INFO        Loaded 260 LRDs with valid sizes.
+[21:59:12] INFO    >>> Loading Survey Catalogs...
+[21:59:12] INFO        Loaded CEERS: 4721
+[21:59:12] INFO    >>> Matching LRDs to CEERS...
+[21:59:12] INFO        Found 39 matches in CEERS
+[21:59:12] INFO    ✓   Total matched LRDs with Mass: 39
+[21:59:12] INFO        Calibrated k (Phi->Gamma): 2.75e-11
+[21:59:12] INFO    ✓   Saved figure to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/figures/circularity_check_compactness.png
+[21:59:12] INFO    ✓   Report saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/circularity_resolution_stats.txt
+[21:59:12] INFO        CIRCULARITY RESOLUTION STATISTICS
 =================================
-Matched LRDs: 40
-Calibration k: 3.06e-11 (Gamma ~ exp(k * M/R))
+Matched LRDs: 39
+Calibration k: 2.75e-11 (Gamma ~ exp(k * M/R))
 
-Mean Boost (Compact/Mass): 1.24x
+Mean Boost (Compact/Mass): 1.23x
 Median Boost: 1.32x
 
 INTERPRETATION:
@@ -22,5 +22,5 @@ LRDs are significantly more compact than the mass-size relation predicts.
 Using a potential-based proxy (M/R) yields HIGHER Gamma_t values than mass alone.
 Therefore, the Mass-Only proxy used in the manuscript is CONSERVATIVE.
 The circularity critique is resolved: explicit potential modeling strengthens the anomaly.
-[13:25:35] INFO    ✓   JSON results saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_069_compactness_verification.json
-[13:25:35] INFO    ✓   Step 069 complete.
+[21:59:12] INFO    ✓   JSON results saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_069_compactness_verification.json
+[21:59:12] INFO    ✓   Step 069 complete.

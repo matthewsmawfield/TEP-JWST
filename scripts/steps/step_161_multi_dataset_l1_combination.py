@@ -1,31 +1,10 @@
 #!/usr/bin/env python3
 # Estimated runtime from last full canonical run (2026-03-09 15:52 UTC; full pipeline 32m18s): 0.4s.
-"""
-Step 161: Multi-Dataset L1 Combination
-=======================================
-Fisher combination of all independent L1 dust-Gamma_t confirmations
-across five independent datasets spanning four sky fields, three SED
-pipelines, and two dust estimators (photometric + spectroscopic).
+"""Step 161: multi-dataset dust association summary.
 
-The five datasets are:
-  1. UNCOVER z>8 (GOODS-N, Prospector/BEAGLE, photometric Av)
-  2. CEERS z>8 (EGS, EAZY, photometric Av)
-  3. COSMOS-Web z>8 (COSMOS, LePhare, photometric Av)
-  4. GOODS-S DJA z>4 (GOODS-S, msaexp/DJA, photometric Av partial)
-  5. NIRSpec Balmer z>2 (multi-field, msaexp, spectroscopic Ha/Hb)
-
-The NIRSpec Balmer test uses NO SED fitting — it is the only dust
-measurement in the suite immune to SED-fitting systematics.
-
-Independence:
-  - Datasets 1-4 use different sky fields (partial overlap only at Balmer)
-  - Dataset 5 spans multiple fields but uses a fundamentally different
-    dust proxy (spectroscopic line ratio vs photometric SED)
-  - All five use different analysis pipelines
-
-This combination is distinct from the within-survey N_eff-corrected
-significance (step_141): it combines BETWEEN-dataset p-values where
-no clustering correction is required because the datasets are independent.
+The three photographic surveys use Step 081's common analysis. The extra
+catalog and spectral branches use distinct estimands and can overlap the
+photometric rows. The all-branch Fisher calculation is descriptive.
 """
 
 import json
@@ -85,40 +64,21 @@ set_step_logger(logger)
 
 def main():
     print_status(f"STEP {STEP_NUM}: Multi-Dataset L1 Combination", "TITLE")
-    print_status("Combining all independent L1 dust-Gamma_t confirmations", "INFO")
+    print_status("Summarizing L1 dust-response associations", "INFO")
     print_status("", "INFO")
 
     # -----------------------------------------------------------------------
     # Load source p-values from upstream JSON outputs
     # -----------------------------------------------------------------------
-    s032 = load_json("step_032_ceers_replication.json")
-    s034 = load_json("step_034_cosmosweb_replication.json")
     s081 = load_json("step_081_survey_cross_correlation.json")
     s156 = load_json_optional("step_156_dja_gds_morphology.json")
     s158 = load_json_optional("step_158_dja_balmer_decrement.json")
 
-    # Dataset 1: UNCOVER z>8 (Gamma_t-dust Spearman rho from homogeneous re-analysis)
-    # NOTE: step_006's z8_result stores rho(M*, dust), not rho(Gamma_t, dust).
-    # The Gamma_t-dust correlation for UNCOVER is in step_081's survey_correlations,
-    # which computes spearmanr(gamma_t, dust) consistently for all three surveys.
-    uncover_corr = s081.get("survey_correlations", {}).get("UNCOVER", {})
-    uncover_rho = uncover_corr["rho"]
-    uncover_N = uncover_corr["n"]
-    uncover_p = uncover_corr["p"]
-
-    # Dataset 2: CEERS z>8 (raw Spearman rho)
-    ceers_gamma = s032.get("gamma_dust", {})
-    ceers_mass = s032.get("mass_dust", {})
-    ceers_rho = ceers_gamma["rho_raw"]
-    ceers_N = ceers_mass.get("n", s032.get("ceers_n"))
-    ceers_p = ceers_gamma["p_raw"]
-
-    # Dataset 3: COSMOS-Web z>8 (raw Spearman rho)
-    cosmosweb_gamma = s034.get("gamma_dust", {})
-    cosmosweb_mass = s034.get("mass_dust", {})
-    cosmosweb_rho = cosmosweb_gamma["rho_raw"]
-    cosmosweb_N = cosmosweb_mass.get("n", s034.get("cosmosweb_n"))
-    cosmosweb_p = cosmosweb_gamma["p_raw"]
+    # All three photometric estimates use the same response and dust filter.
+    photometric = s081["survey_correlations"]
+    uncover_corr = photometric["UNCOVER"]
+    ceers_corr = photometric["CEERS"]
+    cosmosweb_corr = photometric["COSMOS-Web"]
 
     # Dataset 4: GOODS-S DJA z>4 (partial rho, controlling for M*, z)
     if s156 and "results" in s156 and "av_z_gt_4" in s156["results"]:
@@ -151,34 +111,34 @@ def main():
     datasets = [
         {
             "name": "UNCOVER z>8",
-            "field": "GOODS-N",
-            "pipeline": "Prospector/BEAGLE",
+            "field": "Abell 2744",
+            "pipeline": "Prospector",
             "dust_proxy": "photometric Av",
-            "n": int(uncover_N),
-            "rho": float(uncover_rho),
-            "p": float(uncover_p),
+            "n": int(uncover_corr["n"]),
+            "rho": float(uncover_corr["rho"]),
+            "p": float(uncover_corr["p"]),
             "is_partial": False,
             "is_spectroscopic": False,
         },
         {
             "name": "CEERS z>8",
             "field": "EGS",
-            "pipeline": "EAZY",
-            "dust_proxy": "photometric Av",
-            "n": int(ceers_N),
-            "rho": float(ceers_rho),
-            "p": float(ceers_p),
+            "pipeline": "LePHARE",
+            "dust_proxy": "photometric E(B-V)",
+            "n": int(ceers_corr["n"]),
+            "rho": float(ceers_corr["rho"]),
+            "p": float(ceers_corr["p"]),
             "is_partial": False,
             "is_spectroscopic": False,
         },
         {
             "name": "COSMOS-Web z>8",
             "field": "COSMOS",
-            "pipeline": "LePhare",
-            "dust_proxy": "photometric Av",
-            "n": int(cosmosweb_N),
-            "rho": float(cosmosweb_rho),
-            "p": float(cosmosweb_p),
+            "pipeline": "LePHARE",
+            "dust_proxy": "photometric E(B-V)",
+            "n": int(cosmosweb_corr["n"]),
+            "rho": float(cosmosweb_corr["rho"]),
+            "p": float(cosmosweb_corr["p"]),
             "is_partial": False,
             "is_spectroscopic": False,
         },
@@ -228,7 +188,7 @@ def main():
     z_stouffer, z_individual = stouffer_z(p_values)
 
     print_status("", "INFO")
-    print_status(f"Fisher combination ({len(datasets)} independent datasets, {df_fisher} dof):", "INFO")
+    print_status(f"Descriptive Fisher calculation ({len(datasets)} datasets, {df_fisher} nominal dof):", "INFO")
     print_status(f"  chi2 = {chi2_fisher:.1f},  p = {p_fisher:.3e}", "INFO")
     print_status(f"  Combined significance: z = {z_fisher:.1f}σ", "INFO")
     print_status(f"  Stouffer Z = {z_stouffer:.1f}σ", "INFO")
@@ -250,7 +210,7 @@ def main():
         z_balmer_only = float(stats.norm.isf(safe_balmer_p))
         print_status(f"Spectroscopic-only (NIRSpec Balmer, immune to SED systematics):", "INFO")
         print_status(
-            f"  partial-rho branch is null after M*, z control (rho={balmer_rho:.3f}, p={balmer_p:.3f})",
+            f"  partial correlation after M*, z control (rho={balmer_rho:.3f}, p={balmer_p:.3f})",
             "INFO",
         )
     else:
@@ -265,20 +225,20 @@ def main():
     print_status("", "INFO")
     print_status("Independence rationale:", "INFO")
     print_status(f"  {len(field_labels)} distinct sky fields ({', '.join(field_labels)})", "INFO")
-    print_status("  3 photometric SED pipelines (Prospector, EAZY, LePhare)", "INFO")
+    print_status("  2 photometric SED pipelines (Prospector and LePHARE)", "INFO")
     print_status(f"  {len(dust_proxy_labels)} dust estimators in reproducible combination", "INFO")
     if balmer_available:
-        print_status("  Spectroscopic test is immune to SED-fitting systematics", "INFO")
+        print_status("  The Balmer attenuation proxy comes from spectroscopy; mass-based predictors can still use SED inputs.", "INFO")
     else:
         print_status("  Spectroscopic Balmer estimator is currently excluded because the DJA merged catalog is unavailable", "INFO")
-    print_status("  Between-field p-values: no within-field clustering correction needed", "INFO")
+    print_status("  The supplementary multi-field branch can overlap the photometric samples.", "INFO")
 
     # -----------------------------------------------------------------------
     # Build output
     # -----------------------------------------------------------------------
     output = {
         "step": STEP_NUM,
-        "description": "Multi-dataset L1 combination: independent dust-Gamma_t confirmations",
+        "description": "Multi-dataset L1 dust-response associations",
         "datasets": datasets,
         "fisher_combination": {
             "n_datasets": len(datasets),
@@ -302,16 +262,16 @@ def main():
             "n": int(balmer_N),
             "p": float(balmer_p) if balmer_available else None,
             "z_sigma": float(z_balmer_only) if balmer_available else None,
-            "note": "NIRSpec Ha/Hb Balmer decrement — supplementary SED-free branch; mass+z-controlled partial is null in the live reproducible run" if balmer_available else "DJA merged catalog unavailable; spectroscopic Balmer dataset excluded from reproducible combination",
+            "note": "NIRSpec Ha/Hb Balmer decrement — supplementary spectroscopic attenuation with an SED-mass-based predictor" if balmer_available else "DJA merged catalog unavailable; spectroscopic Balmer dataset excluded from reproducible combination",
         },
         "independence_rationale": {
             "n_fields": len(field_labels),
             "fields": field_labels,
-            "n_sed_pipelines": 3,
-            "sed_pipelines": ["Prospector/BEAGLE", "EAZY", "LePhare"],
+            "n_sed_pipelines": 2,
+            "sed_pipelines": ["Prospector", "LePHARE"],
             "n_dust_proxies": len(dust_proxy_labels),
             "dust_proxies": dust_proxy_labels,
-            "note": "Between-field combination requires no within-field clustering correction",
+            "note": "The multi-field spectral branch can overlap the primary photometric surveys.",
         },
         "summary": {
             "headline_z": float(z_fisher),
@@ -321,7 +281,7 @@ def main():
             "key_result": (
                 f"L1 dust-Gamma_t observed across the three primary JWST photometric surveys "
                 f"(Fisher z = {z_photo:.0f}sigma); "
-                + (f"adding the supplementary NIRSpec Ha/Hb branch leaves the 4-dataset Fisher combination at {z_fisher:.0f}sigma, while the Balmer partial-rho branch itself is null after M*, z control (rho={balmer_rho:.3f}, p={balmer_p:.3f})." if balmer_available else "the supplementary NIRSpec Ha/Hb branch is not reproducible in the current workspace because the DJA merged catalog is unavailable.")
+                + (f"adding the supplementary NIRSpec Ha/Hb branch leaves the all-branch descriptive Fisher combination at {z_fisher:.0f}sigma, and the Balmer branch gives the reported partial correlation after M*, z control (rho={balmer_rho:.3f}, p={balmer_p:.3f})." if balmer_available else "the supplementary NIRSpec Ha/Hb branch is not reproducible in the current workspace because the DJA merged catalog is unavailable.")
             ),
         },
     }

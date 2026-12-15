@@ -7,8 +7,8 @@
   "survey_correlations": {
     "UNCOVER": {
       "rho": 0.6457648560030902,
-      "p": 2.2986036547901275e-31,
-      "log10_p": -30.63853590710255,
+      "p": 2.298603654790095e-31,
+      "log10_p": -30.638535907102558,
       "t_stat": 13.42594802222225,
       "n": 254,
       "se": 0.06311944030978031,
@@ -17,45 +17,45 @@
       "z_fisher": 0.7679997858585431
     },
     "CEERS": {
-      "rho": 0.6553585616177448,
-      "p": 2.377740973584048e-11,
-      "log10_p": -10.623835458325534,
-      "t_stat": 7.760580070806439,
-      "n": 82,
-      "se": 0.1125087900926024,
-      "ci_lower": 0.5110256460726352,
-      "ci_upper": 0.7637491396321927,
-      "z_fisher": 0.7846341750311
+      "rho": 0.5595494741733317,
+      "p": 8.805745586482874e-19,
+      "log10_p": -18.055233866228605,
+      "t_stat": 9.760307273344862,
+      "n": 211,
+      "se": 0.06933752452815364,
+      "ci_lower": 0.45918301115357946,
+      "ci_upper": 0.6458108101379028,
+      "z_fisher": 0.6321770671523129
     },
     "COSMOS-Web": {
-      "rho": 0.630082166606122,
-      "p": 1.011400887950167e-102,
-      "log10_p": -101.99507666941842,
-      "t_stat": 24.55769166113287,
-      "n": 918,
-      "se": 0.033058980245364314,
-      "ci_lower": 0.5894069269526191,
-      "ci_upper": 0.6675707069101035,
-      "z_fisher": 0.7415523960762925
+      "rho": 0.7395875399540592,
+      "p": 1e-300,
+      "log10_p": -323.30621534311575,
+      "t_stat": 55.040946335947524,
+      "n": 2511,
+      "se": 0.01996807659577179,
+      "ci_lower": 0.7213389838361621,
+      "ci_upper": 0.7568098945804038,
+      "z_fisher": 0.9495682794464317
     }
   },
   "meta_analysis": {
-    "rho_combined": 0.6349210389409864,
-    "ci_lower": 0.600590074990536,
-    "ci_upper": 0.6669151961461837,
-    "se": 0.028341010063256785,
-    "z_stat": 26.449941670012404,
-    "p_combined": 3.654383934092864e-154,
-    "n_total": 1254,
+    "rho_combined": 0.7220704855019873,
+    "ci_lower": 0.7043969415632069,
+    "ci_upper": 0.738849266385855,
+    "se": 0.018358670483850786,
+    "z_stat": 49.67448709126682,
+    "p_combined": 1e-300,
+    "n_total": 2976,
     "n_surveys": 3
   },
   "heterogeneity": {
-    "Q": 0.24119925096314174,
+    "Q": 25.031057926652668,
     "df": 2,
-    "p_Q": 0.8863887760377513,
-    "I2": 0.0,
-    "interpretation": "Low heterogeneity",
-    "consistent": true
+    "p_Q": 3.6692291335070696e-06,
+    "I2": 0.9200992620503494,
+    "interpretation": "High heterogeneity",
+    "consistent": false
   },
   "systematics": {
     "mass_distributions": {
@@ -65,14 +65,14 @@
         "median": 8.345274683372597
       },
       "CEERS": {
-        "mean": 9.029659993482214,
-        "std": 0.9020614394923006,
-        "median": 8.76494986101844
+        "mean": 8.725478305788464,
+        "std": 0.7987175249743539,
+        "median": 8.571084007088476
       },
       "COSMOS-Web": {
-        "mean": 8.753547881811205,
-        "std": 0.7277196038934157,
-        "median": 8.563089999999999
+        "mean": 8.765437905217047,
+        "std": 0.7001506674907919,
+        "median": 8.56583
       }
     },
     "redshift_distributions": {
@@ -82,14 +82,14 @@
         "median": 5.2218792085822665
       },
       "CEERS": {
-        "mean": 9.27551792829989,
-        "std": 0.8703542443771646,
-        "median": 9.028825275424097
+        "mean": 9.330089378984061,
+        "std": 1.068582019263983,
+        "median": 9.006008117121302
       },
       "COSMOS-Web": {
-        "mean": 9.171391174213355,
-        "std": 0.8011537973357021,
-        "median": 9.1664
+        "mean": 9.167337992831541,
+        "std": 0.7972505557499594,
+        "median": 9.1519
       }
     }
   },
@@ -98,11 +98,11 @@
       "dust_positive_only": {
         "n": 254,
         "rho_t_cosmic_dust": -0.028814760163814672,
-        "p_t_cosmic_dust": 0.6476268410293808,
-        "log10_p_t_cosmic_dust": -0.18867516012035657,
+        "p_t_cosmic_dust": 0.6476268410293805,
+        "log10_p_t_cosmic_dust": -0.18867516012035676,
         "rho_t_eff_dust": 0.328536304503439,
-        "p_t_eff_dust": 8.336364473355347e-08,
-        "log10_p_t_eff_dust": -7.079023305883956,
+        "p_t_eff_dust": 8.336364473355406e-08,
+        "log10_p_t_eff_dust": -7.079023305883953,
         "delta_rho": 0.3573510646672537,
         "teff_threshold_gyr": 0.3,
         "threshold_test": {
@@ -120,11 +120,11 @@
       "all_dust": {
         "n": 254,
         "rho_t_cosmic_dust": -0.028814760163814672,
-        "p_t_cosmic_dust": 0.6476268410293808,
-        "log10_p_t_cosmic_dust": -0.18867516012035657,
+        "p_t_cosmic_dust": 0.6476268410293805,
+        "log10_p_t_cosmic_dust": -0.18867516012035676,
         "rho_t_eff_dust": 0.328536304503439,
-        "p_t_eff_dust": 8.336364473355347e-08,
-        "log10_p_t_eff_dust": -7.079023305883956,
+        "p_t_eff_dust": 8.336364473355406e-08,
+        "log10_p_t_eff_dust": -7.079023305883953,
         "delta_rho": 0.3573510646672537,
         "teff_threshold_gyr": 0.3,
         "threshold_test": {
@@ -142,102 +142,111 @@
     },
     "CEERS": {
       "dust_positive_only": {
-        "n": 82,
-        "rho_t_cosmic_dust": -0.052252369913257365,
-        "p_t_cosmic_dust": 0.6410580043627729,
-        "log10_p_t_cosmic_dust": -0.19310267276671092,
-        "rho_t_eff_dust": 0.5733829627452901,
-        "p_t_eff_dust": 1.8000046698477126e-08,
-        "log10_p_t_eff_dust": -7.744726368181992,
-        "delta_rho": 0.6256353326585474,
+        "n": 118,
+        "rho_t_cosmic_dust": 0.16209825942920453,
+        "p_t_cosmic_dust": 0.07948001401064896,
+        "log10_p_t_cosmic_dust": -1.0997420650052647,
+        "rho_t_eff_dust": 0.7086367044015144,
+        "p_t_eff_dust": 2.7904882525885377e-19,
+        "log10_p_t_eff_dust": -18.554319801438563,
+        "delta_rho": 0.5465384449723099,
         "teff_threshold_gyr": 0.3,
         "threshold_test": {
-          "n_above": 62,
-          "n_below": 20,
-          "mean_dust_above": 0.7142673078056514,
-          "mean_dust_below": 0.3124124735964288,
-          "ratio": 2.2862957409579443,
-          "mannwhitney_u": 849.0,
-          "p_value": 0.006806274539375403,
-          "cohens_d": 0.7346206658967177
+          "n_above": 86,
+          "n_below": 32,
+          "mean_dust_above": 0.25581395348837216,
+          "mean_dust_below": 0.115625,
+          "ratio": 2.212445003142678,
+          "mannwhitney_u": 1960.0,
+          "p_value": 3.447807443581518e-05,
+          "cohens_d": 0.8846576909030708
         },
         "detection_test": null
       },
       "all_dust": {
-        "n": 82,
-        "rho_t_cosmic_dust": -0.052252369913257365,
-        "p_t_cosmic_dust": 0.6410580043627729,
-        "log10_p_t_cosmic_dust": -0.19310267276671092,
-        "rho_t_eff_dust": 0.5733829627452901,
-        "p_t_eff_dust": 1.8000046698477126e-08,
-        "log10_p_t_eff_dust": -7.744726368181992,
-        "delta_rho": 0.6256353326585474,
+        "n": 211,
+        "rho_t_cosmic_dust": 0.06646368523849386,
+        "p_t_cosmic_dust": 0.33666857015659596,
+        "log10_p_t_cosmic_dust": -0.47279742547315146,
+        "rho_t_eff_dust": 0.47069731778863816,
+        "p_t_eff_dust": 4.953507679289051e-13,
+        "log10_p_t_eff_dust": -12.305087159395912,
+        "delta_rho": 0.40423363255014433,
         "teff_threshold_gyr": 0.3,
         "threshold_test": {
-          "n_above": 62,
-          "n_below": 20,
-          "mean_dust_above": 0.7142673078056514,
-          "mean_dust_below": 0.3124124735964288,
-          "ratio": 2.2862957409579443,
-          "mannwhitney_u": 849.0,
-          "p_value": 0.006806274539375403,
-          "cohens_d": 0.7346206658967177
+          "n_above": 135,
+          "n_below": 76,
+          "mean_dust_above": 0.16296296296296298,
+          "mean_dust_below": 0.048684210526315795,
+          "ratio": 3.3473473473473474,
+          "mannwhitney_u": 6822.0,
+          "p_value": 1.1081529395031369e-05,
+          "cohens_d": 0.7230173216799537
         },
-        "detection_test": null
+        "detection_test": {
+          "detected_above": 86,
+          "not_detected_above": 49,
+          "detected_below": 32,
+          "not_detected_below": 44,
+          "detection_fraction_above": 0.6370370370370371,
+          "detection_fraction_below": 0.42105263157894735,
+          "odds_ratio": 2.413265306122449,
+          "p_value": 0.0019329866520067715
+        }
       }
     },
     "COSMOS-Web": {
       "dust_positive_only": {
-        "n": 918,
-        "rho_t_cosmic_dust": -0.2299746121656186,
-        "p_t_cosmic_dust": 1.7492219390072158e-12,
-        "log10_p_t_cosmic_dust": -11.757155084305673,
-        "rho_t_eff_dust": 0.6171154096974895,
-        "p_t_eff_dust": 1.8976644554229168e-97,
-        "log10_p_t_eff_dust": -96.72178057696722,
-        "delta_rho": 0.8470900218631081,
+        "n": 845,
+        "rho_t_cosmic_dust": -0.21270757584021435,
+        "p_t_cosmic_dust": 4.221046241010192e-10,
+        "log10_p_t_cosmic_dust": -9.374579890180213,
+        "rho_t_eff_dust": 0.70669354260305,
+        "p_t_eff_dust": 8.294300509997183e-129,
+        "log10_p_t_eff_dust": -128.08122023380568,
+        "delta_rho": 0.9194011184432643,
         "teff_threshold_gyr": 0.3,
         "threshold_test": {
-          "n_above": 846,
-          "n_below": 72,
-          "mean_dust_above": 0.4302600472813239,
-          "mean_dust_below": 0.27222222222222225,
-          "ratio": 1.5805471124620059,
-          "mannwhitney_u": 34765.0,
-          "p_value": 0.016304538006246445,
-          "cohens_d": 0.44701161218700264
+          "n_above": 805,
+          "n_below": 40,
+          "mean_dust_above": 0.42906832298136643,
+          "mean_dust_below": 0.11000000000000001,
+          "ratio": 3.9006211180124217,
+          "mannwhitney_u": 23114.0,
+          "p_value": 2.1104155835424819e-07,
+          "cohens_d": 1.0149757530394752
         },
         "detection_test": null
       },
       "all_dust": {
-        "n": 2606,
-        "rho_t_cosmic_dust": 0.25199401181288394,
-        "p_t_cosmic_dust": 4.929496812591848e-39,
-        "log10_p_t_cosmic_dust": -38.307197409864315,
-        "rho_t_eff_dust": 0.6780834636802107,
+        "n": 2511,
+        "rho_t_cosmic_dust": 0.2806350348506685,
+        "p_t_cosmic_dust": 1.1481996662196293e-46,
+        "log10_p_t_cosmic_dust": -45.9399825837173,
+        "rho_t_eff_dust": 0.7090283065063788,
         "p_t_eff_dust": 1e-300,
         "log10_p_t_eff_dust": -323.30621534311575,
-        "delta_rho": 0.4260894518673267,
+        "delta_rho": 0.42839327165571034,
         "teff_threshold_gyr": 0.3,
         "threshold_test": {
-          "n_above": 1495,
-          "n_below": 1111,
-          "mean_dust_above": 0.24347826086956523,
-          "mean_dust_below": 0.01764176417641764,
-          "ratio": 13.801242236024846,
-          "mannwhitney_u": 1250914.5,
-          "p_value": 9.397862512822619e-150,
-          "cohens_d": 0.794454466197757
+          "n_above": 1447,
+          "n_below": 1064,
+          "mean_dust_above": 0.23870076019350378,
+          "mean_dust_below": 0.004135338345864662,
+          "ratio": 57.72218382861091,
+          "mannwhitney_u": 1176138.0,
+          "p_value": 5.296016296741534e-161,
+          "cohens_d": 0.8415897288016331
         },
         "detection_test": {
-          "detected_above": 846,
-          "not_detected_above": 649,
-          "detected_below": 72,
-          "not_detected_below": 1039,
-          "detection_fraction_above": 0.565886287625418,
-          "detection_fraction_below": 0.06480648064806481,
-          "odds_ratio": 18.810862865947612,
-          "p_value": 4.600058472840175e-176
+          "detected_above": 805,
+          "not_detected_above": 642,
+          "detected_below": 40,
+          "not_detected_below": 1024,
+          "detection_fraction_above": 0.5563234277816171,
+          "detection_fraction_below": 0.03759398496240601,
+          "odds_ratio": 32.099688473520246,
+          "p_value": 1.0949121428353503e-192
         }
       }
     }
@@ -250,13 +259,30 @@
     "fully_replicated": true,
     "conclusion": "FULLY REPLICATED"
   },
+  "cosmosweb_qso_exclusion_audit": {
+    "n_qso_excluded": 95,
+    "n_galaxy_retained": 2511,
+    "n_total_before_type_cut": 2606,
+    "n_zfinal_eq_zp_agn": 95,
+    "max_abs_zfinal_minus_zp_agn": 0.0,
+    "median_zfinal_minus_zpdf_med": 6.730500000000001,
+    "p10_zfinal_minus_zpdf_med": 0.17584000000000016,
+    "p90_zfinal_minus_zpdf_med": 8.47316,
+    "mean_log_Mstar_qso": 8.439275789473685,
+    "mean_log_Mstar_galaxy": 8.765437905217047,
+    "mean_dust_qso": 0.3557894736842105,
+    "mean_dust_galaxy": 0.13930704898446836,
+    "spearman_mass_dust_qso_rho": 0.10830158909982814,
+    "spearman_mass_dust_qso_p": 0.2961636687601499
+  },
+  "cosmosweb_photometry_extension_note": "The local COSMOSWeb_mastercatalog_v1_lephare.fits file contains the LePHARE SED-fitting extension (type, zfinal, zpdf_*, zp_agn, chi2_*, mass_med, ebv_minchi2) and does not bundle the separate master photometry extension (warn_flag, flag_star_hsc). Selection therefore enforces LePHARE type == 0 and retains all LePHARE redshift/AGN diagnostics.",
   "summary": {
     "n_surveys": 3,
-    "combined_rho": 0.6349210389409864,
-    "combined_p": 3.654383934092864e-154,
-    "total_n": 1254,
-    "heterogeneity": "Low heterogeneity",
+    "combined_rho": 0.7220704855019873,
+    "combined_p": 1e-300,
+    "total_n": 2976,
+    "heterogeneity": "High heterogeneity",
     "replication_status": "FULLY REPLICATED",
-    "conclusion": "The z>8 dust-\u0393t correlation is replicated across 3 independent JWST surveys with combined \u03c1 = 0.63 (N = 1254). Heterogeneity is low heterogeneity, indicating broadly consistent effect sizes."
+    "conclusion": "The z>8 dust-\u0393t correlation is replicated across 3 independent JWST surveys with combined \u03c1 = 0.72 (N = 2976). Heterogeneity is high, so the surveys share the same-sign replication but not a common effect size."
   }
 }

@@ -1,5 +1,6 @@
 {
   "status": "complete",
-  "n_z8": 82,
-  "catalog": "CEERS DR1"
+  "n_z8": 211,
+  "catalog": "CEERS DR1",
+  "dust_source": "LePHARE E(B-V) at best fit"
 }

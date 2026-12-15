@@ -164,8 +164,12 @@ def main():
             'gradient_partial_preferred_mass_control': (
                 s139.get('partial_correlations', {}).get('preferred_gamma_gradient_mass_control') if s139 else None
             ),
-            'raw_colour_gradient_tep_confirmed': (
+            'disjoint_colour_gradient_tep_confirmed': (
                 s139.get('summary', {}).get('tep_confirmed') if s139 else None
+            ),
+            'disjoint_colour_gradient': (
+                s139.get('resolved_radial_screening', {}).get('concentration_band_checks', {}).get('disjoint_F356W')
+                if s139 else None
             ),
             'gradient_sign_test_assessment': s168.get('assessment') if s168 else None,
             'gradient_sign_test_primary_selection': s168.get('primary_selection') if s168 else None,
@@ -311,6 +315,13 @@ def main():
             'p_gamma_dyn_age': s170.get('results', {}).get('p_gamma_dyn_age'),
             'rho_tep_age': s170.get('results', {}).get('rho_tep_age'),
             'p_tep_age': s170.get('results', {}).get('p_tep_age'),
+            'rho_cosmic_time_age': s170.get('results', {}).get('rho_cosmic_time_age'),
+            'rho_tep_minus_cosmic_time_age_bootstrap_95_ci': s170.get('results', {}).get(
+                'rho_tep_minus_cosmic_time_age_bootstrap_95_ci'
+            ),
+            'partial_rho_log_mdyn_age_given_mstar_z': s170.get('results', {}).get(
+                'partial_rho_log_mdyn_age_given_mstar_z'
+            ),
             'partial_rho_gamma_dyn_age_given_z': s170.get('results', {}).get('partial_rho_gamma_dyn_age_given_z'),
             'p_partial_gamma_dyn_age_given_z': s170.get('results', {}).get('p_partial_gamma_dyn_age_given_z'),
             'partial_rho_mstar_age_given_z': s170.get('results', {}).get('partial_rho_mstar_age_given_z'),
@@ -465,9 +476,8 @@ def main():
         auxiliary_checks['cross_survey_generalization'] = {
             'status': 'live',
             'n_tests': summary.get('n_tests'),
-            'mean_teff_rho_advantage': summary.get('mean_teff_rho_advantage'),
-            'teff_rho_wins': summary.get('teff_rho_wins'),
-            'mean_poly_r2_drop': summary.get('mean_poly_r2_drop'),
+            'mean_tep_minus_bilinear_rho': summary.get('mean_tep_minus_bilinear_rho'),
+            'tep_augmented_rho_wins': summary.get('tep_augmented_rho_wins'),
             'interpretation': summary.get('interpretation'),
         }
 
@@ -545,8 +555,8 @@ def main():
     if s164:
         auxiliary_checks['uncover_z9_null_audit'] = {
             'status': 'live',
-            'assessment': s164.get('diagnosis', {}).get('assessment'),
-            'flags': s164.get('diagnosis', {}).get('flags'),
+            'assessment': s164.get('null_audit_context', {}).get('reason'),
+            'direct_rank_correlations': s164.get('direct_rank_correlations'),
         }
 
     if s176:
@@ -721,19 +731,11 @@ def main():
         )
 
     if 'kappa_gal_concordance' in auxiliary_checks:
-        print_status(
-            f"  κ_gal concordance: JWST {auxiliary_checks['kappa_gal_concordance']['jwst_recovered_kappa_gal']:.3e} ± "
-            f"{auxiliary_checks['kappa_gal_concordance']['jwst_recovered_sigma']:.3e}; "
-            f"external Cepheid prior {auxiliary_checks['kappa_gal_concordance']['external_cepheid_kappa_gal']:.3e} ± "
-            f"{auxiliary_checks['kappa_gal_concordance']['external_cepheid_sigma']:.3e} mag; "
-            f"agreement = {auxiliary_checks['kappa_gal_concordance']['external_cepheid_tension_sigma']:.2f}σ "
-            f"(p = {auxiliary_checks['kappa_gal_concordance']['p_concordance']:.3f})",
-            "INFO",
-        )
+        print_status(f"  κ_gal scan: {auxiliary_checks['kappa_gal_concordance']['verdict']}", "INFO")
     if 'cross_survey_generalization' in auxiliary_checks:
         print_status(
-            f"  Cross-survey generalization: mean Δρ = {auxiliary_checks['cross_survey_generalization']['mean_teff_rho_advantage']:.3f}; "
-            f"mean polynomial R² drop = {auxiliary_checks['cross_survey_generalization']['mean_poly_r2_drop']:.3f}",
+            f"  Cross-survey generalization: mean Δρ = {auxiliary_checks['cross_survey_generalization']['mean_tep_minus_bilinear_rho']:.3f}; "
+            f"TEP-augmented wins in {auxiliary_checks['cross_survey_generalization']['tep_augmented_rho_wins']} holdouts",
             "INFO",
         )
     if 'adversarial_information' in auxiliary_checks:

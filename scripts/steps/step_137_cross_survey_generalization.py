@@ -1,22 +1,10 @@
 #!/usr/bin/env python3
-"""
-Step 137: Cross-Survey Generalization Test
+"""Step 137: Transfer dust rank predictions to a held-out survey.
 
-Tests whether t_eff (no JWST-specific refits) generalizes better across surveys
-than a fitted polynomial (M*, z, M*×z) which may overfit to
-survey-specific SED systematics.
-
-Two approaches:
-  1. Continuous: Leave-one-survey-out OLS R² for predicting dust (A_V)
-  2. Spearman: Leave-one-survey-out Spearman ρ(predicted_dust, actual_dust)
-
-For each leave-one-out split:
-  - Train polynomial OLS on 2 surveys → predict dust on held-out survey
-  - Use t_eff directly on held-out survey (no training)
-  - Compare R² and Spearman ρ
-
-Outputs:
-- results/outputs/step_137_cross_survey_generalization.json
+Use within-survey dust midranks because UNCOVER optical depths and
+LePHARE reddening have different physical scales and template grids.
+Every model fits the same training galaxies and predicts the held-out
+survey without fitting any parameter to that survey.
 """
 
 import json
@@ -26,14 +14,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import stats
-from scipy.stats import spearmanr
+from scipy.stats import rankdata, spearmanr
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # Repository root
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.utils.logger import TEPLogger, set_step_logger  # Centralised logging
-from scripts.utils.tep_model import compute_gamma_t, stellar_to_halo_mass_behroozi_like  # Shared TEP model
+from scripts.utils.tep_model import compute_ml_response_self_consistent, high_redshift_sps_exponent
 from scripts.utils.p_value_utils import safe_json_default  # JSON serialiser for numpy types
 
 STEP_NUM = "137"  # Pipeline step number
@@ -71,33 +58,6 @@ def ols_predict(X, beta):
     return X_i @ beta
 
 
-def r2_score(y_true, y_pred):
-    """R² score."""
-    ss_res = np.sum((y_true - y_pred) ** 2)
-    ss_tot = np.sum((y_true - y_true.mean()) ** 2)
-    if ss_tot == 0:
-        return np.nan
-    return float(1 - ss_res / ss_tot)
-
-
-def cv_r2(X, y, k=5, seed=42):
-    """k-fold cross-validated R² for OLS."""
-    rng = np.random.default_rng(seed)
-    n = len(y)
-    idx = np.arange(n)
-    rng.shuffle(idx)
-    folds = np.array_split(idx, k)
-    ss_res, ss_tot = 0.0, 0.0
-    for i in range(k):
-        test_idx = folds[i]
-        train_idx = np.concatenate([folds[j] for j in range(k) if j != i])
-        beta = ols_fit(X[train_idx], y[train_idx])
-        pred = ols_predict(X[test_idx], beta)
-        ss_res += np.sum((y[test_idx] - pred) ** 2)
-        ss_tot += np.sum((y[test_idx] - y[test_idx].mean()) ** 2)
-    return float(1 - ss_res / ss_tot) if ss_tot > 0 else np.nan
-
-
 # ── Data Loading ─────────────────────────────────────────────────────────────
 
 def load_survey_generic(name, path, z_col, mass_col, dust_col, z_min=8.0, z_max=10.5, mass_min=8.0):
@@ -109,15 +69,11 @@ def load_survey_generic(name, path, z_col, mass_col, dust_col, z_min=8.0, z_max=
     df = df[(df["z"] >= z_min) & (df["z"] <= z_max) & (df["log_Mstar"] >= mass_min)].copy()
     df = df.dropna(subset=["z", "log_Mstar", "dust"])
 
-    from astropy.cosmology import Planck18 as cosmo
-    df["log_Mh"] = df.apply(
-        lambda r: stellar_to_halo_mass_behroozi_like(r["log_Mstar"], r["z"]), axis=1
+    z = df["z"].to_numpy()
+    mass = df["log_Mstar"].to_numpy()
+    df["ml_response"], _ = compute_ml_response_self_consistent(
+        mass, z, n_sps=high_redshift_sps_exponent(z)
     )
-    df["gamma_t"] = df.apply(
-        lambda r: compute_gamma_t(r["log_Mh"], r["z"]), axis=1
-    )
-    df["t_cosmic"] = df["z"].apply(lambda zz: cosmo.age(zz).value)
-    df["t_eff"] = df["gamma_t"] * df["t_cosmic"]
     df["survey"] = name
     logger.info(f"  {name}: loaded {len(df)} galaxies (z>={z_min})")
     return df
@@ -156,153 +112,49 @@ def main():
     logger.info("=" * 70)
 
     surveys = load_all_surveys()
+    if len(surveys) < 2:
+        raise ValueError("At least two surveys are required for held-out prediction")
     survey_names = list(surveys.keys())
     logger.info(f"Loaded {len(survey_names)} surveys: {survey_names}")
 
+    def features(frame):
+        mass = frame["log_Mstar"].to_numpy() - 9
+        z = frame["z"].to_numpy() - 8
+        linear = np.column_stack([mass, z])
+        return {
+            "linear": linear,
+            "bilinear": np.column_stack([linear, mass * z]),
+            "tep_augmented": np.column_stack([linear, np.log10(frame["ml_response"])]),
+        }
+
+    for frame in surveys.values():
+        frame["dust_rank"] = (rankdata(frame["dust"]) - 0.5) / len(frame)
+
     results = {
-        "step": "Step 137: Cross-Survey Generalization Test",
-        "description": (
-            "Tests whether t_eff (0 parameters) generalizes better across surveys "
-            "than a fitted polynomial (M*, z, M*×z; 4 parameters). Uses continuous "
-            "dust prediction (Spearman ρ and OLS R²) for leave-one-survey-out."
-        ),
-        "surveys": {},
-        "within_survey": [],
+        "step": "137",
+        "description": "Leave-one-survey-out prediction of within-survey attenuation rank.",
         "leave_one_out": [],
-        "summary": {},
     }
-
-    # ── Within-survey Spearman ρ and CV R² ────────────────────────────────
-    logger.info("\n--- Within-Survey Statistics ---")
-    for sname, df in surveys.items():
-        n = len(df)
-        dust = df["dust"].values
-        t_eff = df["t_eff"].values
-        X_poly = np.column_stack([
-            df["log_Mstar"].values,
-            df["z"].values,
-            df["log_Mstar"].values * df["z"].values,
-        ])
-
-        rho_teff, p_teff = spearmanr(dust, t_eff)
-        rho_mstar, p_mstar = spearmanr(dust, df["log_Mstar"].values)
-        
-        p_teff = max(float(p_teff), 1e-300)
-        p_mstar = max(float(p_mstar), 1e-300)
-
-        poly_cv_r2 = cv_r2(X_poly, dust)
-        teff_cv_r2 = cv_r2(t_eff.reshape(-1, 1), dust)
-
-        entry = {
-            "survey": sname,
-            "n": int(n),
-            "rho_teff": float(rho_teff),
-            "p_teff": float(p_teff),
-            "rho_mstar": float(rho_mstar),
-            "p_mstar": float(p_mstar),
-            "poly_cv_r2": float(poly_cv_r2),
-            "teff_cv_r2": float(teff_cv_r2),
-        }
-        results["within_survey"].append(entry)
-        results["surveys"][sname] = {"n": int(n)}
-        logger.info(
-            f"  {sname} (N={n}): ρ(dust,t_eff)={rho_teff:.3f}, "
-            f"ρ(dust,M*)={rho_mstar:.3f}, poly_CV_R²={poly_cv_r2:.3f}"
-        )
-
-    # ── Leave-one-survey-out ─────────────────────────────────────────────
-    logger.info("\n--- Leave-One-Survey-Out (Continuous Dust Prediction) ---")
-    for test_name in survey_names:
-        train_names = [s for s in survey_names if s != test_name]
-        train_dfs = [surveys[s] for s in train_names]
-        test_df = surveys[test_name]
-
-        if not train_dfs:
-            continue
-
-        train_df = pd.concat(train_dfs, ignore_index=True)
-
-        # Features
-        X_train = np.column_stack([
-            train_df["log_Mstar"].values,
-            train_df["z"].values,
-            train_df["log_Mstar"].values * train_df["z"].values,
-        ])
-        X_test = np.column_stack([
-            test_df["log_Mstar"].values,
-            test_df["z"].values,
-            test_df["log_Mstar"].values * test_df["z"].values,
-        ])
-        y_train = train_df["dust"].values
-        y_test = test_df["dust"].values
-        teff_test = test_df["t_eff"].values
-
-        # Polynomial: train on other surveys, predict on held-out
-        beta = ols_fit(X_train, y_train)
-        poly_pred = ols_predict(X_test, beta)
-
-        # Metrics on held-out survey
-        poly_r2_cross = r2_score(y_test, poly_pred)
-        rho_poly_cross, p_poly_cross = spearmanr(y_test, poly_pred)
-        rho_teff_cross, p_teff_cross = spearmanr(y_test, teff_test)
-        
-        p_poly_cross = max(float(p_poly_cross), 1e-300)
-        p_teff_cross = max(float(p_teff_cross), 1e-300)
-
-        # Within-survey poly R² for comparison
-        within_entry = next(
-            (e for e in results["within_survey"] if e["survey"] == test_name), None
-        )
-        poly_cv_within = within_entry["poly_cv_r2"] if within_entry else np.nan
-
-        entry = {
-            "test_survey": test_name,
-            "train_surveys": train_names,
-            "n_train": int(len(train_df)),
-            "n_test": int(len(test_df)),
-            "poly_r2_cross": float(poly_r2_cross),
-            "poly_r2_within": float(poly_cv_within) if not np.isnan(poly_cv_within) else None,
-            "poly_r2_drop": float(poly_cv_within - poly_r2_cross) if not np.isnan(poly_cv_within) else None,
-            "rho_poly_cross": float(rho_poly_cross),
-            "p_poly_cross": float(p_poly_cross),
-            "rho_teff_cross": float(rho_teff_cross),
-            "p_teff_cross": float(p_teff_cross),
-            "teff_rho_advantage": float(rho_teff_cross - rho_poly_cross),
-        }
-        results["leave_one_out"].append(entry)
-        logger.info(
-            f"  Test={test_name} (N={len(test_df)}): "
-            f"poly cross-ρ={rho_poly_cross:.3f}, t_eff ρ={rho_teff_cross:.3f}, "
-            f"Δρ(t_eff-poly)={rho_teff_cross - rho_poly_cross:+.3f}, "
-            f"poly R²_cross={poly_r2_cross:.3f}"
-        )
-
-    # ── Summary ──────────────────────────────────────────────────────────
-    loo = results["leave_one_out"]
-    if loo:
-        rho_advantages = [e["teff_rho_advantage"] for e in loo]
-        poly_r2_drops = [e["poly_r2_drop"] for e in loo if e["poly_r2_drop"] is not None]
-
-        results["summary"] = {
-            "n_tests": len(loo),
-            "mean_teff_rho_advantage": float(np.mean(rho_advantages)),
-            "teff_rho_wins": int(sum(1 for d in rho_advantages if d > 0)),
-            "mean_poly_r2_drop": float(np.mean(poly_r2_drops)) if poly_r2_drops else None,
-            "individual_advantages": {
-                e["test_survey"]: float(e["teff_rho_advantage"]) for e in loo
-            },
-            "interpretation": (
-                "t_eff generalizes better cross-survey than polynomial "
-                "(positive mean ρ advantage = t_eff wins)."
-                if np.mean(rho_advantages) > 0
-                else "Polynomial generalizes comparably or better than t_eff."
-            ),
-        }
-        logger.info(f"\n--- Summary ---")
-        logger.info(f"  Mean t_eff ρ advantage: {np.mean(rho_advantages):+.3f}")
-        logger.info(f"  t_eff wins: {sum(1 for d in rho_advantages if d > 0)}/{len(rho_advantages)}")
-        if poly_r2_drops:
-            logger.info(f"  Mean poly R² drop (within→cross): {np.mean(poly_r2_drops):+.3f}")
+    for held_out, test in surveys.items():
+        train = pd.concat([frame for name, frame in surveys.items() if name != held_out])
+        x_train, x_test = features(train), features(test)
+        scores = {}
+        for model in x_train:
+            beta = ols_fit(x_train[model], train["dust_rank"].to_numpy())
+            prediction = ols_predict(x_test[model], beta)
+            scores[model] = float(spearmanr(test["dust_rank"], prediction).statistic)
+        delta = scores["tep_augmented"] - scores["bilinear"]
+        results["leave_one_out"].append({
+            "test_survey": held_out, "n_test": len(test), "n_train": len(train),
+            "rho_held_out": scores, "tep_minus_bilinear_rho": delta,
+        })
+        logger.info(f"{held_out} (N={len(test)}): {scores}, TEP minus bilinear={delta:+.3f}")
+    deltas = [r["tep_minus_bilinear_rho"] for r in results["leave_one_out"]]
+    results["summary"] = {
+        "n_tests": len(deltas), "tep_augmented_rho_wins": sum(d > 0 for d in deltas),
+        "mean_tep_minus_bilinear_rho": float(np.mean(deltas)),
+        "interpretation": "This tests transfer of dust ordering. Absolute attenuation calibration is survey dependent.",
+    }
 
     # Save
     out_path = OUTPUT_PATH / f"step_{STEP_NUM}_{STEP_NAME}.json"

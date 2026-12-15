@@ -35,7 +35,7 @@ RUN_ALL = ROOT / "scripts/steps/run_all_steps.py"
 # The generated root markdown filename includes the version number, which
 # changes with each release.  Use a glob to find the most recent one.
 _generated_md_candidates = sorted(ROOT.glob("E12-TEP-JWST-v*.md"))
-GENERATED_ROOT_MARKDOWN = _generated_md_candidates[-1] if _generated_md_candidates else ROOT / "E12-TEP-JWST-v0.6.1-Kos.md"
+GENERATED_ROOT_MARKDOWN = _generated_md_candidates[-1] if _generated_md_candidates else ROOT / "E12-TEP-JWST-v0.10-Kos.md"
 
 FILES = {
     "abstract": ROOT / "site/components/1_abstract.html",
@@ -59,6 +59,8 @@ JSONS = {
     "step_157": ROOT / "results/outputs/step_157_cosmos2025_ssfr_inversion.json",
     "step_158": ROOT / "results/outputs/step_158_dja_balmer_decrement.json",
     "step_159": ROOT / "results/outputs/step_159_mass_measurement_bias.json",
+    "step_170": ROOT / "results/outputs/step_170_kinematic_decisive_test.json",
+    "step_171": ROOT / "results/outputs/step_171_sigma_kinematic_expansion.json",
     "step_176": ROOT / "results/outputs/step_176_nested_bayesian_evidence.json",
 }
 
@@ -119,6 +121,31 @@ def main() -> None:
 
     checks = []
 
+    # The catalog count, analyzed count, and benchmark estimate must travel together.
+    age_test = json.loads(JSONS["step_170"].read_text())["results"]
+    sigma_test = json.loads(JSONS["step_171"].read_text())
+    sample = sigma_test["sample"]
+    amplitude = sigma_test["tests"]["T3_gamma_sigma_only_prediction"]["by_tracer"]["pooled"]["fixed_correction_test"]
+    ci_lo, ci_hi = amplitude["amplitude_95_ci"]
+    kinematic_tokens = [
+        f"Step 171 combines {sample['n_total']} galaxies",
+        f"fits use {sample['n_measured_sigma']} measured dispersions",
+        f"{sample['n_upper_limit_sigma']} dispersion upper limits",
+        f"$p={age_test['p_partial_gamma_dyn_age_given_mstar_z']:.3f}$",
+        f"${amplitude['amplitude']:.2f}$ times the fixed prediction",
+        f"$[{ci_lo:.2f},{ci_hi:.2f}]$",
+    ]
+    checks.append({
+        "name": "kinematic_sample_and_estimates_match_outputs",
+        "expected": kinematic_tokens,
+        "found": contains_any(
+            {"results": texts["results"], "manuscript": generated_root_markdown_text},
+            kinematic_tokens,
+        ),
+        "pass": all(token in texts["results"] and token in generated_root_markdown_text
+                    for token in kinematic_tokens),
+    })
+
     # 1) Conclusion reproducibility wording should stay reader-facing
     stale_conclusion_step_phrases = [
         "pipeline comprises",
@@ -155,18 +182,14 @@ def main() -> None:
         ),
     })
 
-    # 2) New-results heading/list count consistency
-    heading_ok = "Supplementary cross-dataset checks" in texts["results"]
-    list_match = re.search(
-        r"Supplementary cross-dataset checks[\s\S]*?<ol>([\s\S]*?)</ol>",
-        texts["results"],
-    )
-    li_count = len(re.findall(r"<li>", list_match.group(1))) if list_match else 0
+    survey_results = json.loads((ROOT / "results/outputs/step_081_survey_cross_correlation.json").read_text())
+    survey_tokens = ["Table 7. Dust and", *[
+        f"{row['rho']:+.3f}" for row in survey_results["survey_correlations"].values()
+    ]]
     checks.append({
-        "name": "new_results_heading_and_list_count",
-        "expected": [6, 7, 8],
-        "found": li_count,
-        "pass": heading_ok and (li_count in [6, 7, 8]),
+        "name": "survey_table_matches_live_catalog_estimates",
+        "expected": survey_tokens,
+        "pass": all(token in texts["results"] and token in generated_root_markdown_text for token in survey_tokens),
     })
 
     # 2b) Canonical registry should include the new audit step before final synthesis
@@ -305,7 +328,7 @@ def main() -> None:
     stale_l2_hits = contains_any(texts, stale_four_line_phrases + stale_reader_workflow_phrases)
     expected_ancillary_l2 = all(
         token in combined_text
-        for token in ["ancillary", "resolved-gradient"]
+        for token in ["ancillary", "disjoint F356W"]
     )
     checks.append({
         "name": "l2_skipped_state_matches_manuscript_wording",
@@ -457,25 +480,16 @@ def main() -> None:
     )
     j176_joint_bf = j176.get("joint_bayes_factors", {})
     j176_residual_bf = j176.get("residual_space_bayes_factors", {})
-    j176_aug_logz = j176.get("joint_model_evidence", {}).get("TEP_Augmented", {}).get("logZ", 0.0)
-    j176_std_logz = j176.get("joint_model_evidence", {}).get("Standard_Physics", {}).get("logZ", 0.0)
-    aug_bf = j176_aug_logz - j176_std_logz
-    
-    j176_conv_bf = j176.get("conventional_residual_space_bayes_factors", {})
-    
+    models = j176["joint_model_evidence"]
+    raw = models["Cov_Standard_Raw"]
+    augmented = models["Cov_Augmented"]
+    interaction = models["Cov_Interaction"]
     results_nested_tokens = [
-        f"{j176_residual_bf.get('Residual_Null', {}).get('ln_BF_TEP_vs_alt', 0.0):.1f}",
-        f"{j176_conv_bf.get('Residual_Null', {}).get('ln_BF_TEP_vs_alt', 0.0):.1f}",
-        f"{aug_bf:.1f}",
-        "TEP-conditioned comparisons (orthogonalized predictors)",
-        "Unconditioned comparisons (raw mass + z)",
-        "Nested augmented comparison",
+        f"{augmented['logZ'] - raw['logZ']:+.2f}",
+        f"{interaction['logZ'] - augmented['logZ']:.2f}",
+        "the raw mass–redshift baseline",
     ]
-    discussion_nested_tokens = [
-        f"{j176_residual_bf.get('Residual_Null', {}).get('ln_BF_TEP_vs_alt', 0.0):.1f}",
-        "covariance-corrected TEP model",
-        "orthogonalized sensitivity analysis",
-    ]
+    discussion_nested_tokens = ["shared mass and redshift baseline", "induced priors"]
     nested_bayes_expected = {
         "step_140_status_live": nested_bayes.get("status") == "live",
         "step_140_joint_standard_matches": check_close(
@@ -500,7 +514,7 @@ def main() -> None:
         ),
         "results_tokens_present": all(token in texts["results"] for token in results_nested_tokens),
         "discussion_tokens_present": all(token in texts["discussion"] for token in discussion_nested_tokens),
-        "generated_root_tokens_present": all(token in generated_root_markdown_text for token in results_nested_tokens[:5]),
+        "generated_root_tokens_present": all(token in generated_root_markdown_text for token in results_nested_tokens),
     }
     checks.append({
         "name": "nested_bayesian_step176_is_synced_to_synthesis_and_manuscript",
@@ -604,12 +618,12 @@ def main() -> None:
     )
     derived_l4_token_presence = {
         "conclusion": {
-            "narrows_phrase": "narrows the mass-circularity objection" in texts["conclusion"],
+            "narrows_phrase": "avoids building the predictor from photometric mass" in texts["conclusion"],
             "derived_comparison_phrase": "derived dynamical-mass comparison" in texts["conclusion"],
         },
         "generated_root_markdown_exists": GENERATED_ROOT_MARKDOWN.exists(),
         "generated_root_markdown": {
-            "narrows_phrase": "narrows the mass-circularity objection" in generated_root_markdown_text,
+            "narrows_phrase": "avoids building the predictor from photometric mass" in generated_root_markdown_text,
             "derived_comparison_phrase": "derived dynamical-mass comparison" in generated_root_markdown_text,
         },
     }
@@ -727,10 +741,9 @@ def main() -> None:
         "l2_ancillary_language": all(
             token in supp_text
             for token in [
-                "ancillary",
-                f"{l2_core.get('rho_mass_grad'):.3f}",
-                f"{l2_core.get('gradient_partial_p_gamma_given_mass_z'):.2f}",
-                f"{l2_core.get('gradient_partial_p_gamma_given_debiased_mass_z'):.2f}",
+                "disjoint F356W",
+                f"{l2_core.get('disjoint_colour_gradient', {}).get('partial_rho_mass_z'):.3f}",
+                f"{l2_core.get('disjoint_colour_gradient', {}).get('p_value'):.3f}",
             ]
             if token not in {"nan", "None"}
         ),
@@ -785,8 +798,8 @@ def main() -> None:
     if j186.get("status") == "SUCCESS_REFERENCE_ONLY":
         checks.append({"name": "step158_z_gt_2_partial_rho_present", "pass": None,
                         "note": "step_158 is reference-only in this workspace; manuscript token check skipped"})
-    elif "results" in j186:
-        s186_rho = j186["results"]["z_gt_2"]["rho_partial"]
+    elif j186.get("partial_rho_full") is not None:
+        s186_rho = j186["partial_rho_full"]
         s186_token = f"{s186_rho:.3f}"
         checks.append({
             "name": "step158_z_gt_2_partial_rho_present",

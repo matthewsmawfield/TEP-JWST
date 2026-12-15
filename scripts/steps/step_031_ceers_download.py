@@ -15,7 +15,6 @@ Date: January 2026
 
 import json
 import sys
-import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # Repository root
@@ -41,6 +40,7 @@ set_step_logger(logger)  # Register as global step logger so print_status() rout
 # CEERS DR1 photometric catalog (Cox et al. 2025) – ~120 MB compressed FITS
 CEERS_CATALOG_URL = "https://web.corral.tacc.utexas.edu/ceersdata/DR1/Catalog/ceers_cat_v1.0.fits.gz"
 CEERS_CATALOG_FILE = DATA_PATH / "ceers_cat_v1.0.fits.gz"
+DUST_SOURCE = "LePHARE E(B-V) at best fit"
 
 
 def download_ceers_catalog():
@@ -72,7 +72,11 @@ def process_ceers_catalog(force=False):
         try:
             z8_df = pd.read_csv(z8_file)
             highz_df = pd.read_csv(highz_file)
-            if len(z8_df) > 0 and len(highz_df) > 0:
+            if all(
+                not cached.empty and 'dust_source' in cached
+                and cached['dust_source'].eq(DUST_SOURCE).all()
+                for cached in (z8_df, highz_df)
+            ):
                 print_status(f"\nCEERS processed data already exists:", "INFO")
                 print_status(f"  High-z sample (z > 4): N = {len(highz_df)}", "INFO")
                 print_status(f"  z > 8 sample: N = {len(z8_df)}", "INFO")
@@ -86,58 +90,41 @@ def process_ceers_catalog(force=False):
     tab = Table.read(CEERS_CATALOG_FILE)
     print_status(f"Total sources: {len(tab)}", "INFO")
     
-    # Filter to 1D columns only (avoid multidimensional aperture columns)
-    names = [name for name in tab.colnames if len(tab[name].shape) <= 1]
-    tab_1d = tab[names]
-    
-    # Convert to pandas
-    df = tab_1d.to_pandas()
-    
-    # Rename columns for consistency with UNCOVER
-    df = df.rename(columns={
+    # Use one SED fitter throughout. The local DR1 Dense Basis DB_AV
+    # values include negatives outside the published [0, 4] fitting prior.
+    # Keep valid zero-valued LePHARE entries and record the native units.
+    columns = {
         'NUMBER': 'id',
         'RA': 'ra',
         'DEC': 'dec',
-        'LP_Z_BEST': 'z_phot',
-        'LP_Z_MED': 'z_med',
-        'LP_MASS_BEST': 'log_Mstar',
-        'LP_MASS_MED': 'log_Mstar_med',
-        'LP_SFR_BEST': 'sfr',
-        'LP_EBV_BEST': 'ebv',
-        'DB_AV': 'dust',
-        'DB_MASS': 'log_Mstar_db',
-        'DB_SFR': 'sfr_db',
-    })
-    
-    print_status(f"\nRedshift distribution:", "INFO")
-    print_status(f"  z < 4: {(df['z_phot'] < 4).sum()}", "INFO")
-    print_status(f"  4 <= z < 8: {((df['z_phot'] >= 4) & (df['z_phot'] < 8)).sum()}", "INFO")
-    print_status(f"  z >= 8: {(df['z_phot'] >= 8).sum()}", "INFO")
-    
-    # Save full high-z sample (z > 4)
-    highz = df[(df['z_phot'] >= 4) & (df['z_phot'] <= 12)].copy()
-    highz = highz.dropna(subset=['log_Mstar'])
-    highz = highz[highz['log_Mstar'] > 6]
-    
-    highz_file = INTERIM_PATH / "ceers_highz_sample.csv"
-    highz[['id', 'ra', 'dec', 'z_phot', 'log_Mstar', 'sfr', 'dust']].to_csv(highz_file, index=False)
-    print_status(f"\nSaved high-z sample (z > 4): N = {len(highz)} to {highz_file.name}", "INFO")
-    
-    # Save z > 8 sample for TEP analysis
-    z8 = df[(df['z_phot'] >= 8) & (df['z_phot'] <= 12)].copy()
-    z8 = z8.dropna(subset=['log_Mstar', 'dust'])
-    z8 = z8[z8['log_Mstar'] > 6]
-    z8 = z8[z8['dust'] >= 0]
-    
-    z8_file = INTERIM_PATH / "ceers_z8_sample.csv"
-    z8[['id', 'ra', 'dec', 'z_phot', 'log_Mstar', 'sfr', 'dust']].to_csv(z8_file, index=False)
-    print_status(f"Saved z > 8 sample: N = {len(z8)} to {z8_file.name}", "INFO")
-    
+        'LP_Z_MED': 'z_phot',
+        'LP_Z_BEST': 'z_best',
+        'LP_Z_MED68_LOW': 'z_16',
+        'LP_Z_MED68_HIGH': 'z_84',
+        'LP_MASS_MED': 'log_Mstar',
+        'LP_SFR_MED': 'sfr',
+        'LP_EBV_BEST': 'dust',
+    }
+    df = tab[list(columns) + ['STAR_FLAG', 'BAD_REGION_FLAG']].to_pandas()
+    df = df.rename(columns=columns)
+    good_region = (df['STAR_FLAG'] == 0) & (df['BAD_REGION_FLAG'] == 0)
+    use = (
+        good_region & df['z_phot'].between(4, 12)
+        & np.isfinite(df['log_Mstar']) & (df['log_Mstar'] > 6)
+        & np.isfinite(df['dust']) & (df['dust'] >= 0)
+    )
+    highz = df.loc[use, list(columns.values())].copy()
+    highz['dust_source'] = DUST_SOURCE
+    z8 = highz.loc[highz['z_phot'] >= 8]
+    highz.to_csv(highz_file, index=False)
+    z8.to_csv(z8_file, index=False)
+    print_status(f"Saved {len(highz)} high-z rows and {len(z8)} at z >= 8", "INFO")
+
     if len(z8) > 0:
         print_status(f"\nz > 8 sample statistics:", "INFO")
         print_status(f"  z range: {z8['z_phot'].min():.2f} - {z8['z_phot'].max():.2f}", "INFO")
         print_status(f"  log(M*) range: {z8['log_Mstar'].min():.2f} - {z8['log_Mstar'].max():.2f}", "INFO")
-        print_status(f"  A_V range: {z8['dust'].min():.2f} - {z8['dust'].max():.2f}", "INFO")
+        print_status(f"  E(B-V) range: {z8['dust'].min():.2f} - {z8['dust'].max():.2f}", "INFO")
     
     return len(z8)
 
@@ -164,7 +151,7 @@ def main():
     print_status("", "INFO")
     print_status(f"Step {STEP_NUM} complete.", "INFO")
     print_status(f"CEERS z > 8 sample ready for analysis: N = {n_z8}", "INFO")
-    status = {"status": "complete", "n_z8": n_z8, "catalog": "CEERS DR1"}
+    status = {"status": "complete", "n_z8": n_z8, "catalog": "CEERS DR1", "dust_source": DUST_SOURCE}
     with open(OUTPUT_PATH / f"step_{STEP_NUM}_{STEP_NAME}.json", "w") as _f:
         json.dump(status, _f, indent=2)
 

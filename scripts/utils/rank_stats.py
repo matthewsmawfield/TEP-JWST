@@ -36,7 +36,7 @@ def residualize(values, controls):
     return resid, mask
 
 
-def partial_rank_correlation(x, y, controls):
+def partial_rank_correlation(x, y, controls, *, adjust_dof=False):
     ctrl = _as_2d_controls(controls)
     x_rank = rankdata_with_nan(x)
     y_rank = rankdata_with_nan(y)
@@ -47,6 +47,17 @@ def partial_rank_correlation(x, y, controls):
     if mask.sum() < 4:
         return 0.0, 1.0, int(mask.sum())
     rho, p = stats.pearsonr(x_resid[mask], y_resid[mask])
+    if adjust_dof:
+        # Approximate t test for partial correlation of the ranks. Account for
+        # fitted controls, including when survey indicators are redundant.
+        design = np.column_stack([np.ones(mask.sum()), ctrl_rank[mask]])
+        dof = int(mask.sum()) - np.linalg.matrix_rank(design) - 1
+        if dof <= 0:
+            p = np.nan
+        elif abs(rho) >= 1:
+            p = 0.0
+        else:
+            p = 2 * stats.t.sf(abs(rho) * np.sqrt(dof / (1 - rho**2)), dof)
     return float(rho), float(p), int(mask.sum())
 
 

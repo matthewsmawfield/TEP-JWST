@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "source": "Danhaive et al. 2025, arXiv:2503.21863v1, Tables 6 and 7",
+    "selection": "All gold-sample galaxies below z=4. The companion same-regime catalog contains the z>=4 rows.",
+    "source_url": "https://arxiv.org/html/2503.21863v1#A1.T6"
+  },
+  "objects": [
+    {
+      "object_id": "1000989",
+      "z": 3.97,
+      "log_Mstar_obs": 9.07,
+      "log_SFR": 0.58,
+      "re_kpc": 0.87,
+      "v_over_sigma0": 5.4,
+      "v_over_sigma0_upper": false,
+      "sigma_kms_upper": 39.0,
+      "log_Mdyn": 9.76,
+      "source": "Danhaive et al. 2025",
+      "sample_group": "danhaive_2025_gold"
+    },
+    {
+      "object_id": "1090526",
+      "z": 3.96,
+      "log_Mstar_obs": 9.93,
+      "log_SFR": 1.08,
+      "re_kpc": 2.47,
+      "v_over_sigma0": 1.4,
+      "v_over_sigma0_upper": false,
+      "sigma_kms_upper": 86.0,
+      "log_Mdyn": 10.1,
+      "source": "Danhaive et al. 2025",
+      "sample_group": "danhaive_2025_gold"
+    },
+    {
+      "object_id": "1089583",
+      "z": 3.93,
+      "log_Mstar_obs": 9.01,
+      "log_SFR": 0.72,
+      "re_kpc": 1.16,
+      "v_over_sigma0": 2.2,
+      "v_over_sigma0_upper": false,
+      "sigma_kms": 73.0,
+      "log_Mdyn": 10.3,
+      "source": "Danhaive et al. 2025",
+      "sample_group": "danhaive_2025_gold"
+    },
+    {
+      "object_id": "1077261",
+      "z": 3.92,
+      "log_Mstar_obs": 9.36,
+      "log_SFR": 0.91,
+      "re_kpc": 1.12,
+      "v_over_sigma0": 0.5,
+      "v_over_sigma0_upper": false,
+      "sigma_kms": 77.0,
+      "log_Mdyn": 10.0,
+      "source": "Danhaive et al. 2025",
+      "sample_group": "danhaive_2025_gold"
+    },
+    {
+      "object_id": "1082948",
+      "z": 3.91,
+      "log_Mstar_obs": 10.68,
+      "log_SFR": 1.96,
+      "re_kpc": 2.25,
+      "v_over_sigma0": 1.4,
+      "v_over_sigma0_upper": false,
+      "sigma_kms_upper": 22.0,
+      "log_Mdyn": 8.87,
+      "source": "Danhaive et al. 2025",
+      "sample_group": "danhaive_2025_gold"
+    },
+    {
+      "object_id": "1094903",
+      "z": 3.87,
+      "log_Mstar_obs": 10.34,
+      "log_SFR": 1.32,
+      "re_kpc": 2.06,
+      "v_over_sigma0": 0.5,
+      "v_over_sigma0_upper": false,
+      "sigma_kms": 148.0,
+      "log_Mdyn": 10.8,
+      "source": "Danhaive et al. 2025",
+      "sample_group": "danhaive_2025_gold"
+    },
+    {
+      "object_id": "1013488",
+      "z": 3.8,
+      "log_Mstar_obs": 9.57,
+      "log_SFR": 1.19,
+      "re_kpc": 1.07,
+      "v_over_sigma0": 1.4,
+      "v_over_sigma0_upper": false,
+      "sigma_kms": 113.0,
+      "log_Mdyn": 10.5,
+      "source": "Danhaive et al. 2025",
+      "sample_group": "danhaive_2025_gold"
+    },
+    {
+      "object_id": "1090891",
+      "z": 3.92,
+      "log_Mstar_obs": 9.74,
+      "log_SFR": 1.45,
+      "re_kpc": 1.55,
+      "v_over_sigma0": 1.1,
+      "v_over_sigma0_upper": false,
+      "sigma_kms": 172.0,
+      "log_Mdyn": 10.9,
+      "source": "Danhaive et al. 2025",
+      "sample_group": "danhaive_2025_gold"
+    }
+  ]
+}

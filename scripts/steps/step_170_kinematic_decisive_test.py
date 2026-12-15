@@ -2,12 +2,12 @@
 import json
 import re
 import sys
+from functools import partial
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-from scipy.integrate import quad
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # Repository root
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -15,7 +15,9 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import print_status  # Centralised logging
 from scripts.utils.rank_stats import bootstrap_partial_rank_ci, partial_rank_correlation  # Partial Spearman helpers
 from scripts.utils.tep_model import KAPPA_GAL as TEP_KAPPA_GAL  # Shared magnitude-sector response coefficient
-from scripts.utils.tep_model import compute_gamma_t  # Canonical Γ_t kernel
+from scripts.utils.tep_model import compute_gamma_t, cosmic_time_gyr
+
+partial_rank_correlation = partial(partial_rank_correlation, adjust_dof=True)
 
 STEP_NUM = 170  # Pipeline step number
 STEP_NAME = "kinematic_decisive_test"  # Used in log / output filenames
@@ -32,7 +34,6 @@ STEP171_JSON = OUTPUT_PATH / "step_171_sigma_kinematic_expansion.json"  # Sigma-
 
 H0 = 70.0
 OMEGA_M = 0.3
-OMEGA_L = 0.7
 KAPPA_GAL = TEP_KAPPA_GAL  # from shared tep_model
 MDYN_TO_MHALO_OFFSET_BASE_DEX = 1.5
 MDYN_TO_MHALO_SENSITIVITY_DEX = [1.0, 1.5, 2.0]
@@ -59,10 +60,7 @@ def dynamical_to_halo_mass(log_mdyn, z, offset_base_dex=MDYN_TO_MHALO_OFFSET_BAS
 
 
 def get_age_universe(z):
-    def e_inv(z_prime):
-        return 1.0 / np.sqrt(OMEGA_M * (1.0 + z_prime) ** 3 + OMEGA_L)
-    integral, _ = quad(e_inv, float(z), np.inf)
-    return (9.778 / H0) * integral
+    return cosmic_time_gyr(float(z), H0=H0, Om=OMEGA_M)
 
 
 def _clean_object_id(text):
@@ -452,11 +450,31 @@ def _compute_metrics(df, with_bootstrap=True):
     log_mstar = df["log_Mstar_obs"].to_numpy(dtype=float)
     log_mdyn = df["log_Mdyn"].to_numpy(dtype=float)
     gamma_dyn = df["Gamma_t_dyn"].to_numpy(dtype=float)
+    t_univ = df["t_univ"].to_numpy(dtype=float)
     t_tep = df["t_tep"].to_numpy(dtype=float)
 
     generic = _compute_direct_decoupling_metrics(age, log_mstar, gamma_dyn, z, with_bootstrap=with_bootstrap)
     rho_mdyn_age, p_mdyn_age, _ = _safe_spearman(log_mdyn, age)
+    rho_cosmic_time_age, p_cosmic_time_age, _ = _safe_spearman(t_univ, age)
     rho_tep_age, p_tep_age, _ = _safe_spearman(t_tep, age)
+    controls = np.column_stack([log_mstar, z])
+    rho_raw_mdyn, p_raw_mdyn, _ = partial_rank_correlation(log_mdyn, age, controls)
+    age_gain_ci = None
+    if with_bootstrap:
+        rng = np.random.default_rng(RNG_SEED)
+        idx = rng.integers(len(age), size=(N_BOOT, len(age)))
+        age_ranks = stats.rankdata(age[idx], axis=1)
+        age_ranks -= age_ranks.mean(axis=1, keepdims=True)
+
+        def correlation_draws(predictor):
+            ranks = stats.rankdata(predictor[idx], axis=1)
+            ranks -= ranks.mean(axis=1, keepdims=True)
+            denominator = np.sqrt(np.sum(ranks**2, axis=1) * np.sum(age_ranks**2, axis=1))
+            return np.divide(np.sum(ranks * age_ranks, axis=1), denominator,
+                             out=np.full(len(idx), np.nan), where=denominator > 0)
+
+        delta = correlation_draws(t_tep) - correlation_draws(t_univ)
+        age_gain_ci = np.nanpercentile(delta, [2.5, 97.5]).tolist()
 
     return {
         "rho_mstar_age": generic["rho_mass_outcome"],
@@ -465,7 +483,12 @@ def _compute_metrics(df, with_bootstrap=True):
         "p_log_mdyn_age": p_mdyn_age,
         "rho_gamma_dyn_age": generic["rho_direct_outcome"],
         "p_gamma_dyn_age": generic["p_direct_outcome"],
+        "rho_cosmic_time_age": rho_cosmic_time_age,
+        "p_cosmic_time_age": p_cosmic_time_age,
         "rho_tep_age": rho_tep_age,
+        "rho_tep_minus_cosmic_time_age_bootstrap_95_ci": age_gain_ci,
+        "partial_rho_log_mdyn_age_given_mstar_z": rho_raw_mdyn,
+        "p_partial_log_mdyn_age_given_mstar_z": p_raw_mdyn,
         "p_tep_age": p_tep_age,
         "rho_mstar_gamma_dyn": generic["rho_mass_direct"],
         "p_mstar_gamma_dyn": generic["p_mass_direct"],
@@ -686,6 +709,7 @@ def _load_step117_object_level_branch():
         "source": table.get("sample_name") or branch.get("description"),
         "assessment": assessment,
         "supportive": bool(supportive or directionally_supportive),
+        "counts_toward_supportive_tally": False,
         "analysis_class": branch.get("analysis_class"),
         "n_objects_total": summary.get("n_objects_total", table.get("n_objects")),
         "n_objects_exact_mdyn": table.get("n_objects_exact_mdyn", summary.get("n_exact_mdyn_objects")),
@@ -904,7 +928,7 @@ def _load_dja_sigma_balmer_branch():
 
 
 def _load_sigma_expansion_branch():
-    """Load step_171 sigma-based kinematic expansion results as a counted branch."""
+    """Load the overlapping Step 171 sample as a contextual diagnostic."""
     if not STEP171_JSON.exists():
         return None
     try:
@@ -921,7 +945,12 @@ def _load_sigma_expansion_branch():
     t1 = tests.get("T1_mstar_sigma_evolution", {})
     t5 = tests.get("T5_highz_z_ge_4", {})
     t2 = tests.get("T2_fundamental_plane", {})
+    t7 = tests.get("T7_lowz_anchor", {})
+    t8 = tests.get("T8_midz_emission_anchor", {})
+    t7q = t7.get("by_population", {}).get("quiescent", {}) if isinstance(t7, dict) else {}
+    t7amp = t7.get("fixed_correction_amplitude", {}) if isinstance(t7, dict) else {}
     methodology = payload.get("methodology", {})
+    source_breakdown = sample.get("source_paper_breakdown", {})
     return {
         "label": "Sigma-based kinematic expansion (N={}, z={:.1f}-{:.1f})".format(
             sample.get("n_total", "?"),
@@ -929,14 +958,15 @@ def _load_sigma_expansion_branch():
             sample.get("z_max", 0),
         ),
         "branch_type": "auxiliary_sigma_expansion_mass_circularity_breaker",
-        "source": "Combined SUSPENSE + Esdaile+21 + Tanaka+19 + de Graaff+24 + Saldana-Lopez+25 + Danhaive+25",
+        "source": ", ".join(source_breakdown),
         "assessment": assessment,
         "supportive": supportive,
-        "counts_toward_supportive_tally": supportive,
-        "analysis_role": "counted_sigma_expansion_branch" if supportive else "contextual_sigma_expansion_branch",
+        "counts_toward_supportive_tally": False,
+        "analysis_role": "contextual_sigma_expansion_branch",
         "n_objects_total": sample.get("n_total"),
-        "n_sources": len(sample.get("source_counts", {})),
-        "source_paper_breakdown": sample.get("source_paper_breakdown"),
+        "n_measured_sigma": sample.get("n_measured_sigma"),
+        "n_sources": len(source_breakdown),
+        "source_paper_breakdown": source_breakdown,
         "z_min": sample.get("z_min"),
         "z_max": sample.get("z_max"),
         "z_median": sample.get("z_median"),
@@ -953,12 +983,63 @@ def _load_sigma_expansion_branch():
         "T5_highz_n": t5.get("n"),
         "T5_highz_partial_rho_gamma": t5.get("partial_rho_gamma_mstar_given_sigma_z"),
         "T5_highz_p_gamma": t5.get("p_gamma_mstar"),
+        "T7_legac_n": t7.get("n") if isinstance(t7, dict) else None,
+        "T7_legac_residual_z_rho": t7.get("residual_z_trend", {}).get("partial_rho") if isinstance(t7, dict) else None,
+        "T7_legac_residual_z_pred": t7.get("residual_z_trend", {}).get("predicted_direct_rho") if isinstance(t7, dict) else None,
+        "T7_legac_amplitude": t7amp.get("amplitude"),
+        "T7_legac_amplitude_95_ci": t7amp.get("amplitude_95_ci"),
+        "T7_legac_quiescent_amplitude": t7q.get("fixed_correction_amplitude", {}).get("amplitude") if isinstance(t7q, dict) else None,
+        "T7_legac_quiescent_amplitude_95_ci": t7q.get("fixed_correction_amplitude", {}).get("amplitude_95_ci") if isinstance(t7q, dict) else None,
+        "T7_legac_age_decoupling_quiescent": (t7.get("age_decoupling", {}) or {}).get("quiescent") if isinstance(t7, dict) else None,
+        "T7_legac_sigma_vir_amplitude_all": (t7.get("size_completeness_amplitude", {}) or {}).get("all_sigma_vir", {}).get("amplitude") if isinstance(t7, dict) else None,
+        "T7_legac_sigma_vir_amplitude_all_95_ci": (t7.get("size_completeness_amplitude", {}) or {}).get("all_sigma_vir", {}).get("amplitude_95_ci") if isinstance(t7, dict) else None,
+        "T7_legac_golden_amplitude": (t7.get("golden_amplitude", {}) or {}).get("golden_all", {}).get("amplitude") if isinstance(t7, dict) else None,
+        "T7_legac_golden_amplitude_95_ci": (t7.get("golden_amplitude", {}) or {}).get("golden_all", {}).get("amplitude_95_ci") if isinstance(t7, dict) else None,
+        "T7_legac_sigma_pivot_split": t7.get("sigma_pivot_split") if isinstance(t7, dict) else None,
+        "T7_legac_selection_forward_model": t7.get("selection_forward_model") if isinstance(t7, dict) else None,
+        "T7_legac_kernel_shape": t7.get("kernel_shape") if isinstance(t7, dict) else None,
+        "T7_legac_sigma_floor_sensitivity": t7.get("sigma_floor_sensitivity") if isinstance(t7, dict) else None,
+        "T7_legac_pivot_step_contrast": t7.get("pivot_step_contrast") if isinstance(t7, dict) else None,
+        "T7_legac_golden_flexible_amplitude": (t7.get("baseline_flexibility_amplitude", {}) or {}).get("golden", {}).get("amplitude") if isinstance(t7, dict) else None,
+        "T7_legac_binned_shape": t7.get("binned_shape_check") if isinstance(t7, dict) else None,
+        "T7_legac_z_interaction_amplitude": t7.get("z_interaction_amplitude") if isinstance(t7, dict) else None,
+        "T7_legac_depth_map_sensitivity": t7.get("depth_map_sensitivity") if isinstance(t7, dict) else None,
+        "T7_legac_sigma_tercile_residual_z_slopes": t7.get("sigma_tercile_residual_z_slopes") if isinstance(t7, dict) else None,
+        "T7_legac_volume_comparable_control": t7.get("volume_comparable_control") if isinstance(t7, dict) else None,
+        "T7_legac_age_channel": t7.get("age_channel") if isinstance(t7, dict) else None,
+        "T7_legac_mass_excess_channel": t7.get("mass_excess_channel") if isinstance(t7, dict) else None,
+        "T7_legac_eiv_reliability": t7.get("eiv_reliability") if isinstance(t7, dict) else None,
+        "T8_kmos3d_n": t8.get("n") if isinstance(t8, dict) else None,
+        "T8_kmos3d_residual_z_rho": (t8.get("residual_z_trend", {}) or {}).get("partial_rho_resid_z") if isinstance(t8, dict) else None,
+        "T8_kmos3d_residual_z_pred": (t8.get("residual_z_trend", {}) or {}).get("predicted_direct_rho") if isinstance(t8, dict) else None,
+        "T8_kmos3d_amplitude": (t8.get("fixed_correction_amplitude", {}) or {}).get("amplitude") if isinstance(t8, dict) else None,
+        "T8_kmos3d_amplitude_95_ci": (t8.get("fixed_correction_amplitude", {}) or {}).get("amplitude_95_ci") if isinstance(t8, dict) else None,
+        "T8_kmos3d_clean_amplitude": (t8.get("clean_amplitude", {}) or {}).get("amplitude") if isinstance(t8, dict) else None,
+        "T8_kmos3d_clean_amplitude_95_ci": (t8.get("clean_amplitude", {}) or {}).get("amplitude_95_ci") if isinstance(t8, dict) else None,
+        "T8_kmos3d_kernel_shape": t8.get("kernel_shape") if isinstance(t8, dict) else None,
+        "T8_kmos3d_z_interaction_amplitude": t8.get("z_interaction_amplitude") if isinstance(t8, dict) else None,
+        "T8_kmos3d_sigma_floor_sensitivity": t8.get("sigma_floor_sensitivity") if isinstance(t8, dict) else None,
+        "T8_kmos3d_pivot_step_contrast": t8.get("pivot_step_contrast") if isinstance(t8, dict) else None,
+        "T3_z_interaction_amplitude": t3.get("z_interaction_amplitude") if isinstance(t3, dict) else None,
+        "T3_mass_excess_channel": t3.get("mass_excess_channel") if isinstance(t3, dict) else None,
         "methodology_note": (
-            "Sigma-only mass-circularity-breaking test on a combined N={} kinematic sample. "
-            "Gamma_t is computed from velocity dispersion alone (sigma -> M_halo -> Gamma_t) "
-            "with zero dependence on SED-fitted M* or Mdyn. The key test (T3) asks whether "
-            "sigma-only Gamma_t adds predictive power for M*_obs beyond sigma and z individually."
-        ).format(sample.get("n_total", "?")),
+            "Mass-circularity-avoiding test on a combined catalog of N={} galaxies; "
+            "the {} measured dispersions enter the fits while dispersion upper limits "
+            "are retained as bounds. The canonical direct response is computed from "
+            "measured dispersion and redshift with zero dependence on SED-fitted M* or Mdyn. "
+            "The key test (T3) compares the response against raw dispersion and fits the "
+            "amplitude of the fixed mass correction against a log(sigma)+z baseline. "
+            "Separate anchor strata keep the high-z catalog clean: LEGA-C DR3 (T7, "
+            "z~0.6-1.0, absorption) returns a benchmark-consistent amplitude in "
+            "its BaStA golden subset under the prespecified baseline with "
+            "direction-consistent above-pivot trends, but the sigma-structured "
+            "amplitude is ~98% collinear with a flexible mass-dispersion "
+            "baseline and therefore statistically unidentified; KMOS3D (T8, "
+            "z~0.6-2.7, emission) shows a positive clean-subset amplitude that "
+            "is carried by unresolved low-dispersion widths and is null-to-"
+            "negative at sigma>50 km/s; neither stratum shows the predicted "
+            "inverted trend below the sigma_ref pivot."
+        ).format(sample.get("n_total", "?"), sample.get("n_measured_sigma", "?")),
     }
 
 
@@ -993,30 +1074,17 @@ def _build_federated_direct_package(metrics, uncertainty_coverage, uncertainty_m
     ]
     supportive_labels = [branch["label"] for branch in counted_branches if branch.get("supportive")]
     primary_supportive = branches["suspense_spectral_age_decoupling"].get("supportive", False)
-    auxiliary_supportive_labels = [
-        branch["label"]
-        for key, branch in branches.items()
-        if key != "suspense_spectral_age_decoupling"
-        and branch.get("counts_toward_supportive_tally", True)
-        and branch.get("supportive")
-    ]
-
-    if primary_supportive and len(auxiliary_supportive_labels) >= 2:
-        federated_assessment = "primary_direct_kinematic_support_with_two_auxiliary_direct_branch_alignments"
-    elif primary_supportive and len(auxiliary_supportive_labels) >= 1:
-        federated_assessment = "primary_direct_kinematic_support_with_auxiliary_direct_branch_alignment"
-    elif primary_supportive:
-        federated_assessment = "primary_direct_kinematic_support_only"
-    else:
-        federated_assessment = "insufficient_direct_kinematic_package"
+    federated_assessment = (
+        "primary_direct_kinematic_support_only" if primary_supportive
+        else "insufficient_direct_kinematic_package"
+    )
 
     caveat_parts = [
         "Only the SUSPENSE branch is a direct age-based predictor-comparison test.",
     ]
     if step117_branch is not None:
         caveat_parts.append(
-            "The object-level M*/Mdyn branch strengthens the broader direct kinematic package, "
-            "but it remains auxiliary because it uses a different observable."
+            "The M*/Mdyn closure calculation uses a stellar-mass-derived response and is contextual."
         )
     if dja_branch is not None and dja_branch.get("counts_toward_supportive_tally", True):
         caveat_parts.append(
@@ -1032,17 +1100,10 @@ def _build_federated_direct_package(metrics, uncertainty_coverage, uncertainty_m
         caveat_parts.append(
             "The same-regime literature sample is surfaced as contextual direct-regime coverage and is not counted as a TEP sign-test branch."
         )
-    if sigma_expansion_branch is not None and sigma_expansion_branch.get("counts_toward_supportive_tally"):
+    if sigma_expansion_branch is not None:
         caveat_parts.append(
-            "The sigma-based kinematic expansion branch uses a sigma-only Gamma_t (zero SED dependence) "
-            "on a combined N={} sample to break the mass-proxy circularity.".format(
-                sigma_expansion_branch.get("n_objects_total", "?")
-            )
-        )
-    elif sigma_expansion_branch is not None:
-        caveat_parts.append(
-            "The sigma-based kinematic expansion branch is surfaced as contextual because its assessment "
-            "did not meet the supportive threshold."
+            "Step 171 reuses the SUSPENSE and object-level mass samples. "
+            "Its different outcome provides a contextual comparison with shared galaxies."
         )
 
     return {
@@ -1056,7 +1117,7 @@ def _build_federated_direct_package(metrics, uncertainty_coverage, uncertainty_m
             "n_counted_branches": int(len(counted_branches)),
             "n_contextual_branches": int(len(contextual_branch_labels)),
             "n_supportive_branches": int(len(supportive_labels)),
-            "all_available_branches_supportive": bool(len(supportive_labels) == len(counted_branches)),
+            "all_available_branches_supportive": all(branch.get("supportive") is True for branch in branches.values()),
             "all_counted_branches_supportive": bool(len(supportive_labels) == len(counted_branches)),
             "federated_assessment": federated_assessment,
             "caveat": " ".join(caveat_parts),
@@ -1213,6 +1274,9 @@ def run():
     print_status(f"Running kinematic decoupling test on {len(df)} SUSPENSE galaxies", "INFO")
     metrics = _compute_metrics(df)
     uncertainty_mc = _uncertainty_monte_carlo(df)
+    # The source paper identifies these two objects as having poor velocity-model fits.
+    quality_sample = df[~df["object_id"].isin(["SUSPENSE-129197", "SUSPENSE-130647"])]
+    quality_sensitivity = _compute_metrics(quality_sample, with_bootstrap=False)
     halo_proxy_sensitivity = _halo_proxy_sensitivity(df)
     halo_proxy_marginalization = _halo_proxy_marginalization(df)
     federated_direct_package = _build_federated_direct_package(metrics, uncertainty_coverage, uncertainty_mc)
@@ -1267,7 +1331,7 @@ def run():
         )
     package_summary = federated_direct_package["summary"]
     print_status(
-        f"  Direct-kinematic package: {package_summary['n_supportive_branches']}/{package_summary['n_available_branches']} "
+        f"  Direct-kinematic package: {package_summary['n_supportive_branches']}/{package_summary['n_counted_branches']} "
         f"branches supportive",
         "INFO",
     )
@@ -1302,6 +1366,13 @@ def run():
         },
         "results": metrics,
         "robustness": {
+            "exclude_source_flagged_poor_kinematic_fits": {
+                "excluded_ids": ["SUSPENSE-129197", "SUSPENSE-130647"],
+                "n": len(quality_sample),
+                "rho_direct_given_mstar_z": quality_sensitivity["partial_rho_gamma_dyn_age_given_mstar_z"],
+                "p_direct_given_mstar_z": quality_sensitivity["p_partial_gamma_dyn_age_given_mstar_z"],
+                "rho_raw_mdyn_given_mstar_z": quality_sensitivity["partial_rho_log_mdyn_age_given_mstar_z"],
+            },
             "published_uncertainty_coverage": uncertainty_coverage,
             "uncertainty_monte_carlo": uncertainty_mc,
             "halo_proxy_sensitivity": halo_proxy_sensitivity,

@@ -58,8 +58,9 @@ KAPPA_FIT_BOUNDS = (1.0e5, 2.0e6)
 
 def compute_observable_correlation(observable, log_mh, z, kappa_gal):
     """Compute Pearson correlation between observable and log(Gamma_t(kappa_gal)).
-    Pearson is used here (not Spearman) because Pearson is sensitive to the
-    calibrated scale of log_Gamma_t, which changes with kappa_gal."""
+    This diagnostic is retained for descriptive comparison only: because
+    log Gamma_t is linear in kappa_gal before clipping, Pearson correlation is
+    invariant to positive kappa_gal and cannot recover its amplitude."""
     gamma_t = compute_gamma_t(log_mh, z, kappa_gal)
     log_gamma = np.log10(np.maximum(gamma_t, 0.01))
     
@@ -75,17 +76,14 @@ def fit_alpha_single_observable(observable, log_mh, z, obs_name, expected_sign=1
     """
     Fit kappa_gal by maximising Pearson R² between log(Gamma_t(kappa_gal)) and observable.
 
-    KEY FIX: The previous implementation normalised both observable and log_gamma to
-    [0,1] before computing RSS. This made the objective RANK-INVARIANT — identical
-    for all kappa_gal > 0 because min/max normalisation of a monotonic function of
-    (log_Mh, z) depends only on the extremes of the sample, not on kappa_gal.
-    Confirmed: RSS is nearly invariant under bounded rank-only objectives, so
-    this fit uses mag-response units and Pearson-scale objectives instead.
-
-    The fix: use Pearson R² directly, WITHOUT normalisation. Pearson R² is
-    sensitive to the calibrated variance of log_Gamma_t, which scales with kappa_gal.
-    A larger kappa_gal spreads the log_Gamma_t distribution more widely, changing
-    both the regression slope and the residual variance. This breaks rank-invariance.
+    VALIDITY WARNING: This objective is not a valid kappa_gal measurement.
+    In the unclipped regime log10 Gamma_t = kappa_gal × q(log_Mh,z), a positive
+    linear rescaling of the predictor. Pearson correlation is invariant under
+    positive linear rescaling, so R² is independent of kappa_gal except for
+    numerical/clipping artefacts. The returned best fit therefore must not be
+    interpreted as a physical recovery of the amplitude. A valid amplitude test
+    requires a coefficient-fixed response in observable units (as in the
+    stellar-mass correction), not a correlation-only objective.
 
     Args:
         observable: The observable values
@@ -107,8 +105,8 @@ def fit_alpha_single_observable(observable, log_mh, z, obs_name, expected_sign=1
 
     def neg_r2(kappa_gal):
         """Negative Pearson R² between log(Gamma_t) and observable.
-        Pearson R² is NOT rank-invariant: varying kappa_gal changes the spread of
-        log_Gamma_t and thus the regression fit quality."""
+        This objective is scale-invariant in kappa_gal and is retained only as
+        a diagnostic artefact; it is not a valid amplitude estimator."""
         if kappa_gal <= KAPPA_FIT_BOUNDS[0] or kappa_gal > KAPPA_FIT_BOUNDS[1]:
             return 0.0  # worst R²
         gamma_t = compute_gamma_t(log_mh_valid, z_valid, kappa_gal)
@@ -366,7 +364,7 @@ def main():
         }
         
         consistent = "✓" if abs(kappa_best - KAPPA_GAL_NOMINAL) < 2 * np.sqrt(kappa_err**2 + KAPPA_GAL_SIGMA**2) else "✗"
-        print_status(f"  {obs_name}: κ_gal = {kappa_best:.3e} ± {kappa_err:.3e} mag, ρ = {rho_best:.2f} {consistent}")
+        print_status(f"  {obs_name}: formal κ_gal artefact = {kappa_best:.3e} ± {kappa_err:.3e} mag, ρ = {rho_best:.2f} (not a physical recovery)")
     
     # Joint fit across all observables
     print_status("\nJoint fit across all observables:")
@@ -375,7 +373,7 @@ def main():
     tension_joint = abs(kappa_joint - KAPPA_GAL_NOMINAL) / np.sqrt(kappa_joint_err**2 + KAPPA_GAL_SIGMA**2)
     consistent_joint = "✓" if tension_joint < 2 else "✗"
     
-    print_status(f"  Joint κ_gal = {kappa_joint:.3e} ± {kappa_joint_err:.3e} mag")
+    print_status(f"  Joint formal κ_gal artefact = {kappa_joint:.3e} ± {kappa_joint_err:.3e} mag")
     print_status(f"  Nominal κ_gal = {KAPPA_GAL_NOMINAL:.3e} ± {KAPPA_GAL_SIGMA:.3e} mag")
     print_status(f"  Tension: {tension_joint:.1f}σ {consistent_joint}")
     
@@ -388,7 +386,7 @@ def main():
     tension_weighted = abs(kappa_weighted - KAPPA_GAL_NOMINAL) / np.sqrt(kappa_weighted_err**2 + KAPPA_GAL_SIGMA**2)
     
     print_status(f"\nWeighted mean of individual fits:")
-    print_status(f"  κ_gal = {kappa_weighted:.3e} ± {kappa_weighted_err:.3e} mag")
+    print_status(f"  formal κ_gal artefact = {kappa_weighted:.3e} ± {kappa_weighted_err:.3e} mag")
     print_status(f"  Tension with nominal: {tension_weighted:.1f}σ")
     
     # Summary
@@ -401,22 +399,17 @@ def main():
     
     improvement = abs(dust_kappa - KAPPA_GAL_NOMINAL) - abs(kappa_joint - KAPPA_GAL_NOMINAL)
     
-    if improvement > 0:
-        print_status(f"\n✓ Joint fit IMPROVES agreement with nominal κ_gal")
-        print_status(f"  Dust-only: κ_gal = {dust_kappa:.3e} (Δ = {abs(dust_kappa - KAPPA_GAL_NOMINAL):.3e})")
-        print_status(f"  Joint: κ_gal = {kappa_joint:.3e} (Δ = {abs(kappa_joint - KAPPA_GAL_NOMINAL):.3e})")
-        print_status(f"  Improvement: {improvement:.2f}")
-    else:
-        print_status(f"\n✗ Joint fit does not improve agreement")
-        print_status(f"  This may indicate systematic effects in the data")
+    print_status(f"\nFormal scale-invariant minimum comparison (artefact only):")
+    print_status(f"  Dust-only formal value: κ_gal = {dust_kappa:.3e} (Δ = {abs(dust_kappa - KAPPA_GAL_NOMINAL):.3e})")
+    print_status(f"  Joint formal value: κ_gal = {kappa_joint:.3e} (Δ = {abs(kappa_joint - KAPPA_GAL_NOMINAL):.3e})")
+    print_status(f"  Numerical displacement: {improvement:.2f}; this is not evidence for or against κ_gal")
     
-    # Interpretation
-    if tension_joint < 2:
-        conclusion = "Joint κ_gal is CONSISTENT with Cepheid calibration within 2σ"
-    elif tension_joint < 3:
-        conclusion = "Joint κ_gal shows MILD TENSION with Cepheid calibration (2-3σ)"
-    else:
-        conclusion = "Joint κ_gal shows SIGNIFICANT TENSION with Cepheid calibration (>3σ)"
+    # Interpretation. The numerical minimizer is not a physical recovery:
+    # Pearson correlation is invariant to positive linear rescaling of the
+    # predictor, so the objective is degenerate in kappa_gal by construction.
+    conclusion = ("INVALID SCALE-INVARIANT DIAGNOSTIC: Pearson R² cannot recover κ_gal "
+                  "because log(Gamma_t) is linear in κ_gal in the unclipped response; "
+                  "the numerical best fit is not a physical amplitude measurement")
     
     print_status(f"\n{conclusion}")
     
@@ -431,15 +424,19 @@ def main():
             'kappa_gal': float(kappa_joint),
             'kappa_gal_err': float(kappa_joint_err),
             'tension_sigma': float(tension_joint),
-            'consistent_2sigma': bool(tension_joint < 2),
+            'consistent_2sigma_scale_invariant_artefact': bool(tension_joint < 2),
         },
         'weighted_mean': {
             'kappa_gal': float(kappa_weighted),
             'kappa_gal_err': float(kappa_weighted_err),
             'tension_sigma': float(tension_weighted),
         },
-        'improvement_over_dust_only': float(improvement) if 'dust' in individual_fits else None,
+        'improvement_over_dust_only_scale_invariant_artefact': float(improvement) if 'dust' in individual_fits else None,
+        'objective_is_scale_invariant': True,
+        'physical_kappa_recovery': None,
         'conclusion': conclusion,
+        'validation_status': 'INVALID_SCALE_INVARIANT_OBJECTIVE_DO_NOT_CITE_AS_KAPPA_VALIDATION',
+        'validity_note': 'Pearson correlation is invariant under positive linear rescaling of log(Gamma_t); because log(Gamma_t) is linear in kappa_gal in the unclipped response, these fitted kappa values are numerical artefacts rather than physical amplitude measurements. Valid amplitude recovery requires a coefficient-fixed response in observable units.',
     }
     
     # Save results
@@ -483,7 +480,7 @@ def main():
         ax1.set_yticks(list(y_pos) + [len(obs_names), len(obs_names) + 1])
         ax1.set_yticklabels(obs_names + ['Joint', 'Weighted'])
         ax1.set_xlabel('κ_gal (mag)', fontsize=12)
-        ax1.set_title('κ_gal Recovery by Observable', fontsize=14)
+        ax1.set_title('Invalid scale-invariant diagnostic artefact — not κ_gal validation', fontsize=12)
         ax1.legend(loc='upper right')
         ax1.set_xlim(0, 20e5)
         ax1.grid(True, alpha=0.3, axis='x')
@@ -510,7 +507,7 @@ def main():
         ax2.set_xticks(x)
         ax2.set_xticklabels(obs_names, rotation=45, ha='right')
         ax2.set_ylabel('Signed Correlation (ρ × expected_sign)', fontsize=12)
-        ax2.set_title('Correlation Strength: Nominal vs Fitted κ_gal', fontsize=14)
+        ax2.set_title('Scale-invariant correlations: no physical κ_gal constraint', fontsize=12)
         ax2.legend()
         ax2.axhline(0, color='gray', linestyle='-', alpha=0.3)
         ax2.grid(True, alpha=0.3, axis='y')

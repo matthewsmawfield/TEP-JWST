@@ -1,25 +1,7 @@
-[22:32:43] INFO    ═══ STEP 119: Blind Validation Protocol (Real Data)
-[22:32:43] INFO        Cross-validating TEP dust-Gamma_t correlations across time, field, and survey splits.
-[22:32:43] INFO    
-[22:32:43] INFO          UNCOVER: 2157 galaxies loaded (real data)
-[22:32:43] INFO          CEERS: 82 galaxies loaded (real data)
-[22:32:43] INFO          COSMOS-Web: 2606 galaxies loaded (real data)
-[22:32:43] INFO    
-[22:32:43] INFO    >>> 1. TIME-SPLIT VALIDATION
-[22:32:43] INFO          UNCOVER: test N_z8=102, rho=0.799, p=8.29e-24 -> success
-[22:32:43] INFO          CEERS: test N_z8=33, rho=0.536, p=1.30e-03 -> success
-[22:32:43] INFO          COSMOS-Web: test N_z8=1043, rho=0.577, p=1.27e-93 -> success
-[22:32:43] INFO    
-[22:32:43] INFO    >>> 2. FIELD-SPLIT VALIDATION
-[22:32:43] INFO          UNCOVER: East rho=0.581, West rho=0.761 -> consistent
-[22:32:43] INFO          CEERS: East rho=0.633, West rho=0.733 -> consistent
-[22:32:43] INFO          COSMOS-Web: East rho=0.670, West rho=0.720 -> consistent
-[22:32:43] INFO    
-[22:32:43] INFO    >>> 3. CROSS-SURVEY VALIDATION
-[22:32:43] INFO          Train=UNCOVER, Test=['CEERS', 'COSMOS-Web']: test rho=0.687, p=0.00e+00 -> success
-[22:32:43] INFO          Train=CEERS, Test=['UNCOVER', 'COSMOS-Web']: test rho=0.632, p=1.18e-318 -> success
-[22:32:43] INFO          Train=COSMOS-Web, Test=['UNCOVER', 'CEERS']: test rho=0.543, p=3.27e-27 -> success
-[22:32:43] INFO    
-[22:32:43] INFO    ✓   Overall: STRONG
-[22:32:43] INFO        Interpretation: TEP signatures generalize: 9/9 validation tests passed. Time-split (3/3), field-split (3/3), cross-survey (3/3).
-[22:32:43] INFO    ✓   Results saved to step_119_blind_validation.json
+[21:54:31] INFO    ═══ STEP 119: Fixed-response subgroup checks
+[21:54:31] INFO          UNCOVER: 2157 galaxies loaded (real data)
+[21:54:31] INFO          CEERS: 211 galaxies loaded (real data)
+[21:54:31] INFO          COSMOS-Web: 2511 galaxies loaded (real data)
+[21:54:31] INFO        UNCOVER: {'all': {'n': 254, 'rho': 0.6457648560030902, 'p': 2.2986036547901105e-31}, 'lower_redshift_60_percent': {'n': 152, 'rho': 0.42323621675927253, 'p': 5.5586760647316855e-08}, 'upper_redshift_40_percent': {'n': 102, 'rho': 0.7988815443508942, 'p': 8.293060269903167e-24}, 'lower_ra': {'n': 127, 'rho': 0.5632440476190476, 'p': 5.4506094513363345e-12}, 'upper_ra': {'n': 127, 'rho': 0.6839145106861642, 'p': 7.88120800257529e-19}}
+[21:54:31] INFO        CEERS: {'all': {'n': 211, 'rho': 0.5595494741733317, 'p': 8.805745586482731e-19}, 'lower_redshift_60_percent': {'n': 126, 'rho': 0.5203522898943479, 'p': 4.235904962602691e-10}, 'upper_redshift_40_percent': {'n': 85, 'rho': 0.6334471219620385, 'p': 7.719531622032999e-11}, 'lower_ra': {'n': 105, 'rho': 0.5620084531569204, 'p': 4.429527723390023e-10}, 'upper_ra': {'n': 106, 'rho': 0.5577141773948632, 'p': 5.287338022867364e-10}}
+[21:54:31] INFO        COSMOS-Web: {'all': {'n': 2511, 'rho': 0.7395875399540592, 'p': 1e-300}, 'lower_redshift_60_percent': {'n': 1506, 'rho': 0.7355238873029406, 'p': 1.3577610153307025e-256}, 'upper_redshift_40_percent': {'n': 1005, 'rho': 0.6223722825323188, 'p': 7.8426461209708805e-109}}

@@ -1,8 +1,8 @@
-[13:27:02] INFO        STEP 125: Multi-tracer redshift consistency check
-[13:27:02] WARNING   Missing: uncover_highz_sample.csv
-[13:27:02] INFO      CEERS: N=1,499, rho=0.689, p=3.65e-211
-[13:27:02] INFO      COSMOS-Web: N=49,397, rho=0.471, p=0.00e+00
-[13:27:02] INFO      Cross-tracer rho: mean=0.580 +/-0.109
-[13:27:02] INFO      Sign consistency: 2/2 positive
-[13:27:02] INFO    Results written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_125_multitracer_consistency.json
-[13:27:02] INFO        Step 125 complete. 2/2 tracers consistent.
+[21:54:32] INFO        STEP 125: Multi-tracer redshift consistency check
+[21:54:32] WARNING   Missing: uncover_highz_sample.csv
+[21:54:32] INFO      CEERS: N=4,721, rho=0.321, p=1.74e-113
+[21:54:32] INFO      COSMOS-Web: N=48,713, rho=0.479, p=0.00e+00
+[21:54:32] INFO      Cross-tracer rho: mean=0.400 +/-0.079
+[21:54:32] INFO      Sign consistency: 2/2 positive
+[21:54:32] INFO    Results written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_125_multitracer_consistency.json
+[21:54:32] INFO        Step 125 complete. 2/2 tracers consistent.

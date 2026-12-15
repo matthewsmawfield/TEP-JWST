@@ -1,5 +1,5 @@
-[13:25:59] INFO        ======================================================================
-[13:25:59] INFO        STEP 085: Time-Lens Map (z_eff)
-[13:25:59] INFO        ======================================================================
-[13:25:59] INFO        Surveys loaded: ['UNCOVER', 'CEERS', 'COSMOS-Web']
-[13:26:02] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_085_time_lens_map.json
+[21:53:59] INFO        ======================================================================
+[21:53:59] INFO        STEP 085: Time-Lens Map (z_eff)
+[21:53:59] INFO        ======================================================================
+[21:53:59] INFO        Surveys loaded: ['UNCOVER', 'CEERS', 'COSMOS-Web']
+[21:54:03] INFO    ✓   Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_085_time_lens_map.json

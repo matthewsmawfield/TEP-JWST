@@ -1,30 +1,18 @@
-[14:11:10] INFO        ======================================================================
-[14:11:10] INFO        STEP 178: Circular Mass Loop Breaker
-[14:11:10] INFO        ======================================================================
-[14:11:10] INFO        Loaded N = 2157 galaxies
-[14:11:10] INFO        TEST A: 2D Mass-Z Pairing Shuffle (2000 shuffles)
-[14:11:10] INFO          z > 8 subset: N = 254
-[14:11:10] INFO          Observed rho(R_ML, dust) = 0.6458, p = 2.2986e-31
-[14:11:11] INFO          Shuffled: mean = -0.0143, std = 0.0582
-[14:11:11] INFO          Z-score = 11.34, p_empirical = 4.9975e-04
-[14:11:11] INFO        TEST B: Placebo R_ML (wrong functional form)
-[14:11:11] INFO          z > 8 subset: N = 254
-[14:11:11] INFO          Real R_ML:     rho = 0.6458, p = 2.2986e-31
-[14:11:11] INFO          Placebo R_ML:  rho = 0.5465, p = 3.4852e-21
-[14:11:12] INFO          Delta rho (real - placebo): mean = 0.0986, 95% CI = [0.0279, 0.1740]
-[14:11:12] INFO          Fraction real > placebo: 0.998
-[14:11:12] INFO        TEST C: Narrow Mass-Bin Sign Structure
-[14:11:12] INFO          log_M* [8.0, 8.5]: N = 1429, rho(R_ML, dust) = -0.366* (kernel sign pred = -1), placebo = +0.280, MZR = -0.286, z = +0.364
-[14:11:12] INFO          log_M* [8.5, 9.0]: N = 491, rho(R_ML, dust) = -0.472* (kernel sign pred = -1), placebo = +0.432, MZR = -0.401, z = +0.498
-[14:11:12] INFO          log_M* [9.0, 9.5]: N = 171, rho(R_ML, dust) = -0.000 (kernel sign pred = -1), placebo = +0.322, MZR = -0.042, z = +0.190
-[14:11:12] INFO          log_M* [9.5, 10.0]: N = 47, rho(R_ML, dust) = 0.364* (kernel sign pred = +1), placebo = +0.449, MZR = -0.214, z = +0.440
-[14:11:12] INFO          log_M* [10.0, 10.5]: N = 17 (skipped)
-[14:11:12] INFO        
-======================================================================
-[14:11:12] INFO        OVERALL ASSESSMENT
-[14:11:12] INFO        ======================================================================
-[14:11:12] INFO          PASS: 2D shuffle — Signal destroyed by 2D shuffle
-[14:11:12] INFO          PASS: Placebo R_ML — Real R_ML significantly outperforms placebo — functional form matters
-[14:11:12] INFO          PASS: Mass-bin sign structure — Within-bin sign map matches the reference-depth kernel in 4/4 bins (0 discordant at p<0.05); the observed negative-to-positive transition falsifies every uniform-sign monotone-in-z baseline (yes). The within-bin correlation probes the z-ordering of the response, not the mass axis directly; its discriminating content is the sign structure.
-[14:11:12] INFO    ✓   
+[23:41:52] INFO        ======================================================================
+[23:41:52] INFO        STEP 178: Circular Mass Loop Breaker
+[23:41:52] INFO        ======================================================================
+[23:41:52] INFO        Loaded N = 2157 galaxies
+[23:41:52] INFO        TEST A: 2D Mass-Z Pairing Shuffle (2000 shuffles)
+[23:41:52] INFO          z > 8 subset: N = 254
+[23:41:52] INFO          Observed rho(R_ML, dust) = 0.6458, p = 2.2986e-31
+[23:41:53] INFO          Shuffled: mean = -0.0129, std = 0.0605
+[23:41:53] INFO          Z-score = 10.89, p_empirical = 4.9975e-04
+[23:41:53] INFO        TEST B: Placebo R_ML (wrong functional form)
+[23:41:53] INFO          z > 8 subset: N = 254
+[23:41:53] INFO          Real R_ML:     rho = 0.6458, p = 2.2986e-31
+[23:41:53] INFO          Placebo R_ML:  rho = 0.5465, p = 3.4852e-21
+[23:41:54] INFO          Delta rho (real - placebo): mean = 0.0986, 95% CI = [0.0279, 0.1740]
+[23:41:54] INFO          Fraction real > placebo: 0.998
+[23:41:55] INFO        The three tests describe object pairing and rank structure. The mass-bin null directly tests whether the reported sign pattern is specific to the response.
+[23:41:55] INFO    ✓   
 Saved: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_178_circularity_breaker.json

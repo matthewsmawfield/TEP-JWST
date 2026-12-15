@@ -31,32 +31,32 @@
     {
       "imf": "Chabrier",
       "mass_corr": 0.0,
-      "partial_rho": 0.19453070009378937,
+      "partial_rho": 0.18841491548902192,
       "p": 1e-300,
       "ref": "Chabrier (2003)"
     },
     {
       "imf": "Kroupa",
       "mass_corr": 0.05,
-      "partial_rho": 0.19785445861535797,
+      "partial_rho": 0.191957160697751,
       "p": 1e-300,
       "ref": "Kroupa (2001)"
     },
     {
       "imf": "Salpeter",
       "mass_corr": 0.23,
-      "partial_rho": 0.20308475855294775,
+      "partial_rho": 0.19787145510545073,
       "p": 1e-300,
       "ref": "Salpeter (1955)"
     },
     {
       "imf": "top-heavy",
       "mass_corr": -0.3,
-      "partial_rho": 0.16580499049797146,
-      "p": 1e-300,
+      "partial_rho": 0.15874818790556927,
+      "p": 2.3895690737611546e-272,
       "ref": "Dav\u00e9 (2008)"
     }
   ],
-  "partial_rho_range_across_imf": 0.03727976805497629,
-  "conclusion": "TEP mass bias (0.28 dex at z=7) is 1x larger than IMF uncertainty (0.30 dex). Partial rho varies by only 0.037 across IMF models, confirming TEP is not degenerate with IMF choice."
+  "partial_rho_range_across_imf": 0.03912326719988146,
+  "conclusion": "TEP mass bias (0.28 dex at z=7) is 1x larger than IMF uncertainty (0.30 dex). Partial rho varies by only 0.039 across IMF models, confirming TEP is not degenerate with IMF choice."
 }

@@ -1,40 +1,40 @@
-[13:26:37] INFO        ======================================================================
-[13:26:37] INFO        STEP 101: Multi-Observable κ_gal Recovery Test
-[13:26:37] INFO        ======================================================================
-[13:26:37] INFO        Loaded 2157 galaxies
-[13:26:37] INFO        High-z sample (z > 6): 803 galaxies
-[13:26:37] INFO          Added: dust (N=803)
-[13:26:37] INFO          Added: age_ratio (N=803)
-[13:26:37] INFO          Added: metallicity (N=803)
-[13:26:37] INFO          Added: log_ssfr (N=803)
-[13:26:37] INFO        
+[21:54:16] INFO        ======================================================================
+[21:54:16] INFO        STEP 101: Multi-Observable κ_gal Recovery Test
+[21:54:16] INFO        ======================================================================
+[21:54:16] INFO        Loaded 2157 galaxies
+[21:54:16] INFO        High-z sample (z > 6): 803 galaxies
+[21:54:16] INFO          Added: dust (N=803)
+[21:54:16] INFO          Added: age_ratio (N=803)
+[21:54:16] INFO          Added: metallicity (N=803)
+[21:54:16] INFO          Added: log_ssfr (N=803)
+[21:54:16] INFO        
 Fitting κ_gal to 4 observables:
-[13:26:39] INFO          dust: κ_gal = 1.426e+06 ± 3.817e+05 mag, ρ = 0.33 ✓
-[13:26:40] INFO          age_ratio: κ_gal = 1.844e+06 ± 4.760e+05 mag, ρ = 0.29 ✓
-[13:26:42] INFO          metallicity: κ_gal = 1.274e+06 ± 3.255e+05 mag, ρ = 0.07 ✓
-[13:26:43] INFO          ssfr: κ_gal = 3.117e+05 ± 4.946e+05 mag, ρ = -0.42 ✓
-[13:26:43] INFO        
+[21:54:17] INFO          dust: formal κ_gal artefact = 1.426e+06 ± 3.817e+05 mag, ρ = 0.33 (not a physical recovery)
+[21:54:19] INFO          age_ratio: formal κ_gal artefact = 1.844e+06 ± 4.760e+05 mag, ρ = 0.29 (not a physical recovery)
+[21:54:20] INFO          metallicity: formal κ_gal artefact = 1.274e+06 ± 3.255e+05 mag, ρ = 0.07 (not a physical recovery)
+[21:54:22] INFO          ssfr: formal κ_gal artefact = 3.117e+05 ± 4.946e+05 mag, ρ = -0.42 (not a physical recovery)
+[21:54:22] INFO        
 Joint fit across all observables:
-[13:26:49] INFO          Joint κ_gal = 1.050e+06 ± 4.257e+05 mag
-[13:26:49] INFO          Nominal κ_gal = 9.600e+05 ± 4.000e+05 mag
-[13:26:49] INFO          Tension: 0.2σ ✓
-[13:26:49] INFO        
+[21:54:27] INFO          Joint formal κ_gal artefact = 1.050e+06 ± 4.257e+05 mag
+[21:54:27] INFO          Nominal κ_gal = 9.600e+05 ± 4.000e+05 mag
+[21:54:27] INFO          Tension: 0.2σ ✓
+[21:54:27] INFO        
 Weighted mean of individual fits:
-[13:26:49] INFO          κ_gal = 1.259e+06 ± 2.024e+05 mag
-[13:26:49] INFO          Tension with nominal: 0.7σ
-[13:26:49] INFO        
+[21:54:27] INFO          formal κ_gal artefact = 1.259e+06 ± 2.024e+05 mag
+[21:54:27] INFO          Tension with nominal: 0.7σ
+[21:54:27] INFO        
 ======================================================================
-[13:26:49] INFO        SUMMARY
-[13:26:49] INFO        ======================================================================
-[13:26:49] INFO        
-✓ Joint fit IMPROVES agreement with nominal κ_gal
-[13:26:49] INFO          Dust-only: κ_gal = 1.426e+06 (Δ = 4.661e+05)
-[13:26:49] INFO          Joint: κ_gal = 1.050e+06 (Δ = 9.000e+04)
-[13:26:49] INFO          Improvement: 376103.13
-[13:26:49] INFO        
-Joint κ_gal is CONSISTENT with Cepheid calibration within 2σ
-[13:26:49] INFO        
+[21:54:27] INFO        SUMMARY
+[21:54:27] INFO        ======================================================================
+[21:54:27] INFO        
+Formal scale-invariant minimum comparison (artefact only):
+[21:54:27] INFO          Dust-only formal value: κ_gal = 1.426e+06 (Δ = 4.661e+05)
+[21:54:27] INFO          Joint formal value: κ_gal = 1.050e+06 (Δ = 9.000e+04)
+[21:54:27] INFO          Numerical displacement: 376103.13; this is not evidence for or against κ_gal
+[21:54:27] INFO        
+INVALID SCALE-INVARIANT DIAGNOSTIC: Pearson R² cannot recover κ_gal because log(Gamma_t) is linear in κ_gal in the unclipped response; the numerical best fit is not a physical amplitude measurement
+[21:54:27] INFO        
 Results saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_101_alpha_recovery_multi_observable.json
-[13:26:50] INFO        Figure saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/figures/figure_101_alpha_recovery.png
-[13:26:50] INFO        
+[21:54:27] INFO        Figure saved to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/figures/figure_101_alpha_recovery.png
+[21:54:27] INFO        
 Step 101 complete.

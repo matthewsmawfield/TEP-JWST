@@ -190,15 +190,14 @@ def build_density_estimator(df, dz_window=0.5):
     dec_r = np.radians(dec)
 
     n = len(ra)
-    density = np.zeros(n)
+    density = np.full(n, np.nan)
     k = 5  # 5th nearest neighbour
 
     for i in range(n):
         same_epoch = np.abs(z_vals - z_vals[i]) <= dz_window
         same_epoch[i] = False
         if same_epoch.sum() < k:
-            same_epoch = np.ones(n, dtype=bool)
-            same_epoch[i] = False
+            continue
         # Haversine distance to same-epoch neighbours
         dra = ra_r[same_epoch] - ra_r[i]
         ddec = dec_r[same_epoch] - dec_r[i]
@@ -309,7 +308,7 @@ def run_screening_steiger(df, label, z_min=None, z_max=None):
     mean_mass_matched_delta = float(np.mean(mass_matched_deltas)) if mass_matched_deltas else np.nan
     n_quintiles_positive = sum(d > 0 for d in mass_matched_deltas)
 
-    tep_confirmed = (delta_rho > 0) and (p_indep < 0.05)
+    correlation_contrast_detected = bool(delta_rho > 0 and p_indep < 0.05)
 
     # Clustercentric control. UNCOVER is the Abell-2744 mosaic: the kNN
     # density estimator is correlated with distance from the (foreground,
@@ -338,6 +337,24 @@ def run_screening_steiger(df, label, z_min=None, z_max=None):
         dcl_tercile_deltas.append(float(r_f_t - r_d_t))
     mean_dcl_controlled_delta = (float(np.mean(dcl_tercile_deltas))
                                  if dcl_tercile_deltas else np.nan)
+
+    # Group correlations also depend on predictor spread. Test the
+    # predicted slope attenuation on one shared response scale.
+    h = np.log10(gamma_t)
+    h = h - np.mean(h)
+    z = sub["z_phot"].to_numpy()
+    design = np.column_stack([
+        np.ones(n_total), h, env_binary, mass - np.mean(mass),
+        z - np.mean(z), dcl * 60, h * env_binary,
+    ])
+    inverse = np.linalg.pinv(design)
+    coeff = np.einsum('ij,j->i', inverse, dust)
+    resid = dust - np.einsum('ij,j->i', design, coeff)
+    leverage = np.einsum('ij,ji->i', design, inverse)
+    slope_change = float(coeff[-1])
+    se = float(np.linalg.norm(inverse[-1] * resid / (1 - leverage)))
+    slope_interval = [slope_change - 1.96 * se, slope_change + 1.96 * se]
+    tep_confirmed = bool(slope_interval[1] < 0)
 
     return {
         "label": label,
@@ -373,15 +390,15 @@ def run_screening_steiger(df, label, z_min=None, z_max=None):
                      "contrast is a Simpson composition effect of the "
                      "radial coordinate, not an environmental detection."),
         },
-        "tep_prediction": "rho_field > rho_dense (screening suppresses in dense regions)",
+        "correlation_contrast_detected": correlation_contrast_detected,
+        "log_response_sd_field_dense": [float(h[field_mask].std()), float(h[dense_mask].std())],
+        "slope_difference_dense_minus_field": slope_change,
+        "slope_difference_hc3_ci_95": slope_interval,
+        "tep_prediction": "The dust versus log-response slope is smaller in dense regions.",
         "tep_confirmed": tep_confirmed,
         "interpretation": (
-            f"Consistent with TEP screening (delta_rho = {delta_rho:+.3f}, Z = {Z_indep:.2f}, p = {p_indep:.4f})"
-            if tep_confirmed else (
-                f"Marginal: delta_rho positive but not significant (delta_rho = {delta_rho:+.3f}, p = {p_indep:.4f})"
-                if delta_rho > 0 else
-                f"Inconclusive or inconsistent (delta_rho = {delta_rho:+.3f}, Z = {Z_indep:.2f}, p = {p_indep:.4f})"
-            )
+            "The adjusted slope is smaller in dense regions." if tep_confirmed else
+            "The adjusted slope contrast does not establish attenuation in dense regions."
         ),
     }
 
@@ -405,8 +422,7 @@ def main():
         "step": "Step 138: Environmental Screening Steiger Z-Test",
         "tep_prediction": (
             "Group Halo Screening suppresses Gamma_t in dense environments. "
-            "rho(dust, Gamma_t) should be significantly lower in overdense regions "
-            "than in the field, even after controlling for stellar mass."
+            "The dust versus log-response slope should fall in dense regions."
         ),
         "method": (
             "Fisher Z-test for independent correlations comparing field vs overdense "
@@ -444,7 +460,7 @@ def main():
         "primary_result": results["z_gt_8"],
         "conclusion": (
             f"{n_confirmed}/{n_valid} redshift bins show the predicted environmental "
-            f"screening pattern (rho_field > rho_dense). "
+            f"slope attenuation in the adjusted fit. "
             f"Primary test (z > 8): delta_rho = "
             f"{results['z_gt_8'].get('delta_rho', 'N/A'):.3f}, "
             f"Z = {results['z_gt_8'].get('Z_fisher_independent', 'N/A'):.2f}, "

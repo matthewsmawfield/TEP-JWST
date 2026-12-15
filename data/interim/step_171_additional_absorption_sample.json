@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "analysis_role": "Step 171 dispersion expansion",
+    "sources": [
+      "https://doi.org/10.1038/s41586-023-06158-6",
+      "https://doi.org/10.1051/0004-6361/202558795"
+    ],
+    "selection_notes": "Two additional literature objects for Step 171. The separate Step 117 calibration catalog retains its original scope."
+  },
+  "objects": [
+    {
+      "object_id": "GS-9209",
+      "z": 4.658,
+      "log_Mstar_obs": 10.58,
+      "log_Mdyn": 10.3,
+      "sigma_kms": 247.0,
+      "sigma_kms_err": 16.0,
+      "re_kpc": 0.22,
+      "source": "Carnall et al. 2023",
+      "sample_group": "carnall_2024",
+      "note": "Massive quiescent galaxy at z=4.66; sigma from Bagpipes absorption fit; spatially resolved IFU kinematics in Pascalau et al. 2026."
+    },
+    {
+      "object_id": "AURORA-LQG1",
+      "z": 2.0834,
+      "log_Mstar_obs": 9.6,
+      "log_Mdyn": 9.75,
+      "sigma_kms": 95.0,
+      "sigma_kms_err": 35.5,
+      "re_kpc": 0.41,
+      "source": "Ito et al. 2026",
+      "sample_group": "ito_2026",
+      "note": "Low-mass quenched galaxy at z=2.08; smallest sigma among confirmed z~2 quiescent galaxies."
+    }
+  ]
+}

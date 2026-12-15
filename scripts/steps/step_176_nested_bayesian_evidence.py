@@ -47,7 +47,7 @@ from scipy.spatial import cKDTree
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status  # Centralised logging
 from scripts.utils.tep_model import compute_ml_response, compute_ml_response_self_consistent, stellar_to_halo_mass_behroozi_like  # Shared TEP model
-from core.constants import ALPHA_NUCLEAR  # Stellar evolution index (M/L ~ t^n)
+from scripts.utils.tep_model import high_redshift_sps_exponent
 
 STEP_NUM = "176"  # Pipeline step number
 STEP_NAME = "nested_bayesian_evidence"  # Used in log / output filenames
@@ -56,9 +56,6 @@ OUTPUT_PATH = PROJECT_ROOT / "results" / "outputs"  # JSON output directory
 
 LOGS_PATH.mkdir(parents=True, exist_ok=True)
 OUTPUT_PATH.mkdir(parents=True, exist_ok=True)
-
-logger = TEPLogger(f"step_{STEP_NUM}", log_file_path=LOGS_PATH / f"step_{STEP_NUM}_{STEP_NAME}.log")  # Step-specific logger
-set_step_logger(logger)
 
 # Observables used in the multi-domain joint test
 OBSERVABLES = ['dust', 'log_ssfr', 'chi2', 'met']
@@ -362,25 +359,9 @@ def _joint_quadratic_prior(u, K):
     return out
 
 
-def _joint_mz_interaction_loglike(params, obs_arrays, mass, z):
-    """Joint M*×sqrt(1+z) interaction likelihood.
-
-    This is the minimal non-linear null: it captures the specific
-    mass-redshift interaction that TEP encodes (through the sqrt(1+z)
-    factor in R_ML) without any TEP-specific potential-depth structure.
-    If TEP's Bayes factor survives against this model, the evidence
-    is not merely from a generic M*×z interaction.
-
-    obs_k = a_k + b_k*mass + c_k*z + d_k*mass*sqrt(1+z) + N(0, sigma_k)
-    5K params (same flexibility as the augmented TEP model).
-
-    Note: mass and z are standardized (mean=0, std=1).  The sqrt(1+z)
-    term is clipped at a small positive floor to avoid NaN when the
-    standardized z drops below -1.  This is a numerical safeguard only
-    and does not affect the statistical interpretation.
-    """
+def _joint_mz_interaction_loglike(params, obs_arrays, mass, z, interaction):
+    """Mass/redshift baseline plus a precomputed physical-redshift interaction."""
     K = len(obs_arrays)
-    mz_int = mass * np.sqrt(np.maximum(1.0 + z, 0.01))
     ll = 0.0
     for k in range(K):
         idx = 5*k
@@ -389,7 +370,7 @@ def _joint_mz_interaction_loglike(params, obs_arrays, mass, z):
         c = params[idx + 2]
         d = params[idx + 3]
         sigma = np.exp(params[idx + 4])
-        pred = a + b * mass + c * z + d * mz_int
+        pred = a + b * mass + c * z + d * interaction
         resid = obs_arrays[k] - pred
         ll += -0.5 * np.sum((resid / sigma)**2 + np.log(2 * np.pi * sigma**2))
     return ll
@@ -500,7 +481,7 @@ def _joint_agn_prior(u, K):
 # TEP-Corrected Alternative Models
 # ============================================================================
 # Under TEP, observed stellar mass is inflated: M_obs = M_true * Gamma_t^n
-# where n = ALPHA_NUCLEAR = 0.7.  The corrected mass is:
+# where n_SPS is the catalog population exponent. The corrected mass is:
 #   M_true = M_obs - n * log10(Gamma_t)
 # Similarly, log(sSFR) is biased low: log_sSFR_true = log_sSFR_obs + n*log10(Gamma_t)
 #
@@ -1144,6 +1125,9 @@ def compute_bayes_factors(tep_result, alt_results):
 # ============================================================================
 
 def main():
+    set_step_logger(TEPLogger(
+        f"step_{STEP_NUM}", log_file_path=LOGS_PATH / f"step_{STEP_NUM}_{STEP_NAME}.log"
+    ))
     print_status("=" * 70)
     print_status(f"STEP {STEP_NUM}: Nested Bayesian Model Comparison")
     print_status("=" * 70)
@@ -1201,7 +1185,7 @@ def main():
     # but at M* > 10.5 it can reach 10–60%.
     gamma_t_single = df_v[response_column].values
     gamma_t, mass_corrected = compute_ml_response_self_consistent(
-        mass, z, n_sps=ALPHA_NUCLEAR)
+        mass, z, n_sps=high_redshift_sps_exponent(z))
     log_gamma = np.log10(np.maximum(gamma_t, 0.01))
     # Standardize log_gamma so the TEP model has comparable leverage to
     # alternatives. Without this, log_gamma's tiny dynamic range (std~0.07)
@@ -1285,6 +1269,12 @@ def main():
         z_std = (z - np.mean(z)) / _z_std
     else:
         z_std = z - np.mean(z)
+
+    # Build the interaction from physical redshift, then scale the feature.
+    mass_sqrt_redshift = mass * np.sqrt(1.0 + z)
+    mass_sqrt_redshift = (
+        mass_sqrt_redshift - mass_sqrt_redshift.mean()
+    ) / mass_sqrt_redshift.std(ddof=0)
 
     # Ambient-field predictor (theory-0 ambient closure): the operative
     # embedded response scales as u_amb^{-2} with u_amb ∝ sqrt(rho_env * L).
@@ -1414,13 +1404,12 @@ def main():
     # that response to a faster local clock.
     log_ssfr_idx = OBSERVABLES.index('log_ssfr')
     log_ssfr_raw = obs_arrays_raw[log_ssfr_idx].copy()
-    log_ssfr_corrected = log_ssfr_raw + ALPHA_NUCLEAR * log_gamma_raw
-    ssfr_corrected_mean = float(np.mean(log_ssfr_corrected))
-    ssfr_corrected_std = float(np.std(log_ssfr_corrected, ddof=0))
-    if ssfr_corrected_std > 0:
-        log_ssfr_corrected = (log_ssfr_corrected - ssfr_corrected_mean) / ssfr_corrected_std
-    else:
-        log_ssfr_corrected = log_ssfr_corrected - ssfr_corrected_mean
+    log_ssfr_corrected = log_ssfr_raw + high_redshift_sps_exponent(z) * log_gamma_raw
+    # Use the observed-data location and scale for both hypotheses.
+    # The hypothesis adds a fixed offset to each datum with unit Jacobian.
+    log_ssfr_corrected = (
+        log_ssfr_corrected - obs_means[log_ssfr_idx]
+    ) / obs_stds[log_ssfr_idx]
     # Build corrected observable array: replace sSFR with corrected version
     obs_arrays_corrected = list(obs_arrays)
     obs_arrays_corrected[log_ssfr_idx] = log_ssfr_corrected
@@ -1440,7 +1429,7 @@ def main():
         'mass_z_residual_comparison_included': True,
         'tep_corrected_models_included': True,
         'mass_correction_self_consistent': True,
-        'alpha_nuclear': ALPHA_NUCLEAR,
+        'sps_mass_correction_exponents': np.unique(high_redshift_sps_exponent(z)).tolist(),
         'mass_corrected_mean_raw': mass_corrected_mean,
         'mass_corrected_std_raw': mass_corrected_std,
         'mass_kept_raw': True,
@@ -1455,7 +1444,7 @@ def main():
             'mass variable. Non-linear terms (burst, AGN sigmoid) retain '
             'raw mass for physical interpretability. TEP-corrected '
             'alternatives use M_true = M_obs - n*log10(Gamma_t) where '
-            f'n = {ALPHA_NUCLEAR}, and corrected sSFR = sSFR_obs + '
+            'n is the catalog population exponent, and corrected log sSFR = log sSFR_obs + '
             f'n*log10(Gamma_t), to test whether the TEP mass correction '
             'improves the fit of standard astrophysical models.'
         )
@@ -1560,7 +1549,7 @@ def main():
     # same interaction form, same param count as augmented TEP, no TEP physics.
     try:
         r = run_nested(
-            lambda p: _joint_mz_interaction_loglike(p, obs_arrays, mass_ortho_std, z_ortho_std),
+            lambda p: _joint_mz_interaction_loglike(p, obs_arrays, mass_std, z_std, mass_sqrt_redshift),
             lambda u: _joint_mz_interaction_prior(u, K),
             5*K, f"M*×sqrt(1+z) Interaction Joint ({5*K} params)")
         joint_models['Mz_Interaction'] = r
@@ -1600,7 +1589,7 @@ def main():
     # Covariance Augmented: 4K+1 params (mass + z + R_ML)
     try:
         r = run_nested(
-            lambda p: _joint_cov_augmented_loglike(p, obs_matrix, mass_ortho_std, z_ortho_std, log_gamma, cov_inv, cov_logdet),
+            lambda p: _joint_cov_augmented_loglike(p, obs_matrix, mass_std, z_std, log_gamma, cov_inv, cov_logdet),
             lambda u: _joint_cov_augmented_prior(u, K),
             4*K + 1, f"Cov-Augmented Joint ({4*K+1} params)")
         joint_models['Cov_Augmented'] = r
@@ -2004,7 +1993,7 @@ def main():
                 lambda p: _joint_quadratic_loglike(p, obs_arrays, mass_ortho_std, z_ortho_std),
                 lambda u: _joint_quadratic_prior(u, K), 7*K, "Quad Conv"),
             'Mz_Interaction': (
-                lambda p: _joint_mz_interaction_loglike(p, obs_arrays, mass_ortho_std, z_ortho_std),
+                lambda p: _joint_mz_interaction_loglike(p, obs_arrays, mass_std, z_std, mass_sqrt_redshift),
                 lambda u: _joint_mz_interaction_prior(u, K), 5*K, "Mz Conv"),
         }
         if hardest_name in hardest_specs:
@@ -2040,7 +2029,7 @@ def main():
 
     try:
         r_mz_wide = run_nested(
-            lambda p: _joint_mz_interaction_loglike(p, obs_arrays, mass_ortho_std, z_ortho_std),
+            lambda p: _joint_mz_interaction_loglike(p, obs_arrays, mass_std, z_std, mass_sqrt_redshift),
             lambda u: _joint_mz_interaction_wide_prior(u, K),
             5*K, f"Mz-Interaction Wide-Prior ({5*K} params)")
         prior_sensitivity['Mz_Interaction_Wide'] = r_mz_wide
@@ -2719,7 +2708,7 @@ def main():
             'methodology': (
                 f"Each astrophysical alternative was run with both observed mass "
                 f"(M_obs) and TEP-corrected mass (M_true = M_obs - "
-                f"{ALPHA_NUCLEAR}*log10(Gamma_t)).  Same parameter counts ensure "
+                f"n_SPS*log10(Gamma_t)).  Same parameter counts ensure "
                 f"the comparison isolates the effect of the TEP mass correction. "
                 f"Positive ln(BF) means the correction improves the fit, "
                 f"supporting TEP as a measurement correction framework."
@@ -2894,7 +2883,7 @@ def _build_correction_key_finding(summary, cbf):
 
     return (
         f"Applying the TEP mass correction (M_true = M_obs - "
-        f"{ALPHA_NUCLEAR}*log10(Gamma_t)) {verdict}.  "
+        f"n_SPS*log10(Gamma_t)) {verdict}.  "
         f"Per-model results: {per_model}."
     )
 

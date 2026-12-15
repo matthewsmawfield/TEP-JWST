@@ -1,7 +1,7 @@
-[13:26:50] INFO        STEP 103: z_phot error propagation through Gamma_t
-[13:26:50] INFO    Sample: COSMOS-Web N=50,143 z>4
-[13:26:50] INFO      Baseline rho(Gamma_t, dust): 0.4709
-[13:26:52] INFO      After z_phot perturbation: rho_mean=0.4601 ± 0.0012
-[13:26:52] INFO      Bias from z_phot errors: -0.0108 (-2.3% of baseline)
-[13:26:52] INFO    Results written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_103_zphot_error_propagation.json
-[13:26:52] INFO        Step 103 complete. rho bias = -0.0108
+[21:54:28] INFO        STEP 103: z_phot error propagation through Gamma_t
+[21:54:28] INFO    Sample: COSMOS-Web N=49,459 z>4
+[21:54:28] INFO      Baseline rho(Gamma_t, dust): 0.4793
+[21:54:29] INFO      After z_phot perturbation: rho_mean=0.4680 ± 0.0011
+[21:54:29] INFO      Bias from z_phot errors: -0.0113 (-2.4% of baseline)
+[21:54:29] INFO    Results written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-JWST/results/outputs/step_103_zphot_error_propagation.json
+[21:54:29] INFO        Step 103 complete. rho bias = -0.0113

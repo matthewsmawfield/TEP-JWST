@@ -89,6 +89,7 @@ set_step_logger(logger)  # Register as global step logger so print_status() rout
 # ml_inference_bias(response, n_SPS=0.7)
 #   - Bias in inferred mass: M*_obs / M*_true = R_ML^(n_SPS)
 
+from scripts.utils.tep_model import high_redshift_sps_exponent
 from scripts.utils.tep_model import (
     KAPPA_GAL, KAPPA_GAL_UNCERTAINTY, LOG_MH_REF, Z_REF,
     RESPONSE_KERNEL_N_REF,
@@ -116,7 +117,7 @@ def apply_tep_model(df):
     """
     df = df.copy()
     z = df['z_phot'].values
-    n_sps = np.where(z > 6, 0.5, np.where(z > 4, 0.9, 0.7))
+    n_sps = high_redshift_sps_exponent(z)
     df['n_sps'] = n_sps
     df['n_ml'] = n_sps  # legacy output alias
 

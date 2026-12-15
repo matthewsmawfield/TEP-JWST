@@ -1,152 +1,77 @@
 {
   "step": 119,
-  "description": "Blind Validation Protocol (Real Survey Data)",
+  "description": "Descriptive survey, redshift and RA splits with fixed response parameters.",
   "results": {
-    "time_split": [
-      {
-        "survey": "UNCOVER",
-        "train_n": 152,
-        "train_n_z8": 152,
-        "train_rho": 0.42323621675927253,
-        "train_p": 5.5586760647316855e-08,
-        "test_n": 102,
-        "test_n_z8": 102,
-        "test_rho": 0.7988815443508942,
-        "test_p": 8.293060269903167e-24,
-        "generalization": "success"
+    "UNCOVER": {
+      "all": {
+        "n": 254,
+        "rho": 0.6457648560030902,
+        "p": 2.2986036547901105e-31
       },
-      {
-        "survey": "CEERS",
-        "train_n": 49,
-        "train_n_z8": 49,
-        "train_rho": 0.7803061224489795,
-        "train_p": 3.8471393648353e-11,
-        "test_n": 33,
-        "test_n_z8": 33,
-        "test_rho": 0.536096256684492,
-        "test_p": 0.0013013601941493573,
-        "generalization": "success"
+      "lower_redshift_60_percent": {
+        "n": 152,
+        "rho": 0.42323621675927253,
+        "p": 5.5586760647316855e-08
       },
-      {
-        "survey": "COSMOS-Web",
-        "train_n": 1563,
-        "train_n_z8": 1563,
-        "train_rho": 0.6906559005006657,
-        "train_p": 5.656651822691186e-222,
-        "test_n": 1043,
-        "test_n_z8": 1043,
-        "test_rho": 0.5770248103506673,
-        "test_p": 1.2674785823791431e-93,
-        "generalization": "success"
+      "upper_redshift_40_percent": {
+        "n": 102,
+        "rho": 0.7988815443508942,
+        "p": 8.293060269903167e-24
+      },
+      "lower_ra": {
+        "n": 127,
+        "rho": 0.5632440476190476,
+        "p": 5.4506094513363345e-12
+      },
+      "upper_ra": {
+        "n": 127,
+        "rho": 0.6839145106861642,
+        "p": 7.88120800257529e-19
       }
-    ],
-    "field_split": [
-      {
-        "survey": "UNCOVER",
-        "east_n": 1078,
-        "east_n_z8": 177,
-        "east_rho": 0.5810949429545887,
-        "east_p": 2.2636104849713528e-17,
-        "west_n": 1079,
-        "west_n_z8": 77,
-        "west_rho": 0.7608444187391555,
-        "west_p": 9.833530657977771e-16,
-        "consistency": "consistent"
+    },
+    "CEERS": {
+      "all": {
+        "n": 211,
+        "rho": 0.5595494741733317,
+        "p": 8.805745586482731e-19
       },
-      {
-        "survey": "CEERS",
-        "east_n": 41,
-        "east_n_z8": 41,
-        "east_rho": 0.6334494773519165,
-        "east_p": 8.779191701640768e-06,
-        "west_n": 41,
-        "west_n_z8": 41,
-        "west_rho": 0.7331010452961673,
-        "west_p": 5.018657021417312e-08,
-        "consistency": "consistent"
+      "lower_redshift_60_percent": {
+        "n": 126,
+        "rho": 0.5203522898943479,
+        "p": 4.235904962602691e-10
       },
-      {
-        "survey": "COSMOS-Web",
-        "east_n": 1303,
-        "east_n_z8": 1303,
-        "east_rho": 0.6696896523385811,
-        "east_p": 2.5227373308267763e-170,
-        "west_n": 1303,
-        "west_n_z8": 1303,
-        "west_rho": 0.7204890006143108,
-        "west_p": 4.579626241661993e-209,
-        "consistency": "consistent"
+      "upper_redshift_40_percent": {
+        "n": 85,
+        "rho": 0.6334471219620385,
+        "p": 7.719531622032999e-11
+      },
+      "lower_ra": {
+        "n": 105,
+        "rho": 0.5620084531569204,
+        "p": 4.429527723390023e-10
+      },
+      "upper_ra": {
+        "n": 106,
+        "rho": 0.5577141773948632,
+        "p": 5.287338022867364e-10
       }
-    ],
-    "cross_survey": [
-      {
-        "train_survey": "UNCOVER",
-        "test_surveys": [
-          "CEERS",
-          "COSMOS-Web"
-        ],
-        "train_n_z8": 254,
-        "train_rho": 0.6457648560030902,
-        "train_p": 2.2986036547901105e-31,
-        "test_n_z8": 2688,
-        "test_rho": 0.6871046549151834,
-        "test_p": 1e-300,
-        "generalization": "success"
+    },
+    "COSMOS-Web": {
+      "all": {
+        "n": 2511,
+        "rho": 0.7395875399540592,
+        "p": 1e-300
       },
-      {
-        "train_survey": "CEERS",
-        "test_surveys": [
-          "UNCOVER",
-          "COSMOS-Web"
-        ],
-        "train_n_z8": 82,
-        "train_rho": 0.6557068381928799,
-        "train_p": 2.3016358510492747e-11,
-        "test_n_z8": 2860,
-        "test_rho": 0.6319035840173958,
-        "test_p": 1e-300,
-        "generalization": "success"
+      "lower_redshift_60_percent": {
+        "n": 1506,
+        "rho": 0.7355238873029406,
+        "p": 1.3577610153307025e-256
       },
-      {
-        "train_survey": "COSMOS-Web",
-        "test_surveys": [
-          "UNCOVER",
-          "CEERS"
-        ],
-        "train_n_z8": 2606,
-        "train_rho": 0.6966708680190827,
-        "train_p": 1e-300,
-        "test_n_z8": 336,
-        "test_rho": 0.5434458694235479,
-        "test_p": 3.272114123758704e-27,
-        "generalization": "success"
+      "upper_redshift_40_percent": {
+        "n": 1005,
+        "rho": 0.6223722825323188,
+        "p": 7.8426461209708805e-109
       }
-    ]
-  },
-  "summary": {
-    "time_split": {
-      "n_tests": 3,
-      "n_success": 3,
-      "success_rate": 1.0
-    },
-    "field_split": {
-      "n_tests": 3,
-      "n_consistent": 3,
-      "consistency_rate": 1.0
-    },
-    "cross_survey": {
-      "n_tests": 3,
-      "n_success": 3,
-      "success_rate": 1.0
-    },
-    "overall_validation": "STRONG",
-    "interpretation": "TEP signatures generalize: 9/9 validation tests passed. Time-split (3/3), field-split (3/3), cross-survey (3/3)."
-  },
-  "methodology": {
-    "data": "Real JWST survey data (UNCOVER DR4, CEERS, COSMOS-Web)",
-    "time_split": "Train on low-z (60%), test on high-z (40%)",
-    "field_split": "Split by RA median into two sky halves",
-    "cross_survey": "Train on one survey, test on remaining surveys",
-    "success_criterion": "p < 0.05 on held-out data"
+    }
   }
 }

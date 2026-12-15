@@ -142,6 +142,12 @@ def correct_stellar_mass(log_Mstar, response, n=ALPHA_NUCLEAR):
     return log_Mstar - np.log10(ml_inference_bias(response, n))
 
 
+def high_redshift_sps_exponent(z):
+    """Population exponent used by the high-redshift catalog correction."""
+    z = np.asarray(z, dtype=float)
+    return np.where(z > 6, 0.5, np.where(z > 4, 0.9, SPS_ML_EXPONENT_DEFAULT))
+
+
 def compute_ml_response_self_consistent(
     log_Mstar_obs, z, kappa=None, n_sps=SPS_ML_EXPONENT_DEFAULT,
     tol=1e-4, max_iter=200, damping=0.3
