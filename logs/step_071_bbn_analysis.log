@@ -1,26 +1,26 @@
-[13:25:36] INFO    ═══ STEP 071: BBN Compatibility Analysis
-[13:25:36] INFO        Validating that TEP scalar-tensor modifications preserve BBN yields within 1%.
-[13:25:36] INFO    
-[13:25:36] INFO    >>> 1. Computing expansion rate deviation during BBN...
-[13:25:36] INFO           Redshift range: z = 4.26e+07 to 4.26e+09
-[13:25:36] INFO           Max |ΔH/H|: 1.13e-16
-[13:25:36] INFO           Mean |ΔH/H|: 1.13e-19
-[13:25:36] INFO           RMS ΔH/H: 3.57e-18
-[13:25:36] INFO    >>> 2. Computing He-4 yield shift...
-[13:25:36] INFO           Y_p (standard): 0.2470
-[13:25:36] INFO           Y_p (TEP): 0.247000
-[13:25:36] INFO           Fractional shift: 0.0000%
-[13:25:36] INFO    >>> 3. Computing D/H shift...
-[13:25:36] INFO           D/H (standard): 2.50e-05
-[13:25:36] INFO           D/H (TEP): 2.50e-05
-[13:25:36] INFO           Fractional shift: -0.0000%
-[13:25:36] INFO    
-[13:25:36] INFO        Maximum yield shift: 0.0000%
-[13:25:36] INFO    ✓   Within 1% threshold: YES
-[13:25:36] INFO    
-[13:25:36] INFO        Physical mechanism:
-[13:25:36] INFO           During radiation domination, the trace of the stress-energy tensor
-[13:25:36] INFO           vanishes (T^μ_μ = 0 for relativistic matter). This freezes the scalar
-[13:25:36] INFO           field, preventing TEP modifications to the expansion rate during BBN.
-[13:25:36] INFO           The coupling only becomes active when matter dominates (z < 3400).
-[13:25:36] INFO    ✓   Results saved to: step_071_bbn_analysis.json
+[12:15:19] INFO    ═══ STEP 071: BBN Compatibility Analysis
+[12:15:19] INFO        Validating that TEP scalar-tensor modifications preserve BBN yields within 1%.
+[12:15:19] INFO    
+[12:15:19] INFO    >>> 1. Computing expansion rate deviation during BBN...
+[12:15:19] INFO           Redshift range: z = 4.26e+07 to 4.26e+09
+[12:15:19] INFO           Max |ΔH/H|: 1.13e-16
+[12:15:19] INFO           Mean |ΔH/H|: 1.13e-19
+[12:15:19] INFO           RMS ΔH/H: 3.57e-18
+[12:15:19] INFO    >>> 2. Computing He-4 yield shift...
+[12:15:19] INFO           Y_p (standard): 0.2470
+[12:15:19] INFO           Y_p (TEP): 0.247000
+[12:15:19] INFO           Fractional shift: 0.0000%
+[12:15:19] INFO    >>> 3. Computing D/H shift...
+[12:15:19] INFO           D/H (standard): 2.50e-05
+[12:15:19] INFO           D/H (TEP): 2.50e-05
+[12:15:19] INFO           Fractional shift: -0.0000%
+[12:15:19] INFO    
+[12:15:19] INFO        Maximum yield shift: 0.0000%
+[12:15:19] INFO    ✓   Within 1% threshold: YES
+[12:15:19] INFO    
+[12:15:19] INFO        Physical mechanism:
+[12:15:19] INFO           During radiation domination, the trace of the stress-energy tensor
+[12:15:19] INFO           vanishes (T^μ_μ = 0 for relativistic matter). This freezes the scalar
+[12:15:19] INFO           field, preventing TEP modifications to the expansion rate during BBN.
+[12:15:19] INFO           The coupling only becomes active when matter dominates (z < 3400).
+[12:15:19] INFO    ✓   Results saved to: step_071_bbn_analysis.json

@@ -1,4 +1,5 @@
-v0.10 (Kos) — 15 December 2026 — Expanded SUSPENSE stellar-kinematic test and high-redshift spectroscopic gold-sample synthesis
+v0.11 (Kos) — 27 December 2026 — Strict radius-completeness kinematic audit and cross-corpus alignment
 
-- Expanded the high-redshift stellar-kinematic evaluation using SUSPENSE and the Danhaive et al. (2025) gold sub-sample alongside KMOS3D and LEGA-C anchors, recovering a partial rank correlation rho = +0.556 between predicted chronometric depth and inferred stellar age
-- Hardened quasi-stellar-object contamination exclusions in COSMOS-Web and UNCOVER DR4 and synchronized companion citation versions
+- Enforced strict measured-radius completeness in the high-redshift kinematic screening analysis (N = 46 of 63 dispersions, excluding 17 galaxies lacking measured effective radii rather than imputing a 1.5 kpc fallback, and withholding KMOS3D).
+- Explicitly classified the LEGA-C virial-radius closure as a dynamical-mass leakage diagnostic and quarantined the legacy FLRW perturbation check with canonical reduced Planck mass normalization.
+- Synchronized Paper 11's Hubble-rate estimator hierarchy and blinded 2026 TRGB concordance, and standardized equation boxing and formatting.

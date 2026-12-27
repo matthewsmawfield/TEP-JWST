@@ -81,15 +81,22 @@
       "scatter_change_fraction": -0.002256696365599886,
       "mean_tep_correction_dex": 0.10154098450179791,
       "two_branch_screened_depth_closure": {
-        "slope": 2.58741409169422,
-        "intercept": 4.426368393905654,
-        "r2": 0.6923393385316865,
-        "std_residual_dex": 0.5301459913975282,
-        "partial_rho_resid_z_given_sigma": 0.33277536436988076,
-        "p_resid_z": 0.008223986588321661,
+        "n": 46,
+        "n_excluded_missing_re": 17,
+        "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback",
+        "observed_r2": 0.6924495603155503,
+        "observed_std_residual_dex": 0.4476855684009017,
+        "observed_partial_rho_resid_z_given_sigma": 0.3106585861257885,
+        "observed_p_resid_z": 0.03779989327924171,
+        "slope": 2.2589285441815194,
+        "intercept": 5.219425525764074,
+        "r2": 0.6316884111966743,
+        "std_residual_dex": 0.43828354510944917,
+        "partial_rho_resid_z_given_sigma": 0.24815293295563884,
+        "p_resid_z": 0.10025070623015986,
         "z_trend_improved": true,
         "scatter_improved": true,
-        "scatter_change_fraction": 0.015515236466843496
+        "scatter_change_fraction": 0.021001399095878392
       }
     },
     "T1a_absorption_only": {
@@ -130,6 +137,13 @@
       "scatter_change_fraction": -0.2316176392632301,
       "mean_tep_correction_dex": 0.4054096596245318,
       "two_branch_screened_depth_closure": {
+        "n": 22,
+        "n_excluded_missing_re": 0,
+        "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback",
+        "observed_r2": 0.5992181653418641,
+        "observed_std_residual_dex": 0.24950260689787174,
+        "observed_partial_rho_resid_z_given_sigma": -0.11537384904130131,
+        "observed_p_resid_z": 0.6184816758380983,
         "slope": 1.9414233452371792,
         "intercept": 6.132800408094927,
         "r2": 0.5393714021026814,
@@ -179,15 +193,22 @@
       "scatter_change_fraction": -0.010838489120912342,
       "mean_tep_correction_dex": -0.06151049971040077,
       "two_branch_screened_depth_closure": {
-        "slope": 1.6586886502932243,
-        "intercept": 6.075966092669578,
-        "r2": 0.2638755618524994,
-        "std_residual_dex": 0.5868360460551665,
-        "partial_rho_resid_z_given_sigma": 0.252656629192499,
-        "p_resid_z": 0.11573946374254952,
+        "n": 24,
+        "n_excluded_missing_re": 17,
+        "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback",
+        "observed_r2": 0.124739897942726,
+        "observed_std_residual_dex": 0.4425754883601278,
+        "observed_partial_rho_resid_z_given_sigma": -0.06894145439618601,
+        "observed_p_resid_z": 0.7546107973475993,
+        "slope": 0.5576244482757181,
+        "intercept": 8.450995388958864,
+        "r2": 0.050555927454366434,
+        "std_residual_dex": 0.43629060649523316,
+        "partial_rho_resid_z_given_sigma": -0.09550573030479637,
+        "p_resid_z": 0.6646661293523802,
         "z_trend_improved": false,
         "scatter_improved": true,
-        "scatter_change_fraction": 0.0038434736744215048
+        "scatter_change_fraction": 0.014200700287722579
       }
     },
     "T2_fundamental_plane": {
@@ -257,20 +278,23 @@
             }
           },
           "two_branch_screened_fixed_correction_test": {
-            "amplitude": 1.524898871933257,
+            "amplitude": 0.9003002256767796,
             "amplitude_95_ci": [
-              -0.701145563193887,
-              3.750943307060401
+              -1.257710810847375,
+              3.058311262200934
             ],
-            "effective_kappa_gal_mag": 1463902.9170559268,
+            "effective_kappa_gal_mag": 864288.2166497085,
             "effective_kappa_gal_mag_95_ci": [
-              -673099.7406661315,
-              3600905.574777985
+              -1207402.37841348,
+              2935978.811712897
             ],
             "leave_one_object_out_rmse_dex": {
-              "baseline": 0.5297633667923463,
-              "fixed_tep": 0.5222562733652018
-            }
+              "baseline": 0.4443728047597896,
+              "fixed_tep": 0.4405729641651547
+            },
+            "n": 46,
+            "n_excluded_missing_re": 17,
+            "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback"
           }
         },
         "absorption": {
@@ -311,7 +335,10 @@
             "leave_one_object_out_rmse_dex": {
               "baseline": 0.304902435880607,
               "fixed_tep": 0.27129140612789154
-            }
+            },
+            "n": 22,
+            "n_excluded_missing_re": 0,
+            "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback"
           }
         },
         "emission": {
@@ -339,20 +366,23 @@
             }
           },
           "two_branch_screened_fixed_correction_test": {
-            "amplitude": 5.467003974522912,
+            "amplitude": 5.526008045394172,
             "amplitude_95_ci": [
-              -1.2248289483933625,
-              12.158836897439187
+              -2.7855598796731043,
+              13.837575970461447
             ],
-            "effective_kappa_gal_mag": 5248323.815541996,
+            "effective_kappa_gal_mag": 5304967.723578406,
             "effective_kappa_gal_mag_95_ci": [
-              -1175835.790457628,
-              11672483.42154162
+              -2674137.48448618,
+              13284072.931642989
             ],
             "leave_one_object_out_rmse_dex": {
-              "baseline": 0.6032663599451142,
-              "fixed_tep": 0.5957542949855801
-            }
+              "baseline": 0.49230692306671453,
+              "fixed_tep": 0.4854198654972767
+            },
+            "n": 24,
+            "n_excluded_missing_re": 17,
+            "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback"
           }
         }
       },
@@ -2603,54 +2633,63 @@
         "note": "Pooled LEGA-C+high-z residual-z partial; cross-catalog mass-system offsets are a caveat, the within-stratum trends are primary."
       },
       "two_branch_screened_closure": {
+        "status": "diagnostic_only_mdyn_leakage_via_virial_re",
+        "mdyn_leakage_contaminated": true,
+        "photometric_re_archived_locally": false,
         "n_with_virial_re": 2521,
+        "n_golden_with_virial_re": 286,
+        "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback",
+        "leakage_mechanism": "Independent HST/ACS F814W photometric Sersic R_e is not archived in data/interim/legac_dr3_lowz_anchor_sample.json; re_kpc is inverted from virial mass via R_e = G M_dyn / (5 sigma_vir^2). Because y_tb(q) is strictly decreasing in q = sigma^2 / (R_e g_t), Psi_TEP(R_e) is strictly increasing in M_dyn at fixed sigma, placing a monotonic function of M_dyn on the RHS of the log M_* regression. The resulting +1.60 to +2.21 amplitudes reflect circular M_dyn variance reduction and overshoot the canonical 1.0 benchmark by 6.1-10.0 sigma rather than strengthening benchmark recovery.",
         "linear_baseline_all": {
-          "amplitude": 1.1337842355011474,
+          "amplitude": 1.597280206400846,
           "amplitude_95_ci": [
-            1.0182760763099,
-            1.2492923946923948
+            1.4763404251698267,
+            1.7182199876318653
           ],
-          "effective_kappa_gal_mag": 1088432.8660811016,
+          "effective_kappa_gal_mag": 1533388.9981448122,
           "effective_kappa_gal_mag_95_ci": [
-            977545.0332575039,
-            1199320.698904699
+            1417286.8081630336,
+            1649491.1881265908
           ],
           "leave_one_object_out_rmse_dex": {
-            "baseline": 0.2903157156733974,
-            "fixed_tep": 0.2734162931964646
-          }
+            "baseline": 0.2811260101042877,
+            "fixed_tep": 0.2544242312013006
+          },
+          "overshoot_vs_canonical_1_sigma": 9.679769490482576
         },
         "linear_baseline_golden": {
-          "amplitude": 1.5009383724276817,
+          "amplitude": 2.21291292339531,
           "amplitude_95_ci": [
-            1.1431405029251689,
-            1.8587362419301945
+            1.850708709434127,
+            2.5751171373564934
           ],
-          "effective_kappa_gal_mag": 1440900.8375305745,
+          "effective_kappa_gal_mag": 2124396.4064594978,
           "effective_kappa_gal_mag_95_ci": [
-            1097414.8828081621,
-            1784386.7922529867
+            1776680.361056762,
+            2472112.4518622337
           ],
           "leave_one_object_out_rmse_dex": {
-            "baseline": 0.26382508618528555,
-            "fixed_tep": 0.24236859704900157
-          }
+            "baseline": 0.25727075014181416,
+            "fixed_tep": 0.22480214173703245
+          },
+          "overshoot_vs_canonical_1_sigma": 6.563450225649722
         },
         "quadratic_baseline_golden": {
-          "amplitude": 1.415785075814389,
+          "amplitude": 2.158511945326844,
           "amplitude_95_ci": [
-            1.0555299320230074,
-            1.7760402196057707
+            1.7874089843221717,
+            2.529614906331517
           ],
-          "effective_kappa_gal_mag": 1359153.6727818134,
+          "effective_kappa_gal_mag": 2072171.4675137703,
           "effective_kappa_gal_mag_95_ci": [
-            1013308.7347420871,
-            1704998.61082154
+            1715912.6249492848,
+            2428430.3100782563
           ],
           "leave_one_object_out_rmse_dex": {
-            "baseline": 0.2590925807362928,
-            "fixed_tep": 0.23977755126754677
-          }
+            "baseline": 0.25344839477649245,
+            "fixed_tep": 0.22312005403252153
+          },
+          "overshoot_vs_canonical_1_sigma": 6.118742374604831
         },
         "quadratic_baseline_re_complete": {
           "amplitude": 1.608375053395793,
@@ -2666,7 +2705,8 @@
           "leave_one_object_out_rmse_dex": {
             "baseline": 0.28035676205165105,
             "fixed_tep": 0.25448326076397204
-          }
+          },
+          "overshoot_vs_canonical_1_sigma": 9.648820854681782
         }
       }
     },
@@ -3109,38 +3149,10 @@
         }
       },
       "two_branch_screened_closure": {
-        "linear_baseline_all": {
-          "amplitude": 1.4793929674691657,
-          "amplitude_95_ci": [
-            0.3137611526080635,
-            2.645024782330268
-          ],
-          "effective_kappa_gal_mag": 1420217.248770399,
-          "effective_kappa_gal_mag_95_ci": [
-            301210.7065037409,
-            2539223.791037057
-          ],
-          "leave_one_object_out_rmse_dex": {
-            "baseline": 0.4490964323013869,
-            "fixed_tep": 0.4466816186147721
-          }
-        },
-        "linear_baseline_clean": {
-          "amplitude": 3.1996524443083336,
-          "amplitude_95_ci": [
-            0.8767117762345293,
-            5.522593112382138
-          ],
-          "effective_kappa_gal_mag": 3071666.3465360003,
-          "effective_kappa_gal_mag_95_ci": [
-            841643.3051851481,
-            5301689.387886852
-          ],
-          "leave_one_object_out_rmse_dex": {
-            "baseline": 0.4382538016743316,
-            "fixed_tep": 0.43575067077714635
-          }
-        }
+        "status": "not_applicable_no_measured_re_kpc",
+        "n_with_measured_re": 0,
+        "n_total": 560,
+        "note": "Archived KMOS3D table lacks structural effective radii re_kpc; two-branch R_e screening is withheld rather than imputing a constant 1.5 kpc fallback."
       }
     }
   },

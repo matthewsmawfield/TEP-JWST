@@ -4,8 +4,8 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.10 (Kos)  
-**First published:** 13 March 2026 · **Last updated:** 15 December 2026
+**Version:** v0.11 (Kos)  
+**First published:** 13 March 2026 · **Last updated:** 27 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827)  
 **Website:** [https://mlsmawfield.com/tep/jwst/](https://mlsmawfield.com/tep/jwst/)  
@@ -83,7 +83,7 @@ TEP-JWST/
 ├── site/
 │   ├── components/          # Source of truth for manuscript text
 │   └── dist/                # Built site artifacts
-├── E12-TEP-JWST-v0.10-Kos.md    # Generated manuscript markdown
+├── E12-TEP-JWST-v0.11-Kos.md    # Generated manuscript markdown
 └── README.md
 ```
 
@@ -124,7 +124,7 @@ See `data/DATA_PROVENANCE.md` for acquisition details and provenance notes.
   journal={Zenodo},
   year={2026},
   doi={10.5281/zenodo.19000827},
-  note={Preprint v0.10 (Kos)}
+  note={Preprint v0.11 (Kos)}
 }
 ```
 

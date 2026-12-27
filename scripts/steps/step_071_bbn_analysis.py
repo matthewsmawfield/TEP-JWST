@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
 # Estimated runtime from last full canonical run (2026-03-09 15:52 UTC; full pipeline 32m18s): 0.4s.
 """
-Step 89: Big Bang Nucleosynthesis (BBN) Compatibility Analysis
+Step 71 (legacy numbering 89): Historical FLRW BBN Compatibility Check
 
-This script validates that the TEP scalar-tensor modification preserves
-standard BBN yields within 1% by analyzing the modified expansion history
-during the radiation-dominated era.
-
-Key Physics:
-- During radiation domination, the scalar field is frozen (φ ≈ const)
-- The TEP coupling only becomes active when matter dominates
-- BBN occurs at T ~ 0.1-1 MeV (z ~ 10^8-10^9), deep in radiation era
-- The expansion rate H(z) determines freeze-out and nuclear reaction rates
+QUARANTINE NOTICE (Appendix A.1.7 / Rule 6):
+This script is retained strictly as a historical compatibility check testing
+whether a conformal scalar perturbation would remain invisible (< 1% shift)
+inside a conventional radiation-dominated FLRW history. It is NOT the
+canonical TEP early-universe cosmology (TEP rejects metric expansion and
+the hot Big Bang singularity; the physical early-universe construction is
+developed in TEP-TH and TEP-BBN). The JWST inference in Paper 12 does not
+depend on primordial BBN.
 
 Output:
 - results/outputs/step_071_bbn_analysis.json
-- Validates the "1% preservation" claim in the manuscript
 """
 
 import json
@@ -42,11 +40,13 @@ from scripts.utils.p_value_utils import safe_json_default  # JSON serialiser for
 # CONSTANTS & PARAMETERS
 # =============================================================================
 
-# Physical constants
-G_N = 6.674e-11  # m^3 kg^-1 s^-2
-c = 2.998e8  # m/s
-M_Pl = 1.221e19  # GeV (reduced Planck mass)
-k_B = 8.617e-5  # eV/K
+from core import constants as tep_const
+
+# Physical constants (canonical reduced Planck mass from core.constants)
+G_N = tep_const.G_NEWTON          # m^3 kg^-1 s^-2
+c = tep_const.C_LIGHT             # m/s
+M_Pl = tep_const.M_PL_REDUCED_GEV # GeV (reduced Planck mass = 2.435e18 GeV)
+k_B = 8.617e-5                    # eV/K
 
 # Cosmological parameters (Planck 2018)
 H0 = 67.4  # km/s/Mpc

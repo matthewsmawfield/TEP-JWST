@@ -14,7 +14,7 @@ abstract: >-
   JWST-SUSPENSE provides a kinematic comparison that avoids constructing the predictor from photometric stellar mass. Across 15 galaxies, the dynamical response correlates with stellar age after controlling for stellar mass and redshift (ρ=+0.556, approximate p=0.049), with raw dynamical mass giving ρ=+0.624 under the same controls. In the expanded kinematic catalog (N=85, of which 63 have measured dispersions and 22 are upper limits kept separate), the direct endpoint response and raw dispersion each correlate with stellar mass at fixed redshift at ρ=+0.667 (p=3.2×10⁻⁹). The fitted mass correction is 0.84 times the fixed TEP prediction (95% CI [-0.21,1.88]). Fixing the coefficient gives a kinematic normalization of κ_gal=(0.81 [-0.20,1.81])×10⁶ mag. The non-additive σ²timessqrt(1+z) cross term is +1.5±1.3 (canonical +1).
   At lower redshift the predicted response is only ∼0.09 dex. In 2,864 LEGA-C galaxies at z≈0.8, the highest-quality BaStA golden subset recovers the benchmark amplitude under the prespecified baseline (+1.06, 95% CI [+0.43,1.69], N=323; precision-weighted +1.19, [+0.54,1.83]) and the predicted-sign above-pivot redshift trend persists under completeness cuts (+0.10, p=0.010). The apparent missing below-pivot branch (+0.48→+0.05) and negative cross term (-13.7±1.3→-1.6±1.4) attenuate under flux-selection controls. The σ-structured amplitude is ∼98% collinear with intrinsic mass–dispersion curvature (-0.62, [-2.52,1.29] under a quadratic baseline), sensitive to the depth-map prescription, and unresolved in KMOS3D once instrumental-floor cuts are applied (-0.37 at σ>50 km/s). The photometric association thus persists across surveys, but the kinematic data do not yet separate the predicted response from curvature in the mass–dispersion relation.
 license: CC-BY-4.0
-version: "v0.10 (Kos)"
+version: "v0.11 (Kos)"
 date-released: 2026-03-13
 date-published: 2026-08-21
 keywords:
@@ -52,4 +52,4 @@ preferred-citation:
     value: 10.5281/zenodo.19000827
     description: Pre-print DOI
   url: https://doi.org/10.5281/zenodo.19000827
-  notes: Preprint v0.10 (Kos)
+  notes: Preprint v0.11 (Kos)

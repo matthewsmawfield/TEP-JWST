@@ -364,6 +364,9 @@ def _solve_y_two_branch(q_arr):
 def _compute_ml_response_two_branch_screened(df):
     """Action-derived two-branch screened TEP scalar depth Psi_TEP = (y_tb(g_N/g_t)/y_ref) * (sigma/c)^2.
 
+    Enforces strict measured-radius completeness (re_kpc finite and > 0); rows lacking
+    re_kpc receive NaN rather than an imputed constant 1.5 kpc fallback.
+
     Why unscreened Psi = sigma^2/c^2 over-predicts compact quiescent cores:
     For massive absorption systems (sigma = 180-387 km/s inside R_e = 0.22-2.4 kpc),
     the internal acceleration g_N = sigma^2 / R_e = (3-26) * g_t >> g_t sits deep inside
@@ -372,14 +375,20 @@ def _compute_ml_response_two_branch_screened(df):
     """
     sigma = df["sigma_kms"].to_numpy(dtype=float)
     z = df["z"].to_numpy(dtype=float)
-    re_col = df["re_kpc"].to_numpy(dtype=float) if "re_kpc" in df.columns else np.full(len(df), 1.5)
-    re_kpc = np.where(np.isfinite(re_col) & (re_col > 0), re_col, 1.5)
-    q_val = ((np.maximum(sigma, 1.0) * 1e3) ** 2) / (re_kpc * KPC_M_SI) / G_T_SI
+    out = np.full(len(df), np.nan, dtype=float)
+    if "re_kpc" not in df.columns:
+        return out
+    re_col = df["re_kpc"].to_numpy(dtype=float)
+    valid = np.isfinite(re_col) & (re_col > 0) & np.isfinite(sigma) & (sigma > 0) & np.isfinite(z)
+    if not np.any(valid):
+        return out
+    q_val = ((np.maximum(sigma[valid], 1.0) * 1e3) ** 2) / (re_col[valid] * KPC_M_SI) / G_T_SI
     y_val = _solve_y_two_branch(q_val)
     q_ref = ((SIGMA_REF_DEPTH * 1e3) ** 2) / (1.5 * KPC_M_SI) / G_T_SI
     y_ref = float(_solve_y_two_branch(q_ref))
-    psi_screened = (y_val / y_ref) * _sigma_to_psi_direct(sigma)
-    return np.clip(compute_ml_response_from_depth(psi_screened, z), 0.01, 100.0)
+    psi_screened = (y_val / y_ref) * _sigma_to_psi_direct(sigma[valid])
+    out[valid] = np.clip(compute_ml_response_from_depth(psi_screened, z[valid]), 0.01, 100.0)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -475,22 +484,38 @@ def _test_mstar_sigma_evolution(df):
     tb_closure = None
     if "ml_response_two_branch_screened" in df.columns:
         gamma_tb = df["ml_response_two_branch_screened"].to_numpy(dtype=float)
-        tep_corr_tb = _sps_exponent(z) * np.log10(gamma_tb)
-        log_mstar_tb = log_mstar - tep_corr_tb
-        sl_tb, ic_tb, r2_tb, resid_tb = _ols_fit(log_sigma, log_mstar_tb)
-        rho_tb, p_tb, _ = partial_rank_correlation(z, resid_tb, log_sigma)
-        std_tb = float(np.nanstd(resid_tb, ddof=1))
-        tb_closure = {
-            "slope": sl_tb,
-            "intercept": ic_tb,
-            "r2": r2_tb,
-            "std_residual_dex": std_tb,
-            "partial_rho_resid_z_given_sigma": float(rho_tb),
-            "p_resid_z": float(p_tb),
-            "z_trend_improved": bool(abs(rho_tb) < abs(rho_resid_z_obs)),
-            "scatter_improved": bool(std_tb < std_resid_obs),
-            "scatter_change_fraction": float(1.0 - std_tb / std_resid_obs) if std_resid_obs > 0 else 0.0,
-        }
+        tb_ok = np.isfinite(gamma_tb) & (gamma_tb > 0)
+        if int(tb_ok.sum()) >= 6:
+            z_tb = z[tb_ok]
+            ls_tb = log_sigma[tb_ok]
+            lm_tb = log_mstar[tb_ok]
+            _, _, r2_obs_tb, resid_obs_tb = _ols_fit(ls_tb, lm_tb)
+            rho_obs_tb, p_obs_tb, _ = partial_rank_correlation(z_tb, resid_obs_tb, ls_tb)
+            std_obs_tb = float(np.nanstd(resid_obs_tb, ddof=1))
+
+            tep_corr_tb = _sps_exponent(z_tb) * np.log10(gamma_tb[tb_ok])
+            log_mstar_tb = lm_tb - tep_corr_tb
+            sl_tb, ic_tb, r2_tb, resid_tb = _ols_fit(ls_tb, log_mstar_tb)
+            rho_tb, p_tb, _ = partial_rank_correlation(z_tb, resid_tb, ls_tb)
+            std_tb = float(np.nanstd(resid_tb, ddof=1))
+            tb_closure = {
+                "n": int(tb_ok.sum()),
+                "n_excluded_missing_re": int((~tb_ok).sum()),
+                "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback",
+                "observed_r2": r2_obs_tb,
+                "observed_std_residual_dex": std_obs_tb,
+                "observed_partial_rho_resid_z_given_sigma": float(rho_obs_tb),
+                "observed_p_resid_z": float(p_obs_tb),
+                "slope": sl_tb,
+                "intercept": ic_tb,
+                "r2": r2_tb,
+                "std_residual_dex": std_tb,
+                "partial_rho_resid_z_given_sigma": float(rho_tb),
+                "p_resid_z": float(p_tb),
+                "z_trend_improved": bool(abs(rho_tb) < abs(rho_obs_tb)),
+                "scatter_improved": bool(std_tb < std_obs_tb),
+                "scatter_change_fraction": float(1.0 - std_tb / std_obs_tb) if std_obs_tb > 0 else 0.0,
+            }
 
     out_t1 = {
         "n": int(len(df)),
@@ -628,9 +653,15 @@ def _test_gamma_sigma_only_prediction(df):
             "fixed_correction_test": _test_fixed_correction(controls[mask], y[mask], correction[mask]),
         }
         if correction_tb is not None:
-            comparisons[name]["two_branch_screened_fixed_correction_test"] = _test_fixed_correction(
-                controls[mask], y[mask], correction_tb[mask]
-            )
+            tb_mask = mask & np.isfinite(correction_tb)
+            if int(tb_mask.sum()) >= 6:
+                tb_fit = _test_fixed_correction(
+                    controls[tb_mask], y[tb_mask], correction_tb[tb_mask]
+                )
+                tb_fit["n"] = int(tb_mask.sum())
+                tb_fit["n_excluded_missing_re"] = int((mask & ~tb_mask).sum())
+                tb_fit["imputation_policy"] = "strict_re_complete_only_no_1p5kpc_fallback"
+                comparisons[name]["two_branch_screened_fixed_correction_test"] = tb_fit
 
     # Quality strata parallel to the LEGA-C anchor lesson: the response is a
     # mass-inference bias most visible where the kinematic measurement is
@@ -2009,43 +2040,68 @@ def run():
         legac["ml_response_direct_depth"] = _compute_ml_response_direct_depth(legac)
         legac["ml_response_two_branch_screened"] = _compute_ml_response_two_branch_screened(legac)
         t7 = _test_lowz_anchor(legac, combined)
-        # Symmetric two-branch R_e-screened evaluation on LEGA-C
+        # Diagnostic two-branch R_e-screened evaluation on LEGA-C (virial R_e only;
+        # independent photometric Sersic R_e is not archived in the local catalog).
         _z_l = legac["z"].to_numpy(dtype=float)
         _ls_l = np.log10(legac["sigma_kms"].to_numpy(dtype=float))
         _lm_l = legac["log_Mstar_obs"].to_numpy(dtype=float)
         _gold_l = legac["flag_golden"].eq(1).to_numpy() if "flag_golden" in legac else np.zeros(len(legac), dtype=bool)
         _re_ok = legac["re_kpc"].notna().to_numpy() if "re_kpc" in legac else np.ones(len(legac), dtype=bool)
         _corr_tb_l = _sps_exponent(_z_l) * np.log10(legac["ml_response_two_branch_screened"].to_numpy(dtype=float))
+        _gold_re = _gold_l & _re_ok
+
+        def _with_overshoot(res_dict):
+            if not isinstance(res_dict, dict) or res_dict.get("amplitude") is None:
+                return res_dict
+            ci = res_dict.get("amplitude_95_ci")
+            if ci and len(ci) == 2 and ci[1] > ci[0]:
+                # Exact t-based half-width is close to 1.96*se for N>=286
+                se_approx = (ci[1] - ci[0]) / (2.0 * 1.96)
+                res_dict["overshoot_vs_canonical_1_sigma"] = float((res_dict["amplitude"] - 1.0) / se_approx)
+            return res_dict
+
         t7["two_branch_screened_closure"] = {
+            "status": "diagnostic_only_mdyn_leakage_via_virial_re",
+            "mdyn_leakage_contaminated": True,
+            "photometric_re_archived_locally": False,
             "n_with_virial_re": int(_re_ok.sum()),
-            "linear_baseline_all": _test_fixed_correction(np.column_stack([_ls_l, _z_l]), _lm_l, _corr_tb_l),
-            "linear_baseline_golden": _test_fixed_correction(
-                np.column_stack([_ls_l[_gold_l], _z_l[_gold_l]]), _lm_l[_gold_l], _corr_tb_l[_gold_l]
-            ) if int(_gold_l.sum()) >= 30 else None,
-            "quadratic_baseline_golden": _test_fixed_correction(
-                np.column_stack([_ls_l[_gold_l], _ls_l[_gold_l] ** 2, _z_l[_gold_l]]), _lm_l[_gold_l], _corr_tb_l[_gold_l]
-            ) if int(_gold_l.sum()) >= 30 else None,
-            "quadratic_baseline_re_complete": _test_fixed_correction(
+            "n_golden_with_virial_re": int(_gold_re.sum()),
+            "imputation_policy": "strict_re_complete_only_no_1p5kpc_fallback",
+            "leakage_mechanism": (
+                "Independent HST/ACS F814W photometric Sersic R_e is not archived in "
+                "data/interim/legac_dr3_lowz_anchor_sample.json; re_kpc is inverted from "
+                "virial mass via R_e = G M_dyn / (5 sigma_vir^2). Because y_tb(q) is "
+                "strictly decreasing in q = sigma^2 / (R_e g_t), Psi_TEP(R_e) is strictly "
+                "increasing in M_dyn at fixed sigma, placing a monotonic function of M_dyn "
+                "on the RHS of the log M_* regression. The resulting +1.60 to +2.21 "
+                "amplitudes reflect circular M_dyn variance reduction and overshoot the "
+                "canonical 1.0 benchmark by 6.1-10.0 sigma rather than strengthening "
+                "benchmark recovery."
+            ),
+            "linear_baseline_all": _with_overshoot(_test_fixed_correction(
+                np.column_stack([_ls_l[_re_ok], _z_l[_re_ok]]), _lm_l[_re_ok], _corr_tb_l[_re_ok]
+            )) if int(_re_ok.sum()) >= 30 else None,
+            "linear_baseline_golden": _with_overshoot(_test_fixed_correction(
+                np.column_stack([_ls_l[_gold_re], _z_l[_gold_re]]), _lm_l[_gold_re], _corr_tb_l[_gold_re]
+            )) if int(_gold_re.sum()) >= 30 else None,
+            "quadratic_baseline_golden": _with_overshoot(_test_fixed_correction(
+                np.column_stack([_ls_l[_gold_re], _ls_l[_gold_re] ** 2, _z_l[_gold_re]]), _lm_l[_gold_re], _corr_tb_l[_gold_re]
+            )) if int(_gold_re.sum()) >= 30 else None,
+            "quadratic_baseline_re_complete": _with_overshoot(_test_fixed_correction(
                 np.column_stack([_ls_l[_re_ok], _ls_l[_re_ok] ** 2, _z_l[_re_ok]]), _lm_l[_re_ok], _corr_tb_l[_re_ok]
-            ) if int(_re_ok.sum()) >= 30 else None,
+            )) if int(_re_ok.sum()) >= 30 else None,
         }
 
     kmos = _load_kmos3d()
     t8 = None
     if kmos is not None and len(kmos) >= 50:
         kmos["ml_response_direct_depth"] = _compute_ml_response_direct_depth(kmos)
-        kmos["ml_response_two_branch_screened"] = _compute_ml_response_two_branch_screened(kmos)
         t8 = _test_midz_anchor(kmos)
-        _z_k = kmos["z"].to_numpy(dtype=float)
-        _ls_k = np.log10(kmos["sigma_kms"].to_numpy(dtype=float))
-        _lm_k = kmos["log_Mstar_obs"].to_numpy(dtype=float)
-        _cl_k = kmos["quality_flag"].eq(0).to_numpy() if "quality_flag" in kmos else np.ones(len(kmos), dtype=bool)
-        _corr_tb_k = _sps_exponent(_z_k) * np.log10(kmos["ml_response_two_branch_screened"].to_numpy(dtype=float))
         t8["two_branch_screened_closure"] = {
-            "linear_baseline_all": _test_fixed_correction(np.column_stack([_ls_k, _z_k]), _lm_k, _corr_tb_k),
-            "linear_baseline_clean": _test_fixed_correction(
-                np.column_stack([_ls_k[_cl_k], _z_k[_cl_k]]), _lm_k[_cl_k], _corr_tb_k[_cl_k]
-            ) if int(_cl_k.sum()) >= 30 else None,
+            "status": "not_applicable_no_measured_re_kpc",
+            "n_with_measured_re": 0,
+            "n_total": int(len(kmos)),
+            "note": "Archived KMOS3D table lacks structural effective radii re_kpc; two-branch R_e screening is withheld rather than imputing a constant 1.5 kpc fallback.",
         }
 
     # Stratify by sigma_type (absorption vs emission) to diagnose

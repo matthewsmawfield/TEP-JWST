@@ -1,1329 +1,1320 @@
 <div class="appendix">
-  <h2>Appendix A: Theoretical Foundation</h2>
+ <h2>Appendix A: Theoretical Foundation</h2>
 
-  <h3>A.1 The TEP Action and Field Equations</h3>
-  <p>
-    The Temporal Equivalence Principle is formulated as a scalar-tensor
-    theory with a two-metric structure. The complete Lagrangian density in
-    the Einstein frame is:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_lagrangian}
-    \mathcal{L} = \frac{M_{\rm Pl}^2}{2} R - \frac{1}{2} K(\phi)
-    (\partial\phi)^2 - V(\phi) + \mathcal{L}_{\rm matter}[\psi,
-    \tilde{g}_{\mu\nu}]
-    \end{equation}
-  </div>
-  <p>
-    The theory assumes a disformal coupling where non-gravitational matter couples to a causal matter metric $\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu} + B(\phi)\nabla_\mu\phi\nabla_\nu\phi$, where the conformal sector is dominant for clock observables. The JWST response normalization
-    $K_{\rm gal}$ is informed by the prespecified canonical magnitude-sector response benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11 (where empirical Cepheid analyses recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531)\times 10^6$ and $\kappa_{\rm Cep}^{44} = (0.885 \pm 0.391)\times 10^6$ mag). It is a transferred galaxy-sector effective normalization,
-    not the empirical Cepheid coefficient itself and not a microscopic scalar coupling.
-    $K_{\rm gal}$ is not identified with bare couplings ($\beta_A$, $\kappa_{\rm Cep}$,
-    or $\alpha_{\rm clock}$). A microscopic mapping requires a solved transfer function
-    that absorbs stellar physics, environmental activation, and field gradients.
-    The JWST analysis adopts this observable response normalization for the
-    exponential $R_{\rm ML}$ kernel. No JWST-specific refit.
-  </p>
-  <p>The complete action in the Einstein frame is:</p>
-  <div class="equation">\begin{equation} \label{eq:jwst_action_total}
-  S = S_{\rm grav} + S_\phi + S_{\rm matter}
-  \end{equation}</div>
-  <p>where the gravitational sector is:</p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_action_grav}
-    S_{\rm grav} = \int d^4x \sqrt{-g} \frac{M_{\rm Pl}^2}{2} R
-    \end{equation}
-  </div>
-  <p>the scalar field sector is:</p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_action_scalar}
-    S_\phi = \int d^4x \sqrt{-g} \left[ -\frac{1}{2} K(\phi) g^{\mu\nu}
-    \partial_\mu\phi \partial_\nu\phi - V(\phi) \right]
-    \end{equation}
-  </div>
-  <p>and matter couples to the Jordan-frame metric:</p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_action_matter}
-    S_{\rm matter} = S_{\rm matter}[\psi, \tilde{g}_{\mu\nu}], \quad
-    \tilde{g}_{\mu\nu} = A^2(\phi) g_{\mu\nu} + B(\phi) \nabla_\mu\phi
-    \nabla_\nu\phi
-    \end{equation}
-  </div>
-  <p>
-    The conformal factor $A(\phi) = \exp(\beta_A\phi/M_{\rm Pl})$ controls 
-    the clock rate $d\tau/dt \propto A(\phi)$. The disformal term $B(\phi)$ 
-    is constrained by GW170817 to be negligible at late times, ensuring 
-    $c_\gamma \approx c_g$ in the cosmological background.
-  </p>
+ <h3>A.1 The TEP Action and Field Equations</h3>
+ <p>
+ The Temporal Equivalence Principle is formulated as a scalar-tensor
+ theory with a two-metric structure. The complete Lagrangian density in
+ the Einstein frame is:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_lagrangian}
+ \mathcal{L} = \frac{M_{\rm Pl}^2}{2} R - \frac{1}{2} K(\phi)
+ (\partial\phi)^2 - V(\phi) + \mathcal{L}_{\rm matter}[\psi,
+ \tilde{g}_{\mu\nu}]
+ \end{equation}
+ </div>
+ <p>
+ The theory assumes a disformal coupling where non-gravitational matter couples to a causal matter metric $\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu} + B(\phi)\nabla_\mu\phi\nabla_\nu\phi$, where the conformal sector is dominant for clock observables. The JWST response normalization
+ $K_{\rm gal}$ is informed by the prespecified canonical magnitude-sector response benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11 (where empirical Cepheid analyses recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531)\times 10^6$ and $\kappa_{\rm Cep}^{44} = (0.885 \pm 0.391)\times 10^6$ mag). It is a transferred galaxy-sector effective normalization,
+ not the empirical Cepheid coefficient itself and not a microscopic scalar coupling.
+ $K_{\rm gal}$ is not identified with bare couplings ($\beta_A$, $\kappa_{\rm Cep}$,
+ or $\alpha_{\rm clock}$). A microscopic mapping requires a solved transfer function
+ that absorbs stellar physics, environmental activation, and field gradients.
+ The JWST analysis adopts this observable response normalization for the
+ exponential $R_{\rm ML}$ kernel. No JWST-specific refit.
+ </p>
+ <p>The complete action in the Einstein frame is:</p>
+ <div class="equation">\begin{equation} \label{eq:jwst_action_total}
+ S = S_{\rm grav} + S_\phi + S_{\rm matter}
+ \end{equation}</div>
+ <p>where the gravitational sector is:</p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_action_grav}
+ S_{\rm grav} = \int d^4x \sqrt{-g} \frac{M_{\rm Pl}^2}{2} R
+ \end{equation}
+ </div>
+ <p>the scalar field sector is:</p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_action_scalar}
+ S_\phi = \int d^4x \sqrt{-g} \left[ -\frac{1}{2} K(\phi) g^{\mu\nu}
+ \partial_\mu\phi \partial_\nu\phi - V(\phi) \right]
+ \end{equation}
+ </div>
+ <p>and matter couples to the Jordan-frame metric:</p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_action_matter}
+ S_{\rm matter} = S_{\rm matter}[\psi, \tilde{g}_{\mu\nu}], \quad
+ \tilde{g}_{\mu\nu} = A^2(\phi) g_{\mu\nu} + B(\phi) \nabla_\mu\phi
+ \nabla_\nu\phi
+ \end{equation}
+ </div>
+ <p>
+ The conformal factor $A(\phi) = \exp(\beta_A\phi/M_{\rm Pl})$ controls 
+ the clock rate $d\tau/dt \propto A(\phi)$. The disformal term $B(\phi)$ 
+ is constrained by GW170817 to be negligible at late times, ensuring 
+ $c_\gamma \approx c_g$ in the cosmological background.
+ </p>
 
-  <h4>A.1.1 Field Equations</h4>
-  <p>
-    Variation with respect to $g_{\mu\nu}$ yields the modified Einstein
-    equations:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_einstein_modified}
-    G_{\mu\nu} = \frac{1}{M_{\rm Pl}^2} \left[ T_{\mu\nu}^{(\phi)} +
-    T_{\mu\nu}^{(\rm matter)} \right]
-    \end{equation}
-  </div>
-  <p>where the scalar field stress-energy is:</p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_scalar_stress_energy}
-    T_{\mu\nu}^{(\phi)} = K(\phi) \partial_\mu\phi \partial_\nu\phi -
-    g_{\mu\nu} \left[ \frac{1}{2} K(\phi) (\partial\phi)^2 + V(\phi)
-    \right]
-    \end{equation}
-  </div>
-  <p>Variation with respect to $\phi$ yields the scalar field equation:</p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_scalar_eom}
-    K(\phi) \Box\phi + \frac{1}{2} K'(\phi) (\partial\phi)^2 - V'(\phi) =
-    -\frac{\beta}{M_{\rm Pl}} T^{(\rm matter)}
-    \end{equation}
-  </div>
-  <p>
-    where $T^{(\rm matter)} = \tilde{g}^{\mu\nu} \tilde{T}_{\mu\nu}$ is the
-    trace of the matter stress-energy tensor in the Jordan frame.
-  </p>
+ <h4>A.1.1 Field Equations</h4>
+ <p>
+ Variation with respect to $g_{\mu\nu}$ yields the modified Einstein
+ equations:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_einstein_modified}
+ G_{\mu\nu} = \frac{1}{M_{\rm Pl}^2} \left[ T_{\mu\nu}^{(\phi)} +
+ T_{\mu\nu}^{(\rm matter)} \right]
+ \end{equation}
+ </div>
+ <p>where the scalar field stress-energy is:</p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_scalar_stress_energy}
+ T_{\mu\nu}^{(\phi)} = K(\phi) \partial_\mu\phi \partial_\nu\phi -
+ g_{\mu\nu} \left[ \frac{1}{2} K(\phi) (\partial\phi)^2 + V(\phi)
+ \right]
+ \end{equation}
+ </div>
+ <p>Variation with respect to $\phi$ yields the scalar field equation:</p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_scalar_eom}
+ K(\phi) \Box\phi + \frac{1}{2} K'(\phi) (\partial\phi)^2 - V'(\phi) =
+ -\frac{\beta}{M_{\rm Pl}} T^{(\rm matter)}
+ \end{equation}
+ </div>
+ <p>
+ where $T^{(\rm matter)} = \tilde{g}^{\mu\nu} \tilde{T}_{\mu\nu}$ is the
+ trace of the matter stress-energy tensor in the Jordan frame.
+ </p>
 
-  <h4>A.1.2 Screening Mechanism: Temporal Shear</h4>
-  <p>
-    TEP requires a screening mechanism to reconcile the large clock-sector 
-    response with Solar System precision tests. In the TEP 
-    framework, this is achieved through Temporal Shear: the 
-    suppression of the incremental field gradient by the environmental operator. 
-    Phenomenologically, the screening is characterized by a 
-    density-dependent saturation profile:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_screening_response}
-    R_{\rm gal}(E) = \kappa_{\rm gal} \cdot \mathcal{S}_{\rm gal}(E)
-    \end{equation}
-  </div>
-  <p>
-    The screening mechanism operates through the density-dependent
-    saturation of the observable response: $R_{\rm gal}(E) = \kappa_{\rm gal}
-    \cdot \mathcal{S}_{\rm gal}(E)$ where $\rho_T \approx 20$ g/cm³ is the
-    saturation scale and $E$ includes source structure, environment,
-    boundary conditions, and density. In the diffuse environments of
-    high-redshift galaxy halos ($\rho \ll \rho_T$), the response remains
-    near the bare value; in the dense central regions ($\rho \gg \rho_T$),
-    the response is attenuated toward GR.
-  </p>
-  <p>
-    where $\rho_T \approx 20$ g/cm³ is the Temporal Topology reference density (Paper 6).
-    The field gradient (Temporal Shear) varies continuously with ambient density:
-    as $\rho$ increases toward $\rho_T$, the gradient flattens smoothly and GR is
-    approached asymptotically; as $\rho$ decreases below $\rho_T$, the Temporal
-    Shear strengthens, modifying local proper time. This continuous hierarchy
-    ensures that TEP effects are maximum in the diffuse stellar halos of
-    high-redshift galaxies where the Red Monster and LRD anomalies are observed.
-  </p>
+ <h4>A.1.2 Screening Mechanism: Temporal Shear</h4>
+ <p>
+ TEP requires a screening mechanism to reconcile the large clock-sector 
+ response with Solar System precision tests. In the TEP 
+ framework, this is achieved through Temporal Shear: the 
+ suppression of the incremental field gradient by the environmental operator. 
+ Phenomenologically, the screening is characterized by a 
+ density-dependent saturation profile:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_screening_response}
+ R_{\rm gal}(E) = \kappa_{\rm gal} \cdot \mathcal{S}_{\rm gal}(E)
+ \end{equation}
+ </div>
+ <p>
+ The screening mechanism operates through the density-dependent
+ saturation of the observable response: $R_{\rm gal}(E) = \kappa_{\rm gal}
+ \cdot \mathcal{S}_{\rm gal}(E)$ where $\rho_T \approx 20$ g/cm³ is the
+ saturation scale and $E$ includes source structure, environment,
+ boundary conditions, and density. In the diffuse environments of
+ high-redshift galaxy halos ($\rho \ll \rho_T$), the response remains
+ near the bare value; in the dense central regions ($\rho \gg \rho_T$),
+ the response is attenuated toward GR.
+ </p>
+ <p>
+ where $\rho_T \approx 20$ g/cm³ is the Temporal Topology reference density (Paper 6).
+ The field gradient (Temporal Shear) varies continuously with ambient density:
+ as $\rho$ increases toward $\rho_T$, the gradient flattens smoothly and GR is
+ approached asymptotically; as $\rho$ decreases below $\rho_T$, the Temporal
+ Shear strengthens, modifying local proper time. This continuous hierarchy
+ ensures that TEP effects are maximum in the diffuse stellar halos of
+ high-redshift galaxies where the Red Monster and LRD anomalies are observed.
+ </p>
 
-  <h4>A.1.3 PPN Parameters</h4>
-  <p>For an unscreened photon probe and a screened scalar source charge, the
-    Eddington PPN parameter follows the linear source-charge mapping under the unified unstretched-space metric (Paper 0 §2.2, Step 80; with $-4\beta_A^2 S_\Sigma/(1+2\beta_A^2 S_\Sigma)$ on the isotropic-conformal benchmark):</p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_ppn_gamma}
-    \gamma - 1 = -\frac{2\beta_A^2\,S_\Sigma(\mathcal{E})}{1 + 2\beta_A^2\,S_\Sigma(\mathcal{E})}
-    \quad \left(\text{isotropic benchmark: } -\frac{4\beta_A^2\,S_\Sigma(\mathcal{E})}{1 + 2\beta_A^2\,S_\Sigma(\mathcal{E})}\right)
-    \end{equation}
-  </div>
-  <p>
-    For a partially screened source charge $S_\Sigma \sim 0.8$ (bare $\beta_A = -1.0$, Paper 0 §2.2), this would give $|\gamma -
-    1| \approx 0.62$ ($1.2$ isotropic), violating the Cassini bound $|\gamma-1| &lt; 2.3\times 10^{-5}$ by more than four orders of
-    magnitude. Near massive bodies, the locally active PPN scalar charge is
-    suppressed by two-branch source/environment screening ($y_{\rm tb}(1.6\,R_\odot)=2.16\times 10^{-8}$), bringing
-    $|\gamma - 1|_{\rm eff} = 4.32\times 10^{-8} \ll 2.3\times 10^{-5}$ (well inside $S_\Sigma^{(\odot)} \lesssim 1.15\times 10^{-5}$ [$5.8\times 10^{-6}$ isotropic]) into compliance with observations
-    without invoking rigid thin-shell approximations.
-  </p>
+ <h4>A.1.3 PPN Parameters</h4>
+ <p>For an unscreened photon probe and a screened scalar source charge, the
+ Eddington PPN parameter follows the linear source-charge mapping under the unified unstretched-space metric (Paper 0 §2.2, Step 80; with $-4\beta_A^2 S_\Sigma/(1+2\beta_A^2 S_\Sigma)$ on the isotropic-conformal benchmark):</p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_ppn_gamma}
+ \gamma - 1 = -\frac{2\beta_A^2\,S_\Sigma(\mathcal{E})}{1 + 2\beta_A^2\,S_\Sigma(\mathcal{E})}
+ \quad \left(\text{isotropic benchmark: } -\frac{4\beta_A^2\,S_\Sigma(\mathcal{E})}{1 + 2\beta_A^2\,S_\Sigma(\mathcal{E})}\right)
+ \end{equation}
+ </div>
+ <p>
+ For a partially screened source charge $S_\Sigma \sim 0.8$ (bare $\beta_A = -1.0$, Paper 0 §2.2), this would give $|\gamma -
+ 1| \approx 0.62$ ($1.2$ isotropic), violating the Cassini bound $|\gamma-1| &lt; 2.3\times 10^{-5}$ by more than four orders of
+ magnitude. Near massive bodies, the locally active PPN scalar charge is
+ suppressed by two-branch source/environment screening ($y_{\rm tb}(1.6\,R_\odot)=2.16\times 10^{-8}$), bringing
+ $|\gamma - 1|_{\rm eff} = 4.32\times 10^{-8} \ll 2.3\times 10^{-5}$ (well inside $S_\Sigma^{(\odot)} \lesssim 1.15\times 10^{-5}$ [$5.8\times 10^{-6}$ isotropic]) into compliance with observations
+ without invoking rigid thin-shell approximations.
+ </p>
 
-  <p>
-    The phenomenological TEP model assumes that the scalar field profile
-    $\phi(r)$ tracks the gravitational potential $\Phi_N(r)$ within galactic
-    halos, satisfying $\phi(r) \propto \Phi_N(r)$ in the relevant regime. To
-    validate this assumption, a numerical solution of the static spherical
-    scalar field equation of motion was obtained:
-  </p>
-  <div class="equation">\begin{equation} \label{eq:jwst_scalar_bvp}
-  \nabla^2 \phi = \frac{dV_{\rm eff}}{d\phi}
-  \end{equation}</div>
-  <p>
-    for a standard NFW density profile. The boundary value problem (BVP) was
-    solved using relaxation methods on a logarithmic radial grid.
-  </p>
-  <p>
-    The numerical results confirm that in the regime relevant for galaxy
-    formation ($0.1 R_s &lt; r &lt; 10 R_s$), the scalar field solution
-    tracks the Newtonian potential shape with high fidelity. This justifies
-    the use of the potential-dependent parameterization $R_{\rm ML} =
-    \exp(\alpha \Phi)$ used throughout the main text.
-  </p>
+ <p>
+ The phenomenological TEP model assumes that the scalar field profile
+ $\phi(r)$ tracks the gravitational potential $\Phi_N(r)$ within galactic
+ halos, satisfying $\phi(r) \propto \Phi_N(r)$ in the relevant regime. To
+ validate this assumption, a numerical solution of the static spherical
+ scalar field equation of motion was obtained:
+ </p>
+ <div class="equation">\begin{equation} \label{eq:jwst_scalar_bvp}
+ \nabla^2 \phi = \frac{dV_{\rm eff}}{d\phi}
+ \end{equation}</div>
+ <p>
+ for a standard NFW density profile. The boundary value problem (BVP) was
+ solved using relaxation methods on a logarithmic radial grid.
+ </p>
+ <p>
+ The numerical results confirm that in the regime relevant for galaxy
+ formation ($0.1 R_s &lt; r &lt; 10 R_s$), the scalar field solution
+ tracks the Newtonian potential shape with high fidelity. This justifies
+ the use of the potential-dependent parameterization $R_{\rm ML} =
+ \exp(\alpha \Phi)$ used throughout the main text.
+ </p>
 
-  <h4>A.1.5 Screening Hierarchy Validation</h4>
-  <p>
-    The environment-dependent screening hierarchy explains why precision tests
-    of General Relativity show no deviation despite the large halo-scale
-    response. The five most precise GR tests all occur in regimes where
-    screening is operative. For example, the Hulse-Taylor binary pulsar at
-    density $\sim 10^{14}$ g/cm³ has a screening factor $S \approx
-    33{,}000$, meaning the scalar field contributes less than 0.003% to
-    orbital dynamics—consistent with GR verification to 0.2% precision.
-    Conversely, Earth at $\rho \approx 5.5$ g/cm³ sits just below $\rho_T$
-    with $S \approx 0.66$, placing it in the narrow window where the scalar
-    field is observable via GNSS clock comparisons but not yet fully
-    screened.
-  </p>
+ <h4>A.1.5 Screening Hierarchy Validation</h4>
+ <p>
+ The environment-dependent screening hierarchy explains why precision tests
+ of General Relativity show no deviation despite the large halo-scale
+ response. The five most precise GR tests all occur in regimes where
+ screening is operative. For example, the Hulse-Taylor binary pulsar at
+ density $\sim 10^{14}$ g/cm³ has a screening factor $S \approx
+ 33{,}000$, meaning the scalar field contributes less than 0.003% to
+ orbital dynamics—consistent with GR verification to 0.2% precision.
+ Conversely, Earth at $\rho \approx 5.5$ g/cm³ sits just below $\rho_T$
+ with $S \approx 0.66$, placing it in the narrow window where the scalar
+ field is observable via GNSS clock comparisons but not yet fully
+ screened.
+ </p>
 
-  <h4>A.1.5b Observable Response Coefficient and the $R_{\rm ML}$ Kernel</h4>
-  <p>
-    The JWST response normalization $K_{\rm gal}$ is informed by the prespecified canonical magnitude-sector
-    response benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11 (where distinct empirical Cepheid-channel analyses recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531) \times 10^6$ mag and $\kappa_{\rm Cep}^{44} = (0.885 \pm 0.391) \times 10^6$ mag).
-    It is a transferred galaxy-sector effective normalization, not the empirical Cepheid coefficient
-    itself and not a microscopic scalar coupling. Paper 11 measures $\kappa_{\rm Cep}$
-    from Cepheid period-luminosity residuals. The conversion to the exponential
-    $R_{\rm ML}$ kernel defines $K_{\rm gal}$.
-  </p>
-  <p>
-    The relationship between the magnitude correction $\Delta M$ and the 
-    exponential kernel is defined at the reference stellar-population transfer $M/L \propto t^{n_{\rm ref}}$ with $n_{\rm ref}=0.7$:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_delta_mag}
-    \Delta M = -2.5 \log_{10}(R_{\rm ML}^{n_{\rm ref}}) = \frac{2.5 n_{\rm ref} K}{\ln 10} \frac{\Delta\Phi}{c^2}
-    \end{equation}
-  </div>
-  <p>
-    Equating with $\Delta M = \kappa_{\rm gal} \Delta\Phi/c^2$ yields the 
-    response normalization:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_kgal_normalization}
-    K_{\rm gal} = \frac{\kappa_{\rm gal} \ln 10}{2.5 n_{\rm ref}} = 1.263 \times 10^6
-    \end{equation}
-  </div>
-  <p>
-    This equation defines a fixed transfer convention: $n_{\rm ref}$ is not replaced by the population-dependent $n_{\rm SPS}$ used subsequently in mass and SFE corrections. Here $\kappa_{\rm gal}$ denotes the derived galaxy-sector effective response
-    (not the Cepheid-measured coefficient $\kappa_{\rm Cep}$). Neither $K$
-    nor $\kappa_{\rm gal}$ is identified with $\beta$, $\kappa_{\rm Cep}$, or
-    $\alpha_{\rm clock}$. A microscopic mapping requires a solved transfer
-    function that absorbs stellar physics, environmental activation, and field
-    gradients, and is not assumed here. The JWST analysis adopts the externally
-    calibrated response normalization directly, with no JWST-specific refit.
-  </p>
+ <h4>A.1.5b Observable Response Coefficient and the $R_{\rm ML}$ Kernel</h4>
+ <p>
+ The JWST response normalization $K_{\rm gal}$ is informed by the prespecified canonical magnitude-sector
+ response benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag from Paper 11 (where distinct empirical Cepheid-channel analyses recover $\kappa_{\rm equiv}^{39} = (1.220 \pm 0.531) \times 10^6$ mag and $\kappa_{\rm Cep}^{44} = (0.885 \pm 0.391) \times 10^6$ mag).
+ It is a transferred galaxy-sector effective normalization, not the empirical Cepheid coefficient
+ itself and not a microscopic scalar coupling. Paper 11 measures $\kappa_{\rm Cep}$
+ from Cepheid period-luminosity residuals. The conversion to the exponential
+ $R_{\rm ML}$ kernel defines $K_{\rm gal}$.
+ </p>
+ <p>
+ The relationship between the magnitude correction $\Delta M$ and the 
+ exponential kernel is defined at the reference stellar-population transfer $M/L \propto t^{n_{\rm ref}}$ with $n_{\rm ref}=0.7$:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_delta_mag}
+ \Delta M = -2.5 \log_{10}(R_{\rm ML}^{n_{\rm ref}}) = \frac{2.5 n_{\rm ref} K}{\ln 10} \frac{\Delta\Phi}{c^2}
+ \end{equation}
+ </div>
+ <p>
+ Equating with $\Delta M = \kappa_{\rm gal} \Delta\Phi/c^2$ yields the 
+ response normalization:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_kgal_normalization}
+ K_{\rm gal} = \frac{\kappa_{\rm gal} \ln 10}{2.5 n_{\rm ref}} = 1.263 \times 10^6
+ \end{equation}
+ </div>
+ <p>
+ This equation defines a fixed transfer convention: $n_{\rm ref}$ is not replaced by the population-dependent $n_{\rm SPS}$ used subsequently in mass and SFE corrections. Here $\kappa_{\rm gal}$ denotes the derived galaxy-sector effective response
+ (not the Cepheid-measured coefficient $\kappa_{\rm Cep}$). Neither $K$
+ nor $\kappa_{\rm gal}$ is identified with $\beta$, $\kappa_{\rm Cep}$, or
+ $\alpha_{\rm clock}$. A microscopic mapping requires a solved transfer
+ function that absorbs stellar physics, environmental activation, and field
+ gradients, and is not assumed here. The JWST analysis adopts the externally
+ calibrated response normalization directly, with no JWST-specific refit.
+ </p>
 
-  <p>A.1.5b.1 Redshift Scaling.
-    The $\sqrt{1+z}$ factor is the prespecified cosmological temporal-calibration response adopted in this analysis. It represents the homogeneous temporal-field evolution and is not derived from decreasing FLRW background density. This scaling ensures 
-    that the inference-channel response remains active during the peak epoch 
-    of galaxy assembly ($z \sim 2$–$6$).
-  </p>
+ <p>A.1.5b.1 Redshift Scaling.
+ The $\sqrt{1+z}$ factor is the prespecified cosmological temporal-calibration response adopted in this analysis. It represents the homogeneous temporal-field evolution and is not derived from decreasing FLRW background density. This scaling ensures 
+ that the inference-channel response remains active during the peak epoch 
+ of galaxy assembly ($z \sim 2$–$6$).
+ </p>
 
-  <h4>A.1.6 Parameter Sensitivity: Red Monster Resolution</h4>
-  <p>
-    The SFE anomaly resolution remains significant over the
-    $1\sigma$ range of the prespecified canonical galaxy-sector response benchmark
-    ($\kappa_{\rm gal} \in [5.6, 13.6] \times 10^5$ mag, derived from the
-    Paper 11 canonical benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag).
-    At the central value, the mean corrected SFE is $\sim 0.18$ (95% anomaly
-    resolution). At the lower bound ($\kappa_{\rm gal} = 5.6 \times 10^5$ mag),
-    the mean corrected SFE rises to $\sim 0.26$ (80% anomaly resolution),
-    above the $\Lambda$CDM limit of 0.20. At the upper bound
-    ($\kappa_{\rm gal} = 13.6 \times 10^5$ mag), the mean corrected SFE
-    falls to $\sim 0.12$ (full resolution). The result is not a product of
-    fine-tuning, but the resolution is not fully robust to the prior
-    uncertainty for the least massive object.
-  </p>
+ <h4>A.1.6 Parameter Sensitivity: Red Monster Resolution</h4>
+ <p>
+ The SFE anomaly resolution remains significant over the
+ $1\sigma$ range of the prespecified canonical galaxy-sector response benchmark
+ ($\kappa_{\rm gal} \in [5.6, 13.6] \times 10^5$ mag, derived from the
+ Paper 11 canonical benchmark $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag).
+ At the central value, the mean corrected SFE is $\sim 0.18$ (95% anomaly
+ resolution). At the lower bound ($\kappa_{\rm gal} = 5.6 \times 10^5$ mag),
+ the mean corrected SFE rises to $\sim 0.26$ (80% anomaly resolution),
+ above the $\Lambda$CDM limit of 0.20. At the upper bound
+ ($\kappa_{\rm gal} = 13.6 \times 10^5$ mag), the mean corrected SFE
+ falls to $\sim 0.12$ (full resolution). The result is not a product of
+ fine-tuning, but the resolution is not fully robust to the prior
+ uncertainty for the least massive object.
+ </p>
 
-  <h4>A.1.6.1 Structural Assumptions and Priors in the TEP Formula</h4>
-  <p>
-    While the response coefficient is drawn from the
-    prespecified canonical benchmark (Paper 11, $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag; not tuned to JWST data), the $R_{\rm ML}$
-    formula itself contains fixed structural choices that act as implicit
-    priors. These choices constrain the functional form of the
-    inference-channel response and deserve explicit acknowledgment:
-  </p>
+ <h4>A.1.6.1 Structural Assumptions and Priors in the TEP Formula</h4>
+ <p>
+ While the response coefficient is drawn from the
+ prespecified canonical benchmark (Paper 11, $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag; not tuned to JWST data), the $R_{\rm ML}$
+ formula itself contains fixed structural choices that act as implicit
+ priors. These choices constrain the functional form of the
+ inference-channel response and deserve explicit acknowledgment:
+ </p>
 
-  <div class="data-table">
-    <table>
-      <caption>
-        Table A1: Structural Assumptions in the TEP Formula
-      </caption>
-      <thead>
-        <tr>
-          <th>Component</th>
-          <th>Adopted Form</th>
-          <th>Physical Justification</th>
-          <th>Alternative Possibilities</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Functional form</strong></td>
-          <td>Exponential (Depth-Linear): $R_{\rm ML} = \exp\left[ K_{\rm gal} \left(\Psi - \Psi_{\rm ref}\right) \sqrt{1+z} \right]$, with positive potential depth $\Psi = |\Phi|/c^2 = -(\Phi - \Phi_{\rm ref})/c^2 - \Psi_{\rm ref}$</td>
-          <td>
-            Conformal coupling $\tilde{g}_{\mu\nu} = A^2(\phi)
-            g_{\mu\nu}$ with $A(\phi) = \exp(\beta_A\phi/M_{\rm Pl})$
-            implies proper time $d\tau \propto A(\phi) dt$: deeper
-            wells accumulate less matter-frame time, so the
-            stellar-population age deficit — and hence the
-            mass-to-light over-inference — grows with depth
-          </td>
-          <td>
-            Log-Mass approximation: $R_{\rm ML} = \exp\left[ \alpha(z) \cdot \frac{2}{3} \cdot (\log_{10} M_h - \log_{10} M_{h,\rm ref}) \cdot \frac{1+z}{1+z_{\rm ref}} \right]$; power-law or other monotonic functions of potential depth
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Redshift scaling</strong></td>
-          <td>$K(z) = K_{\rm gal} \sqrt{1+z}$</td>
-          <td>
-            Screening weakens at high redshift due to lower
-            homogeneous temporal-field evolution; $\sqrt{1+z}$ scaling is a prespecified cosmological temporal-calibration response rather than a background density effect
-          </td>
-          <td>
-            $(1+z)^n$ with $n \neq 0.5$, or constant $K(z) =
-            K_{\rm gal}$
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Reference mass</strong></td>
-          <td>$\log M_{\rm h,ref} = 12.0$ (fixed)</td>
-          <td>
-            Fixed reference potential anchor for the evaluation of relative inference-channel responses across the population.
-          </td>
-          <td>
-            Evolving reference mass, e.g., $\log M_{\rm h,ref}(z) = 12.0 - 1.5\log_{10}(1+z)$
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Potential scaling</strong></td>
-          <td>$\Phi \propto M^{2/3}$</td>
-          <td>
-            Virial theorem: $\Phi \sim M/R \sim M/M^{1/3} = M^{2/3}$
-            at fixed density
-          </td>
-          <td>NFW-specific profile with concentration dependence</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table A1: Structural Assumptions in the TEP Formula
+ </caption>
+ <thead>
+ <tr>
+ <th>Component</th>
+ <th>Adopted Form</th>
+ <th>Physical Justification</th>
+ <th>Alternative Possibilities</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Functional form</strong></td>
+ <td>Exponential (Depth-Linear): $R_{\rm ML} = \exp\left[ K_{\rm gal} \left(\Psi - \Psi_{\rm ref}\right) \sqrt{1+z} \right]$, with positive potential depth $\Psi = |\Phi|/c^2 = -(\Phi - \Phi_{\rm ref})/c^2 - \Psi_{\rm ref}$</td>
+ <td>
+ Conformal coupling $\tilde{g}_{\mu\nu} = A^2(\phi)
+ g_{\mu\nu}$ with $A(\phi) = \exp(\beta_A\phi/M_{\rm Pl})$
+ implies proper time $d\tau \propto A(\phi) dt$: deeper
+ wells accumulate less matter-frame time, so the
+ stellar-population age deficit — and hence the
+ mass-to-light over-inference — grows with depth
+ </td>
+ <td>
+ Log-Mass approximation: $R_{\rm ML} = \exp\left[ \alpha(z) \cdot \frac{2}{3} \cdot (\log_{10} M_h - \log_{10} M_{h,\rm ref}) \cdot \frac{1+z}{1+z_{\rm ref}} \right]$; power-law or other monotonic functions of potential depth
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Redshift scaling</strong></td>
+ <td>$K(z) = K_{\rm gal} \sqrt{1+z}$</td>
+ <td>
+ Screening weakens at high redshift due to lower
+ homogeneous temporal-field evolution; $\sqrt{1+z}$ scaling is a prespecified cosmological temporal-calibration response rather than a background density effect
+ </td>
+ <td>
+ $(1+z)^n$ with $n \neq 0.5$, or constant $K(z) =
+ K_{\rm gal}$
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Reference mass</strong></td>
+ <td>$\log M_{\rm h,ref} = 12.0$ (fixed)</td>
+ <td>
+ Fixed reference potential anchor for the evaluation of relative inference-channel responses across the population.
+ </td>
+ <td>
+ Evolving reference mass, e.g., $\log M_{\rm h,ref}(z) = 12.0 - 1.5\log_{10}(1+z)$
+ </td>
+ </tr>
+ <tr>
+ <td><strong>Potential scaling</strong></td>
+ <td>$\Phi \propto M^{2/3}$</td>
+ <td>
+ Virial theorem: $\Phi \sim M/R \sim M/M^{1/3} = M^{2/3}$
+ at fixed density
+ </td>
+ <td>NFW-specific profile with concentration dependence</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
 
-  <p>
-    <strong
-      >Which choices are constrained by theory vs phenomenology?</strong
-    >
-  </p>
-  <ul>
-    <li>
-      <strong>Exponential form:</strong> The exponential dependence is motivated by the
-      conformal $A(\phi)$ structure in the TEP action (§A.1); the specific observable mapping from halo potential and redshift into $R_{\rm ML}$ remains a phenomenological closure.
-    </li>
-    <li>
-      <strong>$\sqrt{1+z}$ scaling:</strong> The $\sqrt{1+z}$ factor is the prespecified cosmological temporal-calibration response adopted in this analysis. It represents the homogeneous temporal-field evolution and is not derived from decreasing FLRW background density. Alternative phenomenological scalings $(1+z)^n$ with $n \in
-      [0.3, 0.7]$ would produce qualitatively similar empirical results.
-    </li>
-    <li>
-      <strong>High-density stellar halos ($\rho \gg \rho_T$, host-dominated screening):</strong>
-      Here the observable response would need to be reduced by
-      $> 10^{15}$ to satisfy PPN constraints. The observed modulation in
-      $R_{\rm ML}$ relative to stellar mass is completely consistent with
-      this suppression, as the majority of the host's mass lies in the
-      screened central regions.
-    </li>
-    <li>
-      <strong>Reference mass:</strong> A fixed reference mass ($\log M_{\rm h,ref}=12.0$) provides a stable anchor for the potential-linear kernel, ensuring that relative responses are measured against a constant standard.
-    </li>
-    <li>
-      <strong>$M^{2/3}$ potential scaling:</strong> This assumes virial
-      equilibrium at fixed density. Real halos have NFW profiles with
-      concentration-dependent structure, which would modify the exponent
-      slightly (e.g., $M^{0.6}$ to $M^{0.7}$).
-    </li>
-  </ul>
+ <p>
+ <strong>Which choices are constrained by theory vs phenomenology?</strong>
+ </p>
+ <ul>
+ <li>
+ <strong>Exponential form:</strong> The exponential dependence is motivated by the
+ conformal $A(\phi)$ structure in the TEP action (§A.1); the specific observable mapping from halo potential and redshift into $R_{\rm ML}$ remains a phenomenological closure.
+ </li>
+ <li>
+ <strong>$\sqrt{1+z}$ scaling:</strong> The $\sqrt{1+z}$ factor is the prespecified cosmological temporal-calibration response adopted in this analysis. It represents the homogeneous temporal-field evolution and is not derived from decreasing FLRW background density. Alternative phenomenological scalings $(1+z)^n$ with $n \in
+ [0.3, 0.7]$ would produce qualitatively similar empirical results.
+ </li>
+ <li>
+ <strong>High-density stellar halos ($\rho \gg \rho_T$, host-dominated screening):</strong>
+ Here the observable response would need to be reduced by
+ $> 10^{15}$ to satisfy PPN constraints. The observed modulation in
+ $R_{\rm ML}$ relative to stellar mass is completely consistent with
+ this suppression, as the majority of the host's mass lies in the
+ screened central regions.
+ </li>
+ <li>
+ <strong>Reference mass:</strong> A fixed reference mass ($\log M_{\rm h,ref}=12.0$) provides a stable anchor for the potential-linear kernel, ensuring that relative responses are measured against a constant standard.
+ </li>
+ <li>
+ <strong>$M^{2/3}$ potential scaling:</strong> This assumes virial
+ equilibrium at fixed density. Real halos have NFW profiles with
+ concentration-dependent structure, which would modify the exponent
+ slightly (e.g., $M^{0.6}$ to $M^{0.7}$).
+ </li>
+ </ul>
 
-  <p>
-    <strong>How sensitive are the results to these choices?</strong>
-    Sensitivity analyses show that varying the galaxy-sector
-    response coefficient $\kappa_{\rm gal}$ (the canonical benchmark
-    from Paper 11) over its $1\sigma$ range changes the mean
-    corrected Red Monster SFE from $\sim 0.26$ (lower bound, above the
-    $\Lambda$CDM limit) to $\sim 0.12$ (upper bound, fully resolved),
-    with the central value giving $\sim 0.18$. The structural choices above are harder to vary
-    independently because they are interconnected through the underlying model.
-    However, order-of-magnitude estimates suggest:
-  </p>
-  <ul>
-    <li>
-      Replacing $\sqrt{1+z}$ with $(1+z)^{0.3}$ or $(1+z)^{0.7}$ changes
-      high-redshift $R_{\rm ML}$ values by factors of $\sim 1.5$–$2$,
-      preserving the qualitative hierarchy.
-    </li>
-    <li>
-      Adopting an evolving reference mass (e.g., to maintain constant virial velocity) shifts the absolute normalization but does not eliminate the $R_{\rm ML}$–dust correlation.
-    </li>
-    <li>
-      Adopting an NFW-specific potential with concentration dependence
-      would modify individual $R_{\rm ML}$ values by $\sim 20$–$30\%$ but
-      would not reverse the sign of any correlation.
-    </li>
-  </ul>
+ <p>
+ <strong>How sensitive are the results to these choices?</strong>
+ Sensitivity analyses show that varying the galaxy-sector
+ response coefficient $\kappa_{\rm gal}$ (the canonical benchmark
+ from Paper 11) over its $1\sigma$ range changes the mean
+ corrected Red Monster SFE from $\sim 0.26$ (lower bound, above the
+ $\Lambda$CDM limit) to $\sim 0.12$ (upper bound, fully resolved),
+ with the central value giving $\sim 0.18$. The structural choices above are harder to vary
+ independently because they are interconnected through the underlying model.
+ However, order-of-magnitude estimates suggest:
+ </p>
+ <ul>
+ <li>
+ Replacing $\sqrt{1+z}$ with $(1+z)^{0.3}$ or $(1+z)^{0.7}$ changes
+ high-redshift $R_{\rm ML}$ values by factors of $\sim 1.5$–$2$,
+ preserving the qualitative hierarchy.
+ </li>
+ <li>
+ Adopting an evolving reference mass (e.g., to maintain constant virial velocity) shifts the absolute normalization but does not eliminate the $R_{\rm ML}$–dust correlation.
+ </li>
+ <li>
+ Adopting an NFW-specific potential with concentration dependence
+ would modify individual $R_{\rm ML}$ values by $\sim 20$–$30\%$ but
+ would not reverse the sign of any correlation.
+ </li>
+ </ul>
 
-  <p>
-    <strong>Scope of the no-refit transfer and structural priors.</strong> The statement
-    that TEP preserves a no-JWST-specific-refit test of a prespecified response benchmark refers to the fact that
-    $\kappa_{\rm gal}$ is fixed at the canonical benchmark
-    ($\kappa_{\rm gal} = 9.6 \times 10^5$ mag from Paper 11) rather than tuned to JWST data, with the galaxy-sector
-    response $K_{\rm gal} = \kappa_{\rm gal}\ln 10/(2.5\,n_{\rm ref})$ fixed at $n_{\rm ref}=0.7$. At the same time, the $R_{\rm ML}$ functional form carries explicit structural priors on how the inference-channel response scales with mass, redshift, and potential depth; adopting the minimal theoretically motivated form and auditing sensitivity across alternative baselines (§3.8) separates the fixed coupling normalization from functional-form specification.
-  </p>
+ <p>
+ <strong>Scope of the no-refit transfer and structural priors.</strong> The statement
+ that TEP preserves a no-JWST-specific-refit test of a prespecified response benchmark refers to the fact that
+ $\kappa_{\rm gal}$ is fixed at the canonical benchmark
+ ($\kappa_{\rm gal} = 9.6 \times 10^5$ mag from Paper 11) rather than tuned to JWST data, with the galaxy-sector
+ response $K_{\rm gal} = \kappa_{\rm gal}\ln 10/(2.5\,n_{\rm ref})$ fixed at $n_{\rm ref}=0.7$. At the same time, the $R_{\rm ML}$ functional form carries explicit structural priors on how the inference-channel response scales with mass, redshift, and potential depth; adopting the minimal theoretically motivated form and auditing sensitivity across alternative baselines (§3.8) separates the fixed coupling normalization from functional-form specification.
+ </p>
 
-  <div class="callout callout-info">
-    <p><strong>Testable Discriminants</strong></p>
-    <p>Future observations can constrain these structural assumptions:</p>
-    <ul>
-      <li>
-        <strong>Redshift scaling:</strong> If TEP is correct, the
-        $R_{\rm ML}$–dust correlation should strengthen at higher
-        redshift. Comparing $z = 7$–$8$ vs $z = 10$–$12$ samples tests
-        the $\sqrt{1+z}$ scaling.
-      </li>
-      <li>
-        <strong>Mass scaling:</strong> The $M^{2/3}$ potential scaling
-        predicts that $R_{\rm ML}$ correlations should be stronger in
-        massive halos. Stratifying by halo mass (via clustering or
-        kinematics) tests this prediction.
-      </li>
-      <li>
-        <strong>Functional form:</strong> The exponential form predicts
-        that $R_{\rm ML}$ effects should saturate in the deepest
-        potentials (where $\alpha \Phi \gtrsim 1$). Observing this
-        saturation would confirm the exponential over power-law
-        alternatives.
-      </li>
-    </ul>
-  </div>
+ <div class="callout callout-info">
+ <p><strong>Testable Discriminants</strong></p>
+ <p>Future observations can constrain these structural assumptions:</p>
+ <ul>
+ <li>
+ <strong>Redshift scaling:</strong> If TEP is correct, the
+ $R_{\rm ML}$–dust correlation should strengthen at higher
+ redshift. Comparing $z = 7$–$8$ vs $z = 10$–$12$ samples tests
+ the $\sqrt{1+z}$ scaling.
+ </li>
+ <li>
+ <strong>Mass scaling:</strong> The $M^{2/3}$ potential scaling
+ predicts that $R_{\rm ML}$ correlations should be stronger in
+ massive halos. Stratifying by halo mass (via clustering or
+ kinematics) tests this prediction.
+ </li>
+ <li>
+ <strong>Functional form:</strong> The exponential form predicts
+ that $R_{\rm ML}$ effects should saturate in the deepest
+ potentials (where $\alpha \Phi \gtrsim 1$). Observing this
+ saturation would confirm the exponential over power-law
+ alternatives.
+ </li>
+ </ul>
+ </div>
 
-  <h4>A.1.7 Relation to the Canonical TEP Cosmology</h4>
-  <p>
-    This paper does not use primordial BBN as an input to the JWST
-    inference. Earlier versions tested whether a conformal scalar could
-    remain perturbatively invisible during a conventional
-    radiation-dominated FLRW history. That calculation is kept only
-    as a historical compatibility check and is not the canonical TEP
-    early-universe interpretation. In the current framework, redshift
-    does not uniquely specify a universal local temperature-density
-    history, and the physical early-universe interpretation is supplied
-    by the static-space temporal-horizon and local-thermodynamic
-    constructions developed in TEP-TH and TEP-BBN.
-  </p>
-  <p>
-    The JWST result tested here requires only the mapping between
-    observer-inferred age and the environmental inference-channel response.
-    It does not depend on a primordial nucleosynthesis hypothesis.
-  </p>
+ <h4>A.1.7 Relation to the Canonical TEP Cosmology</h4>
+ <p>
+ This paper does not use primordial BBN as an input to the JWST
+ inference. Earlier versions tested whether a conformal scalar could
+ remain perturbatively invisible during a conventional
+ radiation-dominated FLRW history. That calculation is kept only
+ as a historical compatibility check and is not the canonical TEP
+ early-universe interpretation. In the current framework, redshift
+ does not uniquely specify a universal local temperature-density
+ history, and the physical early-universe interpretation is supplied
+ by the static-space temporal-horizon and local-thermodynamic
+ constructions developed in TEP-TH and TEP-BBN.
+ </p>
+ <p>
+ The JWST result tested here requires only the mapping between
+ observer-inferred age and the environmental inference-channel response.
+ It does not depend on a primordial nucleosynthesis hypothesis.
+ </p>
 
-  <p>
-    <strong>Linear Growth & $\sigma_8$:</strong> The growth of structure is
-    governed by the modified Jeans equation:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_jeans}
-    \ddot{\delta} + 2H\dot{\delta} - 4\pi G_{\rm eff} \bar{\rho}_m \delta
-    = 0
-    \end{equation}
-  </div>
-  <p>
-    where $G_{\rm eff} = G_N (1 + 2\beta_A^2)$ in the unscreened regime. For
-    an illustrative halo-scale screened effective coupling ($\beta_{A,\rm eff} \approx 0.58$ — a representative value at halo environmental depth, distinct from the $\sigma_8$-scale coupling below; bare $\beta_A = -1.0$, Paper 0 §2.2), the
-    effective gravity would be enhanced by a factor of $\sim 1.67$ in the unscreened regime.
-    Scale-independent integration yields $\sigma_8^{\rm TEP} \approx
-    3.40$—observationally ruled out by Planck ($\sigma_8 = 0.811 \pm
-    0.006$). This motivates the scale-dependent calculation below.
-  </p>
-  <p>
-    The scale-dependent calculation solves the growth ODE independently for
-    each Fourier mode $k$ with the full TEP-screened effective coupling $G_{\rm
-    eff}(k,z)/G_N = 1 + 2\beta_A^2 k^2/(k^2 + m_\phi(z)^2)$ (see §A.1.8.6).
-    The key constraint is:
-  </p>
-  <ul>
-    <li>
-      Suppression of the $k_8 = 0.785\,h$/Mpc mode requires $m_{\phi,0} \gg
-      k_8$: the scale-dependent scan (Step 135) requires $m_{\phi,0} \gtrsim
-      0.43\,h$/Mpc ($\lambda_C \lesssim 14.6\,h^{-1}$ Mpc) for $2\sigma$
-      consistency, with best fit $m_{\phi,0} = 100\,h$/Mpc ($\lambda_C =
-      0.063\,h^{-1}$ Mpc)
-    </li>
-    <li>
-      At that best fit, $\beta_{A,\rm eff}(k_8) = \beta_A\,k_8/\sqrt{k_8^2
-      + m_{\phi,0}^2} = 0.0079$, and
-      $\sigma_8^{\rm TEP} = 0.811$—identical to Planck
-    </li>
-    <li>
-      The predicted $f(z)\sigma_8(z)$ is indistinguishable from
-      $\Lambda$CDM ($\Delta\chi^2 &lt; 10^{-4}$ against 8 RSD data points)
-    </li>
-  </ul>
+ <p>
+ <strong>Linear Growth & $\sigma_8$:</strong> The growth of structure is
+ governed by the modified Jeans equation:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_jeans}
+ \ddot{\delta} + 2H\dot{\delta} - 4\pi G_{\rm eff} \bar{\rho}_m \delta
+ = 0
+ \end{equation}
+ </div>
+ <p>
+ where $G_{\rm eff} = G_N (1 + 2\beta_A^2)$ in the unscreened regime. For
+ an illustrative halo-scale screened effective coupling ($\beta_{A,\rm eff} \approx 0.58$ — a representative value at halo environmental depth, distinct from the $\sigma_8$-scale coupling below; bare $\beta_A = -1.0$, Paper 0 §2.2), the
+ effective gravity would be enhanced by a factor of $\sim 1.67$ in the unscreened regime.
+ Scale-independent integration yields $\sigma_8^{\rm TEP} \approx
+ 3.40$—observationally ruled out by Planck ($\sigma_8 = 0.811 \pm
+ 0.006$). This motivates the scale-dependent calculation below.
+ </p>
+ <p>
+ The scale-dependent calculation solves the growth ODE independently for
+ each Fourier mode $k$ with the full TEP-screened effective coupling $G_{\rm
+ eff}(k,z)/G_N = 1 + 2\beta_A^2 k^2/(k^2 + m_\phi(z)^2)$ (see §A.1.8.6).
+ The key constraint is:
+ </p>
+ <ul>
+ <li>
+ Suppression of the $k_8 = 0.785\,h$/Mpc mode requires $m_{\phi,0} \gg
+ k_8$: the scale-dependent scan (Step 135) requires $m_{\phi,0} \gtrsim
+ 0.43\,h$/Mpc ($\lambda_C \lesssim 14.6\,h^{-1}$ Mpc) for $2\sigma$
+ consistency, with best fit $m_{\phi,0} = 100\,h$/Mpc ($\lambda_C =
+ 0.063\,h^{-1}$ Mpc)
+ </li>
+ <li>
+ At that best fit, $\beta_{A,\rm eff}(k_8) = \beta_A\,k_8/\sqrt{k_8^2
+ + m_{\phi,0}^2} = 0.0079$, and
+ $\sigma_8^{\rm TEP} = 0.811$—identical to Planck
+ </li>
+ <li>
+ The predicted $f(z)\sigma_8(z)$ is indistinguishable from
+ $\Lambda$CDM ($\Delta\chi^2 &lt; 10^{-4}$ against 8 RSD data points)
+ </li>
+ </ul>
 
-  <h4>A.1.8 Effective Coupling Constraint from $\sigma_8$</h4>
-  <p>
-    The $\sigma_8$ constraint can be expressed directly as an upper bound on
-    the effective scalar-tensor coupling on linear scales. In the simplest
-    unscreened limit, $G_{\rm eff}/G_N = 1 + 2\beta_A^2$. Using the
-    linear-theory estimate and demanding agreement with Planck at 2$\sigma$
-    gives:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_sigma8_bound}
-    \beta_{A,\rm eff} \lesssim 5.5 \times 10^{-2}, \quad \frac{G_{\rm
-    eff}}{G_N} \lesssim 1.006
-    \end{equation}
-  </div>
-  <p>
-    This implies that any Temporal Shear responsible for the halo-scale
-    inference-channel response must be screened and/or short-ranged on $\sigma_8$
-    scales. In chameleon-like models this can occur via a thin-shell
-    suppression of the effective coupling; alternatively a finite Compton
-    wavelength produces TEP screening (topology pinning) beyond the topological correlation length.
-  </p>
+ <h4>A.1.8 Effective Coupling Constraint from $\sigma_8$</h4>
+ <p>
+ The $\sigma_8$ constraint can be expressed directly as an upper bound on
+ the effective scalar-tensor coupling on linear scales. In the simplest
+ unscreened limit, $G_{\rm eff}/G_N = 1 + 2\beta_A^2$. Using the
+ linear-theory estimate and demanding agreement with Planck at 2$\sigma$
+ gives:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_sigma8_bound}
+ \beta_{A,\rm eff} \lesssim 5.5 \times 10^{-2}, \quad \frac{G_{\rm
+ eff}}{G_N} \lesssim 1.006
+ \end{equation}
+ </div>
+ <p>
+ This implies that any Temporal Shear responsible for the halo-scale
+ inference-channel response must be screened and/or short-ranged on $\sigma_8$
+ scales. In chameleon-like models this can occur via a thin-shell
+ suppression of the effective coupling; alternatively a finite Compton
+ wavelength produces TEP screening (topology pinning) beyond the topological correlation length.
+ </p>
 
-  <h4>A.1.9 Scale-Dependent Screening: A Quantitative Model</h4>
-  <p>
-    The apparent tension between the halo-scale response (canonical $\kappa_{\rm gal}$ benchmark from Paper 11)
-    and the $\sigma_8$ constraint ($\beta_{A,\rm eff}
-    \lesssim 0.055$) is resolved by environment-dependent screening. This
-    section provides a quantitative model demonstrating how the required
-    $\sim 10\times$ suppression arises naturally from the characteristic
-    screening length associated with $\rho_T$.
-  </p>
+ <h4>A.1.9 Scale-Dependent Screening: A Quantitative Model</h4>
+ <p>
+ The apparent tension between the halo-scale response (canonical $\kappa_{\rm gal}$ benchmark from Paper 11)
+ and the $\sigma_8$ constraint ($\beta_{A,\rm eff}
+ \lesssim 0.055$) is resolved by environment-dependent screening. This
+ section provides a quantitative model demonstrating how the required
+ $\sim 10\times$ suppression arises naturally from the characteristic
+ screening length associated with $\rho_T$.
+ </p>
 
-  <h5>A.1.9.1 The Screening Factor</h5>
-  <p>
-    Screening arises when the scalar field configuration around a massive
-    body saturates, suppressing the effective Temporal Shear. The
-    degree of screening is measured by the dimensionless factor comparing
-    the ambient density $\rho$ to the saturation scale $\rho_T$:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_screening_factor}
-    S = \left(\frac{\rho}{\rho_T}\right)^{1/3}
-    \end{equation}
-  </div>
-  <p>
-    When $S \gg 1$, the ambient density exceeds the saturation scale, the
-    object is deeply screened, and GR is recovered; when $S \ll 1$, the
-    scalar field is active. The physical screening length is set by the
-    coherence scale $\lambda_T$ (the Compton wavelength at the ambient
-    density under the chameleon completion; equivalently the saturation scale $R_T$ under the TEP saturation-radius completion), which is constrained observationally via $\sigma_8$ and RSD
-    consistency. The specific dynamical origin of the saturation—whether
-    from a density-dependent effective mass (chameleon-type) or non-linear
-    derivative interactions (kinetic/DBI-type)—does not affect the
-    phenomenological hierarchy derived below (see §A.1.11 for discussion).
-  </p>
+ <h5>A.1.9.1 The Screening Factor</h5>
+ <p>
+ Screening arises when the scalar field configuration around a massive
+ body saturates, suppressing the effective Temporal Shear. The
+ degree of screening is measured by the dimensionless factor comparing
+ the ambient density $\rho$ to the saturation scale $\rho_T$:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_screening_factor}
+ S = \left(\frac{\rho}{\rho_T}\right)^{1/3}
+ \end{equation}
+ </div>
+ <p>
+ When $S \gg 1$, the ambient density exceeds the saturation scale, the
+ object is deeply screened, and GR is recovered; when $S \ll 1$, the
+ scalar field is active. The physical screening length is set by the
+ coherence scale $\lambda_T$ (the Compton wavelength at the ambient
+ density under the chameleon completion; equivalently the saturation scale $R_T$ under the TEP saturation-radius completion), which is constrained observationally via $\sigma_8$ and RSD
+ consistency. The specific dynamical origin of the saturation—whether
+ from a density-dependent effective mass (chameleon-type) or non-linear
+ derivative interactions (kinetic/DBI-type)—does not affect the
+ phenomenological hierarchy derived below (see §A.1.11 for discussion).
+ </p>
 
-  <h5>A.1.9.2 Numerical Estimates Across Environments</h5>
-  <p>
-    Adopting the Temporal Topology reference density $\rho_T \approx 20$ g/cm³, the
-    saturation radius and screening factor evaluate to:
-  </p>
-  <div class="data-table">
-    <table>
-      <caption>
-        Table A2: Screening Hierarchy by Environment
-      </caption>
-      <thead>
-        <tr>
-          <th>Environment</th>
-          <th>Density $\rho$ (g/cm³)</th>
-          <th>Screening Factor $S$</th>
-          <th>Screening Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Cosmic mean ($z=0$)</td>
-          <td>$\sim 10^{-30}$</td>
-          <td>$\sim 10^{-10}$</td>
-          <td>Unscreened</td>
-        </tr>
-        <tr>
-          <td>Galaxy cluster</td>
-          <td>$\sim 10^{-27}$</td>
-          <td>$\sim 10^{-9}$</td>
-          <td>Weakly screened</td>
-        </tr>
-        <tr>
-          <td>Galaxy halo (virial)</td>
-          <td>$\sim 10^{-26}$</td>
-          <td>$\sim 10^{-9}$</td>
-          <td>Weakly screened</td>
-        </tr>
-        <tr>
-          <td>Galaxy disk</td>
-          <td>$\sim 10^{-24}$</td>
-          <td>$\sim 10^{-8}$</td>
-          <td>Weakly screened</td>
-        </tr>
-        <tr>
-          <td>Earth</td>
-          <td>$\sim 5.5$</td>
-          <td>$\sim 0.66$</td>
-          <td>Transition regime</td>
-        </tr>
-        <tr>
-          <td>White dwarf</td>
-          <td>$\sim 10^{6}$</td>
-          <td>$\sim 50$</td>
-          <td>Strongly screened</td>
-        </tr>
-        <tr>
-          <td>Neutron star</td>
-          <td>$\sim 10^{14}$</td>
-          <td>$\sim 27{,}000$</td>
-          <td>Strongly screened (GR-like limit)</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+ <h5>A.1.9.2 Numerical Estimates Across Environments</h5>
+ <p>
+ Adopting the Temporal Topology reference density $\rho_T \approx 20$ g/cm³, the
+ saturation radius and screening factor evaluate to:
+ </p>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table A2: Screening Hierarchy by Environment
+ </caption>
+ <thead>
+ <tr>
+ <th>Environment</th>
+ <th>Density $\rho$ (g/cm³)</th>
+ <th>Screening Factor $S$</th>
+ <th>Screening Status</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Cosmic mean ($z=0$)</td>
+ <td>$\sim 10^{-30}$</td>
+ <td>$\sim 10^{-10}$</td>
+ <td>Unscreened</td>
+ </tr>
+ <tr>
+ <td>Galaxy cluster</td>
+ <td>$\sim 10^{-27}$</td>
+ <td>$\sim 10^{-9}$</td>
+ <td>Weakly screened</td>
+ </tr>
+ <tr>
+ <td>Galaxy halo (virial)</td>
+ <td>$\sim 10^{-26}$</td>
+ <td>$\sim 10^{-9}$</td>
+ <td>Weakly screened</td>
+ </tr>
+ <tr>
+ <td>Galaxy disk</td>
+ <td>$\sim 10^{-24}$</td>
+ <td>$\sim 10^{-8}$</td>
+ <td>Weakly screened</td>
+ </tr>
+ <tr>
+ <td>Earth</td>
+ <td>$\sim 5.5$</td>
+ <td>$\sim 0.66$</td>
+ <td>Transition regime</td>
+ </tr>
+ <tr>
+ <td>White dwarf</td>
+ <td>$\sim 10^{6}$</td>
+ <td>$\sim 50$</td>
+ <td>Strongly screened</td>
+ </tr>
+ <tr>
+ <td>Neutron star</td>
+ <td>$\sim 10^{14}$</td>
+ <td>$\sim 27{,}000$</td>
+ <td>Strongly screened (GR-like limit)</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
 
-  <h5>A.1.9.3 Screening Suppression on $\sigma_8$ Scales</h5>
-  <p>
-    The screening mechanism suppresses the scalar force on large scales
-    through the finite range of the scalar interaction. The effective
-    coupling on scale $R$ is suppressed when $R$ exceeds the characteristic
-    screening length. For structure formation on $\sigma_8$ scales ($R_8 =
-    8\,h^{-1}$ Mpc $\approx 11.4$ Mpc), the cosmic mean density
-    $\rho_{\text{mean}} \sim 10^{-30}$ g/cm³ gives a screening factor:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_s_cosmic}
-    S_{\text{cosmic}} =
-    \left(\frac{\rho_{\text{mean}}}{\rho_T}\right)^{1/3} \sim 10^{-10}
-    \end{equation}
-  </div>
-  <p>
-    This extremely small screening factor indicates that on cosmological
-    scales, the scalar field is essentially unscreened in the linear regime.
-    However, the effective coupling on $\sigma_8$ scales is suppressed by
-    the finite range of the scalar force. Adopting a characteristic
-    screening length $\lambda_s \sim 1$ Mpc (comparable to the soliton
-    radius at cosmic mean density), the effective coupling is:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_beta_eff_r8}
-    \beta_{A,\rm eff}(R_8) \approx \beta_A \times
-    \left(\frac{\lambda_s}{R_8}\right)^{1/2} \approx 0.58 \times 0.01
-    \approx 0.006
-    \end{equation}
-  </div>
-  <p>
-    This is well below the Planck 2$\sigma$ bound of $\beta_{A,\rm eff}
-    \lesssim 0.055$, demonstrating that the environment-dependent screening
-    produces the required $\sim 100\times$ reduction in effective coupling
-    on linear scales.
-  </p>
+ <h5>A.1.9.3 Screening Suppression on $\sigma_8$ Scales</h5>
+ <p>
+ The screening mechanism suppresses the scalar force on large scales
+ through the finite range of the scalar interaction. The effective
+ coupling on scale $R$ is suppressed when $R$ exceeds the characteristic
+ screening length. For structure formation on $\sigma_8$ scales ($R_8 =
+ 8\,h^{-1}$ Mpc $\approx 11.4$ Mpc), the cosmic mean density
+ $\rho_{\text{mean}} \sim 10^{-30}$ g/cm³ gives a screening factor:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_s_cosmic}
+ S_{\text{cosmic}} =
+ \left(\frac{\rho_{\text{mean}}}{\rho_T}\right)^{1/3} \sim 10^{-10}
+ \end{equation}
+ </div>
+ <p>
+ This extremely small screening factor indicates that on cosmological
+ scales, the scalar field is essentially unscreened in the linear regime.
+ However, the effective coupling on $\sigma_8$ scales is suppressed by
+ the finite range of the scalar force. Adopting a characteristic
+ screening length $\lambda_s \sim 1$ Mpc (comparable to the soliton
+ radius at cosmic mean density), the effective coupling is:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_beta_eff_r8}
+ \beta_{A,\rm eff}(R_8) \approx \beta_A \times
+ \left(\frac{\lambda_s}{R_8}\right)^{1/2} \approx 0.58 \times 0.01
+ \approx 0.006
+ \end{equation}
+ </div>
+ <p>
+ This is well below the Planck 2$\sigma$ bound of $\beta_{A,\rm eff}
+ \lesssim 0.055$, demonstrating that the environment-dependent screening
+ produces the required $\sim 100\times$ reduction in effective coupling
+ on linear scales.
+ </p>
 
-  <h5>A.1.9.4 Why Halo Scales Remain Unscreened</h5>
-  <p>
-    Within individual galaxy halos, the relevant scale is the virial radius
-    $R_{\rm vir} \sim 200$ kpc for a Milky Way-mass halo. At halo densities
-    ($\rho \sim 10^{-26}$ g/cm³), the screening factor is:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_s_halo}
-    S_{\text{halo}} = \left(\frac{\rho_{\text{halo}}}{\rho_T}\right)^{1/3}
-    \sim 10^{-9} \ll 1
-    \end{equation}
-  </div>
-  <p>
-    This extremely small screening factor indicates that galaxy halos are
-    deeply in the unscreened regime: the ambient density is far below the
-    saturation scale $\rho_T$, so the scalar field does not saturate
-    across the halo. The inference-channel
-    response $R_{\rm ML}$ depends on the scalar field value $\phi$, not the
-    force. The field profile tracks the potential (Appendix A.1.3), and the
-    conformal clock-rate modification $A(\phi)$ operates locally without
-    requiring the object to be embedded within a saturated core.
-  </p>
+ <h5>A.1.9.4 Why Halo Scales Remain Unscreened</h5>
+ <p>
+ Within individual galaxy halos, the relevant scale is the virial radius
+ $R_{\rm vir} \sim 200$ kpc for a Milky Way-mass halo. At halo densities
+ ($\rho \sim 10^{-26}$ g/cm³), the screening factor is:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_s_halo}
+ S_{\text{halo}} = \left(\frac{\rho_{\text{halo}}}{\rho_T}\right)^{1/3}
+ \sim 10^{-9} \ll 1
+ \end{equation}
+ </div>
+ <p>
+ This extremely small screening factor indicates that galaxy halos are
+ deeply in the unscreened regime: the ambient density is far below the
+ saturation scale $\rho_T$, so the scalar field does not saturate
+ across the halo. The inference-channel
+ response $R_{\rm ML}$ depends on the scalar field value $\phi$, not the
+ force. The field profile tracks the potential (Appendix A.1.3), and the
+ conformal clock-rate modification $A(\phi)$ operates locally without
+ requiring the object to be embedded within a saturated core.
+ </p>
 
-  <h5>A.1.9.5 The Two-Scale Picture</h5>
-  <p>The TEP framework thus operates in two distinct regimes:</p>
-  <ul>
-    <li>
-      <strong>Linear scales ($\gtrsim 8\,h^{-1}$ Mpc):</strong> The scalar
-      force is suppressed by the finite screening length, ensuring
-      $\sigma_8$ remains consistent with Planck. Structure formation
-      proceeds as in $\Lambda$CDM.
-    </li>
-    <li>
-      <strong>Halo scales ($\lesssim 1$ Mpc):</strong> The scalar field
-      tracks the local potential, producing environment-dependent clock
-      rates. The inference-channel response $R_{\rm ML}$ modifies the
-      observer-side mapping from photometry to stellar age and mass
-      without requiring long-range Temporal Shear.
-    </li>
-  </ul>
+ <h5>A.1.9.5 The Two-Scale Picture</h5>
+ <p>The TEP framework thus operates in two distinct regimes:</p>
+ <ul>
+ <li>
+ <strong>Linear scales ($\gtrsim 8\,h^{-1}$ Mpc):</strong> The scalar
+ force is suppressed by the finite screening length, ensuring
+ $\sigma_8$ remains consistent with Planck. Structure formation
+ proceeds as in $\Lambda$CDM.
+ </li>
+ <li>
+ <strong>Halo scales ($\lesssim 1$ Mpc):</strong> The scalar field
+ tracks the local potential, producing environment-dependent clock
+ rates. The inference-channel response $R_{\rm ML}$ modifies the
+ observer-side mapping from photometry to stellar age and mass
+ without requiring long-range Temporal Shear.
+ </li>
+ </ul>
 
-  <p>
-    <strong>Is this Scale Separation Fine-Tuned?</strong> A common critique
-    of screened scalar-tensor theories is that they require fine-tuning to
-    simultaneously satisfy Solar System (strongly screened, GR-like limit), linear structure
-    (suppressed), and galactic halo (unscreened) constraints. However, this
-    scale separation is not an ad-hoc arrangement; it emerges mathematically
-    from the density-dependent Temporal Topology radius. Because the background cosmic
-    density ($\rho_{\rm mean} \sim 10^{-30}$ g/cm³) is vastly lower than
-    galactic halo densities ($\rho_{\rm halo} \sim 10^{-26}$ g/cm³), which
-    are in turn vastly lower than compact object densities
-    ($\rho_{\text{WD}} \sim 10^{6}$ g/cm³), the screening factor $S \propto
-    \rho^{1/3}$ inherently spans over 15 orders of magnitude. The fact that
-    Earth ($\rho \approx 5.5$ g/cm³) sits near the reference density $\rho_T
-    \approx 20$ g/cm³ is what makes GNSS clock comparisons sensitive to the
-    scalar field, while binary pulsars at $\rho \sim 10^{14}$ g/cm³ are
-    fully screened. This hierarchy is a direct consequence of a single
-    parameter $\rho_T$, not multiple tuned scales.
-  </p>
+ <p>
+ <strong>Is this Scale Separation Fine-Tuned?</strong> A common critique
+ of screened scalar-tensor theories is that they require fine-tuning to
+ simultaneously satisfy Solar System (strongly screened, GR-like limit), linear structure
+ (suppressed), and galactic halo (unscreened) constraints. However, this
+ scale separation is not an ad-hoc arrangement; it emerges mathematically
+ from the density-dependent Temporal Topology radius. Because the background cosmic
+ density ($\rho_{\rm mean} \sim 10^{-30}$ g/cm³) is vastly lower than
+ galactic halo densities ($\rho_{\rm halo} \sim 10^{-26}$ g/cm³), which
+ are in turn vastly lower than compact object densities
+ ($\rho_{\text{WD}} \sim 10^{6}$ g/cm³), the screening factor $S \propto
+ \rho^{1/3}$ inherently spans over 15 orders of magnitude. The fact that
+ Earth ($\rho \approx 5.5$ g/cm³) sits near the reference density $\rho_T
+ \approx 20$ g/cm³ is what makes GNSS clock comparisons sensitive to the
+ scalar field, while binary pulsars at $\rho \sim 10^{14}$ g/cm³ are
+ fully screened. This hierarchy is a direct consequence of a single
+ parameter $\rho_T$, not multiple tuned scales.
+ </p>
 
-  <div class="callout callout-info">
-    <p><strong>Summary: Resolving the $\sigma_8$ Tension</strong></p>
-    <p>
-      The apparent conflict between halo-scale response (canonical $\kappa_{\rm gal}$ benchmark from Paper 11)
-      and $\beta_{A,\rm eff} \lesssim 0.055$ (Planck $\sigma_8$
-      constraint) is resolved by:
-    </p>
-    <ol>
-      <li>
-        <strong>Environment-dependent screening:</strong> The Temporal Topology radius
-        produces a screening factor $S \propto \rho^{1/3}$ that
-        suppresses the scalar force on linear scales by factors of $\sim
-        100$.
-      </li>
-      <li>
-        <strong>Local field tracking:</strong> The inference-channel response
-        $R_{\rm ML}$ is driven by the local scalar field
-        value, which tracks the gravitational potential within halos
-        regardless of the long-range force behavior. $R_{\rm ML}$ is not
-        identified with the conformal clock factor $A(\phi)$; it is the
-        observer-side transfer that the standard isochrony pipeline
-        misattributes to older stellar populations.
-      </li>
-      <li>
-        <strong>Scale separation:</strong> Linear-scale growth probes
-        the force law; halo-scale stellar evolution probes the field
-        value. These are distinct observables with different screening
-        behaviors.
-      </li>
-    </ol>
-    <p>
-      <strong>Testable prediction:</strong> Weak lensing surveys (Euclid,
-      Rubin, Roman) should find $\Lambda$CDM-consistent growth on $\gtrsim
-      10$ Mpc scales, with potential deviations confined to cluster cores
-      and galaxy halos where the screening factor is small.
-    </p>
-  </div>
+ <div class="callout callout-info">
+ <p><strong>Summary: Resolving the $\sigma_8$ Tension</strong></p>
+ <p>
+ The apparent conflict between halo-scale response (canonical $\kappa_{\rm gal}$ benchmark from Paper 11)
+ and $\beta_{A,\rm eff} \lesssim 0.055$ (Planck $\sigma_8$
+ constraint) is resolved by:
+ </p>
+ <ol>
+ <li>
+ <strong>Environment-dependent screening:</strong> The Temporal Topology radius
+ produces a screening factor $S \propto \rho^{1/3}$ that
+ suppresses the scalar force on linear scales by factors of $\sim
+ 100$.
+ </li>
+ <li>
+ <strong>Local field tracking:</strong> The inference-channel response
+ $R_{\rm ML}$ is driven by the local scalar field
+ value, which tracks the gravitational potential within halos
+ regardless of the long-range force behavior. $R_{\rm ML}$ is not
+ identified with the conformal clock factor $A(\phi)$; it is the
+ observer-side transfer that the standard isochrony pipeline
+ misattributes to older stellar populations.
+ </li>
+ <li>
+ <strong>Scale separation:</strong> Linear-scale growth probes
+ the force law; halo-scale stellar evolution probes the field
+ value. These are distinct observables with different screening
+ behaviors.
+ </li>
+ </ol>
+ <p>
+ <strong>Testable prediction:</strong> Weak lensing surveys (Euclid,
+ Rubin, Roman) should find $\Lambda$CDM-consistent growth on $\gtrsim
+ 10$ Mpc scales, with potential deviations confined to cluster cores
+ and galaxy halos where the screening factor is small.
+ </p>
+ </div>
 
-  <h5>A.1.9.6 Quantitative Scale-Dependent Growth Calculation</h5>
-  <p>
-    To move beyond the analytic estimates above, the full scale-dependent
-    growth equation is solved numerically. For each Fourier mode $k$, the
-    growth ODE is:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_growth_ode}
-    D''(a) + \left(\frac{3}{a} + \frac{E'}{E}\right) D'(a) -
-    \frac{3}{2}\frac{\Omega_m(a)}{a^2}\frac{G_{\rm eff}(k,z)}{G_N} D(a) =
-    0
-    \end{equation}
-  </div>
-  <p>with the scale-dependent coupling incorporating the screening length:</p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_geff_tep_screened}
-    \frac{G_{\rm eff}(k,z)}{G_N} = 1 + 2\beta^2 \frac{k^2}{k^2 +
-    m_\phi(z)^2}
-    \end{equation}
-  </div>
-  <p>
-    where $\beta$ is the bare scalar coupling ($\beta = 1.0$ in the fiducial
-    computation), $m_\phi(z) = 1/\lambda_s(z)$ is the scalar-field mass
-    (inverse Compton wavelength), and $\lambda_s(z)$ is the screening length
-    that evolves with redshift as the cosmic mean density changes. On scales
-    $k \gg m_\phi$ (inside the Compton wavelength), $G_{\rm eff} \to
-    G_N(1+2\beta^2)$; on scales $k \ll m_\phi$ (outside), $G_{\rm eff} \to
-    G_N$. The effective coupling at $k_8 = 0.79\,h$/Mpc is $\beta_{\rm eff}
-    = \beta \cdot k_8/\sqrt{k_8^2 + m_\phi^2} \approx 0.0079$ at the
-    best-fit $m_{\phi,0} = 100\,h$/Mpc (Step 135), yielding
-    $G_{\rm eff}/G_N = 1 + 2\beta_{\rm eff}^2 \approx 1.00012$ — well below
-    the Planck bound of $\lesssim 1.006$. This is solved over a grid of 500
-    $k$-modes from $10^{-4}$ to $50\,h$/Mpc, with initial conditions
-    $D(a_i) = a_i$ at $a_i = 10^{-3}$ (matching CMB normalization). The
-    matter power spectrum ratio is $P_{\rm TEP}(k)/P_{\Lambda{\rm CDM}}(k) =
-    [D_{\rm TEP}(k,a{=}1)/D_{\Lambda{\rm CDM}}(a{=}1)]^2$, and $\sigma_8$ is
-    computed by integrating over the Eisenstein &amp; Hu (1998) transfer
-    function with a top-hat window at $R = 8\,h^{-1}$ Mpc.
-  </p>
+ <h5>A.1.9.6 Quantitative Scale-Dependent Growth Calculation</h5>
+ <p>
+ To move beyond the analytic estimates above, the full scale-dependent
+ growth equation is solved numerically. For each Fourier mode $k$, the
+ growth ODE is:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_growth_ode}
+ D''(a) + \left(\frac{3}{a} + \frac{E'}{E}\right) D'(a) -
+ \frac{3}{2}\frac{\Omega_m(a)}{a^2}\frac{G_{\rm eff}(k,z)}{G_N} D(a) =
+ 0
+ \end{equation}
+ </div>
+ <p>with the scale-dependent coupling incorporating the screening length:</p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_geff_tep_screened}
+ \frac{G_{\rm eff}(k,z)}{G_N} = 1 + 2\beta^2 \frac{k^2}{k^2 +
+ m_\phi(z)^2}
+ \end{equation}
+ </div>
+ <p>
+ where $\beta$ is the bare scalar coupling ($\beta = 1.0$ in the fiducial
+ computation), $m_\phi(z) = 1/\lambda_s(z)$ is the scalar-field mass
+ (inverse Compton wavelength), and $\lambda_s(z)$ is the screening length
+ that evolves with redshift as the cosmic mean density changes. On scales
+ $k \gg m_\phi$ (inside the Compton wavelength), $G_{\rm eff} \to
+ G_N(1+2\beta^2)$; on scales $k \ll m_\phi$ (outside), $G_{\rm eff} \to
+ G_N$. The effective coupling at $k_8 = 0.79\,h$/Mpc is $\beta_{\rm eff}
+ = \beta \cdot k_8/\sqrt{k_8^2 + m_\phi^2} \approx 0.0079$ at the
+ best-fit $m_{\phi,0} = 100\,h$/Mpc (Step 135), yielding
+ $G_{\rm eff}/G_N = 1 + 2\beta_{\rm eff}^2 \approx 1.00012$ — well below
+ the Planck bound of $\lesssim 1.006$. This is solved over a grid of 500
+ $k$-modes from $10^{-4}$ to $50\,h$/Mpc, with initial conditions
+ $D(a_i) = a_i$ at $a_i = 10^{-3}$ (matching CMB normalization). The
+ matter power spectrum ratio is $P_{\rm TEP}(k)/P_{\Lambda{\rm CDM}}(k) =
+ [D_{\rm TEP}(k,a{=}1)/D_{\Lambda{\rm CDM}}(a{=}1)]^2$, and $\sigma_8$ is
+ computed by integrating over the Eisenstein &amp; Hu (1998) transfer
+ function with a top-hat window at $R = 8\,h^{-1}$ Mpc.
+ </p>
 
-  <p><strong>Results:</strong></p>
-  <div class="data-table">
-    <table>
-      <caption>
-        Table A3: Scale-Dependent Growth Results
-      </caption>
-      <thead>
-        <tr>
-          <th>Quantity</th>
-          <th>Value</th>
-          <th>Comparison</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>$\lambda_s$ (screening length)</td>
-          <td>$\sim 1$ Mpc</td>
-          <td>Characteristic soliton scale at cosmic density</td>
-        </tr>
-        <tr>
-          <td>$\sigma_8^{\rm TEP}$ (screened)</td>
-          <td>$0.811$</td>
-          <td>Planck: $0.811 \pm 0.006$</td>
-        </tr>
-        <tr>
-          <td>$\beta_{\rm eff}$ at $k_8 = 0.79\,h$/Mpc</td>
-          <td>$0.008$</td>
-          <td>
-            Effective coupling after screening; $\beta_{\rm eff} = \beta \cdot k_8/\sqrt{k_8^2 + m_\phi^2}$
-          </td>
-        </tr>
-        <tr>
-          <td>$G_{\rm eff}/G_N$ at $k_8$</td>
-          <td>$1.00012$</td>
-          <td>Planck bound: $\lesssim 1.006$</td>
-        </tr>
-        <tr>
-          <td>$\sigma_8^{\rm TEP}$ (unscreened)</td>
-          <td>$3.4$</td>
-          <td>Ruled out by $> 400\sigma$</td>
-        </tr>
-        <tr>
-          <td>RSD $\chi^2$ ($\Lambda$CDM)</td>
-          <td>$7.49 / 8$</td>
-          <td>—</td>
-        </tr>
-        <tr>
-          <td>RSD $\chi^2$ (TEP screened)</td>
-          <td>$7.49 / 8$</td>
-          <td>$\Delta\chi^2 &lt; 10^{-4}$</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+ <p><strong>Results:</strong></p>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table A3: Scale-Dependent Growth Results
+ </caption>
+ <thead>
+ <tr>
+ <th>Quantity</th>
+ <th>Value</th>
+ <th>Comparison</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>$\lambda_s$ (screening length)</td>
+ <td>$\sim 1$ Mpc</td>
+ <td>Characteristic soliton scale at cosmic density</td>
+ </tr>
+ <tr>
+ <td>$\sigma_8^{\rm TEP}$ (screened)</td>
+ <td>$0.811$</td>
+ <td>Planck: $0.811 \pm 0.006$</td>
+ </tr>
+ <tr>
+ <td>$\beta_{\rm eff}$ at $k_8 = 0.79\,h$/Mpc</td>
+ <td>$0.008$</td>
+ <td>
+ Effective coupling after screening; $\beta_{\rm eff} = \beta \cdot k_8/\sqrt{k_8^2 + m_\phi^2}$
+ </td>
+ </tr>
+ <tr>
+ <td>$G_{\rm eff}/G_N$ at $k_8$</td>
+ <td>$1.00012$</td>
+ <td>Planck bound: $\lesssim 1.006$</td>
+ </tr>
+ <tr>
+ <td>$\sigma_8^{\rm TEP}$ (unscreened)</td>
+ <td>$3.4$</td>
+ <td>Ruled out by $> 400\sigma$</td>
+ </tr>
+ <tr>
+ <td>RSD $\chi^2$ ($\Lambda$CDM)</td>
+ <td>$7.49 / 8$</td>
+ <td>—</td>
+ </tr>
+ <tr>
+ <td>RSD $\chi^2$ (TEP screened)</td>
+ <td>$7.49 / 8$</td>
+ <td>$\Delta\chi^2 &lt; 10^{-4}$</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
 
-  <p>
-    The computation confirms the analytic screening argument quantitatively:
-    the characteristic screening length at cosmic mean density is
-    sufficiently short that $\sigma_8$-scale fluctuations grow as in
-    $\Lambda$CDM. The TEP inference-channel response ($R_{\rm ML}$) is driven by
-    the local scalar field value within halos, not through
-    the long-range Temporal Shear that drives structure growth.
-  </p>
+ <p>
+ The computation confirms the analytic screening argument quantitatively:
+ the characteristic screening length at cosmic mean density is
+ sufficiently short that $\sigma_8$-scale fluctuations grow as in
+ $\Lambda$CDM. The TEP inference-channel response ($R_{\rm ML}$) is driven by
+ the local scalar field value within halos, not through
+ the long-range Temporal Shear that drives structure growth.
+ </p>
 
-  <p>
-    <strong>Observational Implications:</strong> The required suppression
-    predicts:
-  </p>
-  <ul>
-    <li>
-      <strong>Void statistics:</strong> Linear-regime growth on
-      tens-of-Mpc scales should remain close to $\Lambda$CDM.
-    </li>
-    <li>
-      <strong>Galaxy-galaxy lensing:</strong> Any enhancement should
-      transition to standard gravity beyond a characteristic
-      screening/range scale.
-    </li>
-    <li>
-      <strong>Cluster profiles:</strong> Deviations from NFW fits, if
-      present, should be confined to radii comparable to the
-      screening/range scale.
-    </li>
-  </ul>
-  <p>
-    These predictions are testable with Euclid, Rubin, and Roman weak
-    lensing surveys.
-  </p>
+ <p>
+ <strong>Observational Implications:</strong> The required suppression
+ predicts:
+ </p>
+ <ul>
+ <li>
+ <strong>Void statistics:</strong> Linear-regime growth on
+ tens-of-Mpc scales should remain close to $\Lambda$CDM.
+ </li>
+ <li>
+ <strong>Galaxy-galaxy lensing:</strong> Any enhancement should
+ transition to standard gravity beyond a characteristic
+ screening/range scale.
+ </li>
+ <li>
+ <strong>Cluster profiles:</strong> Deviations from NFW fits, if
+ present, should be confined to radii comparable to the
+ screening/range scale.
+ </li>
+ </ul>
+ <p>
+ These predictions are testable with Euclid, Rubin, and Roman weak
+ lensing surveys.
+ </p>
 
-  <h5>A.1.9.7 Semi-Analytic CMB Power Spectrum Computation</h5>
-  <p>
-    Alongside the completed native <code>hi_class</code> Boltzmann integrations in Paper 18 (which test Planck TTTEEE, lensing, and $\sigma_8$ consistency on the screened active-scalar branch and separately evaluate a conditional zero-separate-particle-CDM Causal Area Reciprocity effective-fluid fixed point, with independent native scalar routing still open; Paper 0 §8), a standalone semi-analytic computation of the CMB
-    TT angular power spectrum deviations was performed inside this repository. This uses the
-    Eisenstein &amp; Hu (1998) transfer function, the scale-dependent growth
-    ODE from §A.1.9.6, and perturbative ISW/lensing corrections to estimate
-    $\Delta C_\ell / C_\ell$ across $\ell = 2$–$2500$.
-  </p>
-  <p>
-    <strong>Method:</strong> For each screening length parameter
-    $\lambda_s$, the matter power spectrum ratio $P_{\rm
-    TEP}(k)/P_{\Lambda{\rm CDM}}(k)$ is computed from the full
-    scale-dependent growth ODE. The CMB TT deviations arise through two
-    channels: (1) the integrated Sachs-Wolfe (ISW) effect at $\ell \lesssim
-    50$, proportional to changes in the growth rate, and (2) CMB lensing at
-    $\ell \gtrsim 500$, proportional to $\sigma_8^2$ deviations. Primary
-    acoustic peaks ($100 \lesssim \ell \lesssim 2000$) are generated at $z
-    \sim 1089$ where the scalar field is frozen ($T^\mu_\mu \approx 0$
-    during radiation domination; §A.1.7) and are therefore unmodified.
-  </p>
+ <h5>A.1.9.7 Semi-Analytic CMB Power Spectrum Computation</h5>
+ <p>
+ Alongside the completed native <code>hi_class</code> Boltzmann integrations in Paper 18 (which test Planck TTTEEE, lensing, and $\sigma_8$ consistency on the screened active-scalar branch and separately evaluate a conditional zero-separate-particle-CDM Causal Area Reciprocity effective-fluid fixed point, with independent native scalar routing still open; Paper 0 §8), a standalone semi-analytic computation of the CMB
+ TT angular power spectrum deviations was performed inside this repository. This uses the
+ Eisenstein &amp; Hu (1998) transfer function, the scale-dependent growth
+ ODE from §A.1.9.6, and perturbative ISW/lensing corrections to estimate
+ $\Delta C_\ell / C_\ell$ across $\ell = 2$–$2500$.
+ </p>
+ <p>
+ <strong>Method:</strong> For each screening length parameter
+ $\lambda_s$, the matter power spectrum ratio $P_{\rm
+ TEP}(k)/P_{\Lambda{\rm CDM}}(k)$ is computed from the full
+ scale-dependent growth ODE. The CMB TT deviations arise through two
+ channels: (1) the integrated Sachs-Wolfe (ISW) effect at $\ell \lesssim
+ 50$, proportional to changes in the growth rate, and (2) CMB lensing at
+ $\ell \gtrsim 500$, proportional to $\sigma_8^2$ deviations. Primary
+ acoustic peaks ($100 \lesssim \ell \lesssim 2000$) are generated at $z
+ \sim 1089$ where the scalar field is frozen ($T^\mu_\mu \approx 0$
+ during radiation domination; §A.1.7) and are therefore unmodified.
+ </p>
 
-  <div class="data-table">
-    <table>
-      <caption>
-        Table A4: CMB Power Spectrum Deviations under TEP
-      </caption>
-      <thead>
-        <tr>
-          <th>$\lambda_s$ [Mpc]</th>
-          <th>$\sigma_8^{\rm TEP}$</th>
-          <th>Tension [$\sigma$]</th>
-          <th>max $|\Delta C_\ell / C_\ell|$</th>
-          <th>Planck 2$\sigma$?</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>10</td>
-          <td>0.926</td>
-          <td>19.2</td>
-          <td>$2.9 \times 10^{-2}$</td>
-          <td>&#10008;</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>0.820</td>
-          <td>1.5</td>
-          <td>$2.2 \times 10^{-3}$</td>
-          <td>&#10004;</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>0.813</td>
-          <td>0.3</td>
-          <td>$4.6 \times 10^{-4}$</td>
-          <td>&#10004;</td>
-        </tr>
-        <tr>
-          <td><strong>1.0</strong></td>
-          <td><strong>0.8116</strong></td>
-          <td><strong>0.10</strong></td>
-          <td>$\mathbf{1.5 \times 10^{-3}}$</td>
-          <td><strong>&#10004;</strong></td>
-        </tr>
-        <tr>
-          <td>0.5</td>
-          <td>0.8112</td>
-          <td>0.03</td>
-          <td>$3.9 \times 10^{-4}$</td>
-          <td>&#10004;</td>
-        </tr>
-        <tr>
-          <td>0.2</td>
-          <td>0.8110</td>
-          <td>0.00</td>
-          <td>$6.3 \times 10^{-5}$</td>
-          <td>&#10004;</td>
-        </tr>
-        <tr>
-          <td>0.1</td>
-          <td>0.8110</td>
-          <td>0.00</td>
-          <td>$1.6 \times 10^{-5}$</td>
-          <td>&#10004;</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    The pipeline-verified effective coupling at $k_8$ is $\beta_{\rm eff}
-    \approx 0.0079$ (step 135, at the best-fit $m_{\phi,0} = 100\,h$/Mpc), giving $G_{\rm eff}/G_N = 1 + 2\beta_{\rm
-    eff}^2 \approx 1.00012$ — well
-    below the Planck bound of $\lesssim 1.006$ (Table A3). The
-    $\sigma_8^{\rm TEP}$ and CMB deviation values in Table A4 are computed
-    from the scale-dependent growth ODE with the screened coupling; they
-    do not require an unsuppressed $G_{\rm eff}/G_N$.
-  </p>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table A4: CMB Power Spectrum Deviations under TEP
+ </caption>
+ <thead>
+ <tr>
+ <th>$\lambda_s$ [Mpc]</th>
+ <th>$\sigma_8^{\rm TEP}$</th>
+ <th>Tension [$\sigma$]</th>
+ <th>max $|\Delta C_\ell / C_\ell|$</th>
+ <th>Planck 2$\sigma$?</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>10</td>
+ <td>0.926</td>
+ <td>19.2</td>
+ <td>$2.9 \times 10^{-2}$</td>
+ <td>&#10008;</td>
+ </tr>
+ <tr>
+ <td>5</td>
+ <td>0.820</td>
+ <td>1.5</td>
+ <td>$2.2 \times 10^{-3}$</td>
+ <td>&#10004;</td>
+ </tr>
+ <tr>
+ <td>2</td>
+ <td>0.813</td>
+ <td>0.3</td>
+ <td>$4.6 \times 10^{-4}$</td>
+ <td>&#10004;</td>
+ </tr>
+ <tr>
+ <td><strong>1.0</strong></td>
+ <td><strong>0.8116</strong></td>
+ <td><strong>0.10</strong></td>
+ <td>$\mathbf{1.5 \times 10^{-3}}$</td>
+ <td><strong>&#10004;</strong></td>
+ </tr>
+ <tr>
+ <td>0.5</td>
+ <td>0.8112</td>
+ <td>0.03</td>
+ <td>$3.9 \times 10^{-4}$</td>
+ <td>&#10004;</td>
+ </tr>
+ <tr>
+ <td>0.2</td>
+ <td>0.8110</td>
+ <td>0.00</td>
+ <td>$6.3 \times 10^{-5}$</td>
+ <td>&#10004;</td>
+ </tr>
+ <tr>
+ <td>0.1</td>
+ <td>0.8110</td>
+ <td>0.00</td>
+ <td>$1.6 \times 10^{-5}$</td>
+ <td>&#10004;</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ <p>
+ The pipeline-verified effective coupling at $k_8$ is $\beta_{\rm eff}
+ \approx 0.0079$ (step 135, at the best-fit $m_{\phi,0} = 100\,h$/Mpc), giving $G_{\rm eff}/G_N = 1 + 2\beta_{\rm
+ eff}^2 \approx 1.00012$ — well
+ below the Planck bound of $\lesssim 1.006$ (Table A3). The
+ $\sigma_8^{\rm TEP}$ and CMB deviation values in Table A4 are computed
+ from the scale-dependent growth ODE with the screened coupling; they
+ do not require an unsuppressed $G_{\rm eff}/G_N$.
+ </p>
 
-  <p>
-    <strong>Key results:</strong> Planck consistency ($2\sigma$) requires
-    $\lambda_s \lesssim 5$ Mpc. At the fiducial $\lambda_s = 1.0$ Mpc:
-    $\sigma_8^{\rm TEP} = 0.8116$ ($0.10\sigma$ from Planck), max $|\Delta
-    C_\ell / C_\ell| = 1.5 \times 10^{-3}$ — well below Planck error bars at
-    all multipoles. The RSD comparison ($f\sigma_8(z)$ at 6 redshifts) shows
-    deviations $&lt; 0.1\%$ from $\Lambda$CDM for all $\lambda_s \lesssim 2$
-    Mpc.
-  </p>
+ <p>
+ <strong>Key results:</strong> Planck consistency ($2\sigma$) requires
+ $\lambda_s \lesssim 5$ Mpc. At the fiducial $\lambda_s = 1.0$ Mpc:
+ $\sigma_8^{\rm TEP} = 0.8116$ ($0.10\sigma$ from Planck), max $|\Delta
+ C_\ell / C_\ell| = 1.5 \times 10^{-3}$ — well below Planck error bars at
+ all multipoles. The RSD comparison ($f\sigma_8(z)$ at 6 redshifts) shows
+ deviations $&lt; 0.1\%$ from $\Lambda$CDM for all $\lambda_s \lesssim 2$
+ Mpc.
+ </p>
 
-  <div class="callout callout-info">
-    <p><strong>Note: Semi-Analytic vs CAMB Comparison</strong></p>
-    <p>
-      The semi-analytic computation above uses Eisenstein &amp; Hu
-      transfer functions and perturbative ISW/lensing corrections. It has
-      been superseded by the CAMB-based late-time propagation in §A.1.9.8
-      below, which confirms all results to better than 1% on deviations.
-    </p>
-  </div>
+ <div class="callout callout-info">
+ <p><strong>Note: Semi-Analytic vs CAMB Comparison</strong></p>
+ <p>
+ The semi-analytic computation above uses Eisenstein &amp; Hu
+ transfer functions and perturbative ISW/lensing corrections. It has
+ been superseded by the CAMB-based late-time propagation in §A.1.9.8
+ below, which confirms all results to better than 1% on deviations.
+ </p>
+ </div>
 
-  <h5>A.1.9.8 CAMB-Based Late-Time Propagation</h5>
-  <p>
-    To close the theoretical gap identified in §4.5 item 4, a
-    CAMB-based late-time propagation was performed using CAMB v1.6.5. CAMB
-    computes the exact lensed $C_\ell^{TT/EE/TE}$ and lensing potential
-    spectra for the $\Lambda$CDM baseline. The TEP screening is incorporated
-    through the scale-dependent effective gravitational coupling $G_{\rm
-    eff}(k,z)/G_N = 1 + 2\beta^2 k^2/(k^2 + m_\phi(z)^2)$, with the
-    growth ODE solved for 200 $k$-modes and modifications propagated through
-    the ISW and lensing channels. The standard $\Lambda$CDM Boltzmann
-    hierarchy for the photon-baryon fluid is retained unmodified; only the
-    late-time growth is altered by the screened scalar coupling.
-  </p>
+ <h5>A.1.9.8 CAMB-Based Late-Time Propagation</h5>
+ <p>
+ To close the theoretical gap identified in §4.5 item 4, a
+ CAMB-based late-time propagation was performed using CAMB v1.6.5. CAMB
+ computes the exact lensed $C_\ell^{TT/EE/TE}$ and lensing potential
+ spectra for the $\Lambda$CDM baseline. The TEP screening is incorporated
+ through the scale-dependent effective gravitational coupling $G_{\rm
+ eff}(k,z)/G_N = 1 + 2\beta^2 k^2/(k^2 + m_\phi(z)^2)$, with the
+ growth ODE solved for 200 $k$-modes and modifications propagated through
+ the ISW and lensing channels. The standard $\Lambda$CDM Boltzmann
+ hierarchy for the photon-baryon fluid is retained unmodified; only the
+ late-time growth is altered by the screened scalar coupling.
+ </p>
 
-  <div class="data-table">
-    <table>
-      <caption>
-        Table A5: CAMB-Based Late-Time Propagation Results
-      </caption>
-      <thead>
-        <tr>
-          <th>$\lambda_s$ [Mpc]</th>
-          <th>$\sigma_8^{\rm TEP}$</th>
-          <th>Tension [$\sigma$]</th>
-          <th>max $|\Delta C_\ell / C_\ell|^{TT}$</th>
-          <th>Planck 2$\sigma$?</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>10</td>
-          <td>0.8406</td>
-          <td>4.94</td>
-          <td>$7.3 \times 10^{-3}$</td>
-          <td>&#10008;</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>0.8219</td>
-          <td>1.82</td>
-          <td>$2.7 \times 10^{-3}$</td>
-          <td>&#10004;</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>0.8133</td>
-          <td>0.38</td>
-          <td>$5.6 \times 10^{-4}$</td>
-          <td>&#10004;</td>
-        </tr>
-        <tr>
-          <td><strong>1.0</strong></td>
-          <td><strong>0.8116</strong></td>
-          <td><strong>0.10</strong></td>
-          <td>$\mathbf{1.5 \times 10^{-4}}$</td>
-          <td><strong>&#10004;</strong></td>
-        </tr>
-        <tr>
-          <td>0.5</td>
-          <td>0.8112</td>
-          <td>0.03</td>
-          <td>$3.9 \times 10^{-5}$</td>
-          <td>&#10004;</td>
-        </tr>
-        <tr>
-          <td>0.2</td>
-          <td>0.8110</td>
-          <td>0.00</td>
-          <td>$6.3 \times 10^{-6}$</td>
-          <td>&#10004;</td>
-        </tr>
-        <tr>
-          <td>0.1</td>
-          <td>0.8110</td>
-          <td>0.00</td>
-          <td>$1.6 \times 10^{-6}$</td>
-          <td>&#10004;</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table A5: CAMB-Based Late-Time Propagation Results
+ </caption>
+ <thead>
+ <tr>
+ <th>$\lambda_s$ [Mpc]</th>
+ <th>$\sigma_8^{\rm TEP}$</th>
+ <th>Tension [$\sigma$]</th>
+ <th>max $|\Delta C_\ell / C_\ell|^{TT}$</th>
+ <th>Planck 2$\sigma$?</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>10</td>
+ <td>0.8406</td>
+ <td>4.94</td>
+ <td>$7.3 \times 10^{-3}$</td>
+ <td>&#10008;</td>
+ </tr>
+ <tr>
+ <td>5</td>
+ <td>0.8219</td>
+ <td>1.82</td>
+ <td>$2.7 \times 10^{-3}$</td>
+ <td>&#10004;</td>
+ </tr>
+ <tr>
+ <td>2</td>
+ <td>0.8133</td>
+ <td>0.38</td>
+ <td>$5.6 \times 10^{-4}$</td>
+ <td>&#10004;</td>
+ </tr>
+ <tr>
+ <td><strong>1.0</strong></td>
+ <td><strong>0.8116</strong></td>
+ <td><strong>0.10</strong></td>
+ <td>$\mathbf{1.5 \times 10^{-4}}$</td>
+ <td><strong>&#10004;</strong></td>
+ </tr>
+ <tr>
+ <td>0.5</td>
+ <td>0.8112</td>
+ <td>0.03</td>
+ <td>$3.9 \times 10^{-5}$</td>
+ <td>&#10004;</td>
+ </tr>
+ <tr>
+ <td>0.2</td>
+ <td>0.8110</td>
+ <td>0.00</td>
+ <td>$6.3 \times 10^{-6}$</td>
+ <td>&#10004;</td>
+ </tr>
+ <tr>
+ <td>0.1</td>
+ <td>0.8110</td>
+ <td>0.00</td>
+ <td>$1.6 \times 10^{-6}$</td>
+ <td>&#10004;</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
 
-  <p>
-    <strong>Comparison with semi-analytic computation:</strong> The CAMB-based
-    results agree with the semi-analytic computation to better than 1% on
-    $\sigma_8$ at all mass parameters. The fiducial $\sigma_8^{\rm TEP}$
-    differs by $&lt; 10^{-4}$ between the two methods, confirming the
-    semi-analytic approximation was already sufficient. The CAMB-based
-    propagation provides exact lensed spectra and proper beam/noise modelling for
-    $\chi^2$ comparison, but does not change any qualitative or quantitative
-    conclusion.
-  </p>
+ <p>
+ <strong>Comparison with semi-analytic computation:</strong> The CAMB-based
+ results agree with the semi-analytic computation to better than 1% on
+ $\sigma_8$ at all mass parameters. The fiducial $\sigma_8^{\rm TEP}$
+ differs by $&lt; 10^{-4}$ between the two methods, confirming the
+ semi-analytic approximation was already sufficient. The CAMB-based
+ propagation provides exact lensed spectra and proper beam/noise modelling for
+ $\chi^2$ comparison, but does not change any qualitative or quantitative
+ conclusion.
+ </p>
 
-  <div class="callout callout-info">
-    <p><strong>Remaining Approximation</strong></p>
-    <p>
-      The CAMB integration uses the standard $\Lambda$CDM Boltzmann
-      hierarchy for the photon-baryon fluid and modifies only the
-      late-time growth via $G_{\rm eff}(k,z)$. These CAMB calculations are conventional-background compatibility embeddings on the inverse-power $n=1$ branch — the potential family excluded by Paper 0's constraint F1 under $\beta_A = -1$ — used to demonstrate that a screened scalar sector need not spoil observed CMB/growth phenomenology; they are a proxy for the screened-scalar sector, not the canonical static-space TEP cosmological solution, and the viability result transfers to canonical $V(\phi)$ only conditionally. This is justified because
-      the scalar field is frozen during the radiation era ($T^\mu_\mu
-      \approx 0$; §A.1.7), so the primary acoustic peaks at $z \sim 1089$
-      are unmodified, as independently verified by the completed native coupled scalar-field Boltzmann integrations (<code>hi_class</code>) in Paper 18 ($\Delta\chi^2 = -0.11$ on the screened active-scalar branch and $\Delta\chi^2 = -0.06$, $\Delta\text{AIC} = -2.06$ on the conditional zero-separate-particle-CDM Causal Area Reciprocity effective-fluid fixed-point evaluation of Planck TTTEEE + lensing + BAO + Pantheon+ (not a completed independent native scalar closure); Paper 0 §8).
-    </p>
-  </div>
+ <div class="callout callout-info">
+ <p><strong>Remaining Approximation</strong></p>
+ <p>
+ The CAMB integration uses the standard $\Lambda$CDM Boltzmann
+ hierarchy for the photon-baryon fluid and modifies only the
+ late-time growth via $G_{\rm eff}(k,z)$. These CAMB calculations are conventional-background compatibility embeddings on the inverse-power $n=1$ branch — the potential family excluded by Paper 0's constraint F1 under $\beta_A = -1$ — used to demonstrate that a screened scalar sector need not spoil observed CMB/growth phenomenology; they are a proxy for the screened-scalar sector, not the canonical static-space TEP cosmological solution, and the viability result transfers to canonical $V(\phi)$ only conditionally. This is justified because
+ the scalar field is frozen during the radiation era ($T^\mu_\mu
+ \approx 0$; §A.1.7), so the primary acoustic peaks at $z \sim 1089$
+ are unmodified, as independently verified by the completed native coupled scalar-field Boltzmann integrations (<code>hi_class</code>) in Paper 18 ($\Delta\chi^2 = -0.11$ on the screened active-scalar branch and $\Delta\chi^2 = -0.06$, $\Delta\text{AIC} = -2.06$ on the conditional zero-separate-particle-CDM Causal Area Reciprocity effective-fluid fixed-point evaluation of Planck TTTEEE + lensing + BAO + Pantheon+ (not a completed independent native scalar closure); Paper 0 §8).
+ </p>
+ </div>
 
-  <h4>A.1.10 Screening Length Scale Derivation</h4>
-  <p>
-    To provide a physical foundation for the screening threshold observed in
-    resolved core analysis, the Temporal Topology radius is derived from the
-    saturation scale $\rho_T$. This addresses the concern that the
-    screening scale might be classified as a free parameter rather than a
-    theoretically justified prediction.
-  </p>
+ <h4>A.1.10 Screening Length Scale Derivation</h4>
+ <p>
+ To provide a physical foundation for the screening threshold observed in
+ resolved core analysis, the Temporal Topology radius is derived from the
+ saturation scale $\rho_T$. This addresses the concern that the
+ screening scale might be classified as a free parameter rather than a
+ theoretically justified prediction.
+ </p>
 
-  <h5>A.1.10.1 Saturation and Screening Factor</h5>
-  <p>
-    For a scalar field with saturation scale $\rho_T$, the screening
-    factor compares the ambient density $\rho$ to the saturation density:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_screening_factor_alt}
-    S = \left(\frac{\rho}{\rho_T}\right)^{1/3}
-    \end{equation}
-  </div>
-  <p>
-    This dimensionless ratio arises from the condition that the scalar
-    field saturates when the enclosed mean density reaches $\rho_T$. When
-    $S \ll 1$ the ambient density is far below saturation and the scalar
-    field retains its full environmental sensitivity; when $S \gg 1$ the
-    field is saturated and GR is recovered. The physical screening length
-    is set by the separate coherence scale $\lambda_T$ (the Compton
-    wavelength at the ambient density), not by the saturation scale
-    $\rho_T$ alone.
-  </p>
+ <h5>A.1.10.1 Saturation and Screening Factor</h5>
+ <p>
+ For a scalar field with saturation scale $\rho_T$, the screening
+ factor compares the ambient density $\rho$ to the saturation density:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_screening_factor_alt}
+ S = \left(\frac{\rho}{\rho_T}\right)^{1/3}
+ \end{equation}
+ </div>
+ <p>
+ This dimensionless ratio arises from the condition that the scalar
+ field saturates when the enclosed mean density reaches $\rho_T$. When
+ $S \ll 1$ the ambient density is far below saturation and the scalar
+ field retains its full environmental sensitivity; when $S \gg 1$ the
+ field is saturated and GR is recovered. The physical screening length
+ is set by the separate coherence scale $\lambda_T$ (the Compton
+ wavelength at the ambient density), not by the saturation scale
+ $\rho_T$ alone.
+ </p>
 
-  <h5>A.1.10.2 Saturation Scale and Coherence Length</h5>
-  <p>
-    The reference density $\rho_T \approx 20$ g/cm³ is a saturation scale:
-    the density at which the scalar field $\phi$ reaches its maximum
-    effective mass and the environmental operator $\mathcal{S}_\Sigma(\mathcal{E})$
-    saturates. It is not a density from which a galactic screening radius
-    can be computed. The quantity $(M/\rho_T)^{1/3}$ for a $10^{12}
-    M_{\odot}$ halo evaluates to $\sim 1.5 \times 10^{-4}$ pc, which is a
-    sub-solar-system length and cannot play the role of a galactic
-    screening radius. The screening length is instead set by the separate
-    coherence scale $\lambda_T$, the Compton wavelength of the scalar field
-    at the ambient density under the chameleon completion (equivalently the saturation scale $R_T$ under the TEP saturation-radius completion), which is constrained observationally via
-    $\sigma_8$ and RSD consistency (§A.1.9).
-  </p>
-  <p>
-    At the halo virial density $\rho_{\text{halo}} \sim 10^{-26}$ g/cm³, the
-    screening factor is:
-  </p>
-  <div class="equation">
-    \begin{equation} \label{eq:jwst_s_halo_alt}
-    S_{\text{halo}} = \left(\frac{\rho_{\text{halo}}}{\rho_T}\right)^{1/3}
-    \sim 10^{-9} \ll 1
-    \end{equation}
-  </div>
-  <p>
-    This dimensionless ratio confirms that galaxy halos are deeply
-    unscreened: the ambient density is far below the saturation scale, so
-    the scalar field retains its full environmental sensitivity throughout
-    the halo. The inference-channel response $R_{\rm ML}$ depends on the
-    scalar field value $\phi$ via the potential-depth proxy $\Psi$, not on
-    the force. The field profile tracks the potential, and the conformal
-    clock-rate modification $A(\phi)$ operates locally without requiring
-    the object to be embedded within a saturated core.
-  </p>
+ <h5>A.1.10.2 Saturation Scale and Coherence Length</h5>
+ <p>
+ The reference density $\rho_T \approx 20$ g/cm³ is a saturation scale:
+ the density at which the scalar field $\phi$ reaches its maximum
+ effective mass and the environmental operator $\mathcal{S}_\Sigma(\mathcal{E})$
+ saturates. It is not a density from which a galactic screening radius
+ can be computed. The quantity $(M/\rho_T)^{1/3}$ for a $10^{12}
+ M_{\odot}$ halo evaluates to $\sim 1.5 \times 10^{-4}$ pc, which is a
+ sub-solar-system length and cannot play the role of a galactic
+ screening radius. The screening length is instead set by the separate
+ coherence scale $\lambda_T$, the Compton wavelength of the scalar field
+ at the ambient density under the chameleon completion (equivalently the saturation scale $R_T$ under the TEP saturation-radius completion), which is constrained observationally via
+ $\sigma_8$ and RSD consistency (§A.1.9).
+ </p>
+ <p>
+ At the halo virial density $\rho_{\text{halo}} \sim 10^{-26}$ g/cm³, the
+ screening factor is:
+ </p>
+ <div class="equation">
+ \begin{equation} \label{eq:jwst_s_halo_alt}
+ S_{\text{halo}} = \left(\frac{\rho_{\text{halo}}}{\rho_T}\right)^{1/3}
+ \sim 10^{-9} \ll 1
+ \end{equation}
+ </div>
+ <p>
+ This dimensionless ratio confirms that galaxy halos are deeply
+ unscreened: the ambient density is far below the saturation scale, so
+ the scalar field retains its full environmental sensitivity throughout
+ the halo. The inference-channel response $R_{\rm ML}$ depends on the
+ scalar field value $\phi$ via the potential-depth proxy $\Psi$, not on
+ the force. The field profile tracks the potential, and the conformal
+ clock-rate modification $A(\phi)$ operates locally without requiring
+ the object to be embedded within a saturated core.
+ </p>
 
-  <h5>A.1.10.3 Observational Consistency</h5>
-  <p>
-    The observationally inferred resolved-core screening transition scale
-    ($\sim 1.5$ kpc from the environmental colour-gradient analysis, §3.6)
-    is set by the coherence length $\lambda_T$ at galaxy-halo densities,
-    not by the saturation-scale quantity $(M/\rho_T)^{1/3}$. The two-scale
-    architecture — $\rho_T$ as saturation density, $\lambda_T$ as
-    coherence length — separates these roles cleanly. Candidate microscopic
-    completions (chameleon, DBI, and related mechanisms) each predict a
-    specific $\lambda_T(\rho)$ relation; the phenomenological analysis in
-    this work does not depend on which completion is correct.
-  </p>
+ <h5>A.1.10.3 Observational Consistency</h5>
+ <p>
+ The observationally inferred resolved-core screening transition scale
+ ($\sim 1.5$ kpc from the environmental colour-gradient analysis, §3.6)
+ is set by the coherence length $\lambda_T$ at galaxy-halo densities,
+ not by the saturation-scale quantity $(M/\rho_T)^{1/3}$. The two-scale
+ architecture — $\rho_T$ as saturation density, $\lambda_T$ as
+ coherence length — separates these roles cleanly. Candidate microscopic
+ completions (chameleon, DBI, and related mechanisms) each predict a
+ specific $\lambda_T(\rho)$ relation; the phenomenological analysis in
+ this work does not depend on which completion is correct.
+ </p>
 
-  <h4>A.1.11 Screening Mechanism: Theoretical Status</h4>
-  <p>
-    The phenomenological screening hierarchy presented in §A.1.2 and
-    validated across 15 orders of magnitude in density (§A.1.5) is
-    characterized by two scales: the saturation density
-    $\rho_T \approx 20$ g/cm³, at which the environmental operator
-    $\mathcal{S}_\Sigma(\mathcal{E})$ reaches its maximum effective mass,
-    and the coherence length $\lambda_T$, which sets the screening range
-    at a given ambient density. The screening factor $S =
-    (\rho/\rho_T)^{1/3}$ is a dimensionless measure of how far the
-    ambient density is from saturation. All predictions in this work
-    depend on $\rho_T$ and $\kappa_{\rm gal}$; they do not depend on the
-    specific dynamical mechanism that produces the saturation.
-  </p>
+ <h4>A.1.11 Screening Mechanism: Theoretical Status</h4>
+ <p>
+ The phenomenological screening hierarchy presented in §A.1.2 and
+ validated across 15 orders of magnitude in density (§A.1.5) is
+ characterized by two scales: the saturation density
+ $\rho_T \approx 20$ g/cm³, at which the environmental operator
+ $\mathcal{S}_\Sigma(\mathcal{E})$ reaches its maximum effective mass,
+ and the coherence length $\lambda_T$, which sets the screening range
+ at a given ambient density. The screening factor $S =
+ (\rho/\rho_T)^{1/3}$ is a dimensionless measure of how far the
+ ambient density is from saturation. All predictions in this work
+ depend on $\rho_T$ and $\kappa_{\rm gal}$; they do not depend on the
+ specific dynamical mechanism that produces the saturation.
+ </p>
 
-  <p>
-    Two candidate microscopic completions have been explored in the TEP program, each
-    consistent with the phenomenological hierarchy:
-  </p>
+ <p>
+ Two candidate microscopic completions have been explored in the TEP program, each
+ consistent with the phenomenological hierarchy:
+ </p>
 
-  <p>
-    <strong>Temporal Topology screening</strong> (Smawfield 2025, Paper 0;
-    historically described using chameleon-like density-mass language, but now classified as a candidate density-mass realization of the effective Temporal Topology framework) is one candidate density-mass
-    realization of the effective Temporal Topology framework (§A.1). A density-dependent effective potential
-    $V_{\text{eff}}(\phi;\rho) = V(\phi) + [A(\phi)-1]\rho$ produces a
-    density-dependent effective mass $m_{\text{eff}}(\rho)$ that grows with
-    ambient density. The temporal shear is killed by topology pinning beyond the
-    Compton wavelength $\lambda_C = 1/m_{\text{eff}}$. For the potential
-    $V(\phi) = \Lambda^4[1 + (\Lambda/\phi)^n]$, the field minimum shifts
-    to large $m_{\text{eff}}$ in dense environments, recovering GR via the
-    continuous flattening of Temporal Topology (vanishing Temporal Shear). On the corpus's frozen
-    coupling $\beta_A = -1$ the inverse-power family admits no positive-density equilibrium
-    and is excluded by Paper 0's constraint F1; it is retained here strictly as a
-    conventional-background compatibility embedding (a proxy demonstration that a screened
-    scalar sector need not disturb the observed phenomenology), not as the canonical $V(\phi)$.
-    The canonical matter-hosting branch of Paper 0's master potential is the quartic
-    self-interaction, which is the admissible weak-field realization on this coupling branch.
-  </p>
+ <p>
+ <strong>Temporal Topology screening</strong> (Smawfield 2025, Paper 0;
+ historically described using chameleon-like density-mass language, but now classified as a candidate density-mass realization of the effective Temporal Topology framework) is one candidate density-mass
+ realization of the effective Temporal Topology framework (§A.1). A density-dependent effective potential
+ $V_{\text{eff}}(\phi;\rho) = V(\phi) + [A(\phi)-1]\rho$ produces a
+ density-dependent effective mass $m_{\text{eff}}(\rho)$ that grows with
+ ambient density. The temporal shear is killed by topology pinning beyond the
+ Compton wavelength $\lambda_C = 1/m_{\text{eff}}$. For the potential
+ $V(\phi) = \Lambda^4[1 + (\Lambda/\phi)^n]$, the field minimum shifts
+ to large $m_{\text{eff}}$ in dense environments, recovering GR via the
+ continuous flattening of Temporal Topology (vanishing Temporal Shear). On the corpus's frozen
+ coupling $\beta_A = -1$ the inverse-power family admits no positive-density equilibrium
+ and is excluded by Paper 0's constraint F1; it is retained here strictly as a
+ conventional-background compatibility embedding (a proxy demonstration that a screened
+ scalar sector need not disturb the observed phenomenology), not as the canonical $V(\phi)$.
+ The canonical matter-hosting branch of Paper 0's master potential is the quartic
+ self-interaction, which is the admissible weak-field realization on this coupling branch.
+ </p>
 
-  <p>
-    <strong>Kinetic (DBI) screening</strong> (exploratory formulation) arises if the
-    canonical kinetic term $K(\phi)(\partial\phi)^2$ is generalized to a
-    non-linear form $P(X,\phi)$ with $X =
-    -\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi$. A
-    Dirac-Born-Infeld structure $P(X) = -\Lambda_T^4\sqrt{1 - 2X/\Lambda_T^4} +
-    \Lambda_T^4 - V(\phi)$ enforces a maximum gradient $|\nabla\phi| \leq
-    \Lambda_T^2$, producing gradient saturation in dense environments. The
-    ceiling $\Lambda_T$ is a gradient/shear scale, not a density scale — in
-    the corpus's chronometric kinetic completion it is derived directly from the cosmic clock-drift rate as
-    $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} \approx 1.9$ meV (Paper 0) — while
-    the saturation density $\rho_T \approx 20$ g/cm³ is supplied by the
-    amplitude/geometric sector (the quartic normalization and the
-    $R_T(M)$ law); no identification $\rho_T \equiv \Lambda_T^4$ is made.
-    The resulting
-    screening is sometimes described as "Vainshtein-like" in the literature,
-    though strictly Vainshtein screening refers to Galileon-type derivative
-    interactions rather than DBI kinetic terms.
-  </p>
+ <p>
+ <strong>Kinetic (DBI) screening</strong> (exploratory formulation) arises if the
+ canonical kinetic term $K(\phi)(\partial\phi)^2$ is generalized to a
+ non-linear form $P(X,\phi)$ with $X =
+ -\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi$. A
+ Dirac-Born-Infeld structure $P(X) = -\Lambda_T^4\sqrt{1 - 2X/\Lambda_T^4} +
+ \Lambda_T^4 - V(\phi)$ enforces a maximum gradient $|\nabla\phi| \leq
+ \Lambda_T^2$, producing gradient saturation in dense environments. The
+ ceiling $\Lambda_T$ is a gradient/shear scale, not a density scale — in
+ the corpus's chronometric kinetic completion it is derived directly from the cosmic clock-drift rate as
+ $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} \approx 1.9$ meV (Paper 0) — while
+ the saturation density $\rho_T \approx 20$ g/cm³ is supplied by the
+ amplitude/geometric sector (the quartic normalization and the
+ $R_T(M)$ law); no identification $\rho_T \equiv \Lambda_T^4$ is made.
+ The resulting
+ screening is sometimes described as "Vainshtein-like" in the literature,
+ though strictly Vainshtein screening refers to Galileon-type derivative
+ interactions rather than DBI kinetic terms.
+ </p>
 
-  <div class="data-table">
-    <table>
-      <caption>
-        Table A7: Candidate Screening Mechanisms
-      </caption>
-      <thead>
-        <tr>
-          <th>Property</th>
-          <th>Temporal Topology (Paper 0)</th>
-          <th>Kinetic/DBI (alternative)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Lagrangian requirement</td>
-          <td>Canonical $K(\phi)(\partial\phi)^2 + V(\phi)$</td>
-          <td>Non-canonical $P(X,\phi)$ with DBI structure</td>
-        </tr>
-        <tr>
-          <td>Screening origin</td>
-          <td>Density-dependent effective mass</td>
-          <td>Gradient saturation</td>
-        </tr>
-        <tr>
-          <td>Suppression profile</td>
-          <td>Exponential (Yukawa)</td>
-          <td>Power-law (gradient ceiling)</td>
-        </tr>
-        <tr>
-          <td>Characteristic scale</td>
-          <td>
-            Compton wavelength $\lambda_C = 1/m_{\text{eff}}(\rho)$
-          </td>
-          <td>Saturation scale $\rho_T$; coherence length $\lambda_T$</td>
-        </tr>
-        <tr>
-          <td>Free parameters</td>
-          <td>$\Lambda$, $n$ (potential shape)</td>
-          <td>Gradient ceiling $\Lambda_T$ (derived cosmic-drift shear scale); $\rho_T$ from the amplitude sector</td>
-        </tr>
-        <tr>
-          <td>Consistency with §A.1 action</td>
-          <td>Direct</td>
-          <td>Requires kinetic generalization</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table A7: Candidate Screening Mechanisms
+ </caption>
+ <thead>
+ <tr>
+ <th>Property</th>
+ <th>Temporal Topology (Paper 0)</th>
+ <th>Kinetic/DBI (alternative)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Lagrangian requirement</td>
+ <td>Canonical $K(\phi)(\partial\phi)^2 + V(\phi)$</td>
+ <td>Non-canonical $P(X,\phi)$ with DBI structure</td>
+ </tr>
+ <tr>
+ <td>Screening origin</td>
+ <td>Density-dependent effective mass</td>
+ <td>Gradient saturation</td>
+ </tr>
+ <tr>
+ <td>Suppression profile</td>
+ <td>Exponential (Yukawa)</td>
+ <td>Power-law (gradient ceiling)</td>
+ </tr>
+ <tr>
+ <td>Characteristic scale</td>
+ <td>
+ Compton wavelength $\lambda_C = 1/m_{\text{eff}}(\rho)$
+ </td>
+ <td>Saturation scale $\rho_T$; coherence length $\lambda_T$</td>
+ </tr>
+ <tr>
+ <td>Free parameters</td>
+ <td>$\Lambda$, $n$ (potential shape)</td>
+ <td>Gradient ceiling $\Lambda_T$ (derived cosmic-drift shear scale); $\rho_T$ from the amplitude sector</td>
+ </tr>
+ <tr>
+ <td>Consistency with §A.1 action</td>
+ <td>Direct</td>
+ <td>Requires kinetic generalization</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
 
-  <p>
-    <strong>What the data constrain.</strong> The empirical screening
-    hierarchy ($S$ vs $\rho$ across 26 astrophysical objects, $R^2 =
-    0.9999$) validates the existence of a single saturation scale $\rho_T
-    \approx 20$ g/cm³. However, the observed $S \propto \rho^{1/3}$ scaling
-    is a geometric identity given the definition $S \equiv
-    (\rho/\rho_T)^{1/3}$; it
-    does not discriminate between Temporal Topology and kinetic screening. Both
-    mechanisms produce the same hierarchy under appropriate parameter
-    choices. The distinguishing observable would be the suppression profile
-    in the transition regime ($S \sim 1$): Temporal Topology screening predicts
-    exponential (TEP screening) falloff while kinetic screening predicts power-law
-    (gradient) saturation. This has not yet been tested.
-  </p>
+ <p>
+ <strong>What the data constrain.</strong> The empirical screening
+ hierarchy ($S$ vs $\rho$ across 26 astrophysical objects, $R^2 =
+ 0.9999$) validates the existence of a single saturation scale $\rho_T
+ \approx 20$ g/cm³. However, the observed $S \propto \rho^{1/3}$ scaling
+ is a geometric identity given the definition $S \equiv
+ (\rho/\rho_T)^{1/3}$; it
+ does not discriminate between Temporal Topology and kinetic screening. Both
+ mechanisms produce the same hierarchy under appropriate parameter
+ choices. The distinguishing observable would be the suppression profile
+ in the transition regime ($S \sim 1$): Temporal Topology screening predicts
+ exponential (TEP screening) falloff while kinetic screening predicts power-law
+ (gradient) saturation. This has not yet been tested.
+ </p>
 
-  <p>
-    <strong>What remains invariant.</strong> All core TEP predictions are
-    independent of the screening mechanism:
-  </p>
-  <ul>
-    <li>
-      Observable Response Coefficient: $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag (Canonical benchmark, Paper 11), transferred to galaxy sector through $K_{\rm gal}$
-    </li>
-    <li>Inference-channel response: $R_{\rm ML}$ is driven by the local scalar field value but is not identified with the conformal factor $A(\phi)$</li>
-    <li>
-      Environment-dependent proper time: $d\tau \propto A(\phi)\,dt$, with $\Delta\ln A&lt;0$ in deeper wells
-    </li>
-    <li>
-      Screening hierarchy: The observable response is suppressed when the local shear/source-charge sector is screened; $\rho_T$ is a saturation scale, not a binary ambient-density switch.
-    </li>
-  </ul>
-  <p>
-    The screening mechanism affects only the quantitative predictions for
-    the transition regime ($\rho \sim \rho_T$) and the detailed mapping
-    between the scalar force range and precision Solar System tests. All
-    results in this work use the phenomenological $\rho_T$-based framework
-    and are valid under either UV completion.
-  </p>
+ <p>
+ <strong>What remains invariant.</strong> All core TEP predictions are
+ independent of the screening mechanism:
+ </p>
+ <ul>
+ <li>
+ Observable Response Coefficient: $\kappa_{\rm gal} = (9.6 \pm 4.0) \times 10^5$ mag (Canonical benchmark, Paper 11), transferred to galaxy sector through $K_{\rm gal}$
+ </li>
+ <li>Inference-channel response: $R_{\rm ML}$ is driven by the local scalar field value but is not identified with the conformal factor $A(\phi)$</li>
+ <li>
+ Environment-dependent proper time: $d\tau \propto A(\phi)\,dt$, with $\Delta\ln A&lt;0$ in deeper wells
+ </li>
+ <li>
+ Screening hierarchy: The observable response is suppressed when the local shear/source-charge sector is screened; $\rho_T$ is a saturation scale, not a binary ambient-density switch.
+ </li>
+ </ul>
+ <p>
+ The screening mechanism affects only the quantitative predictions for
+ the transition regime ($\rho \sim \rho_T$) and the detailed mapping
+ between the scalar force range and precision Solar System tests. All
+ results in this work use the phenomenological $\rho_T$-based framework
+ and are valid under either UV completion.
+ </p>
 
-  <div class="callout callout-info">
-    <p><strong>Note on Theoretical Development</strong></p>
-    <p>
-      Paper 0 (Smawfield 2025) adopted what was then described as chameleon screening
-      (now refined as Temporal Topology) as the simplest realization consistent with the canonical TEP action. An exploratory
-      DBI kinetic generalization was considered to provide a dynamical
-      origin for the gradient saturation observed in the screening
-      hierarchy. Paper 11 noted that the
-      screening mechanism "remains to be derived from first principles"
-      and that the phenomenology "mimics chameleon or Vainshtein
-      screening." This agnostic position has now been superseded: Paper 0 v0.19 assigns local screening to the nested two-body operator $\mathcal{R}(s)=\mathcal{S}_\Sigma(X_{\rm env})^2\,y(s)$ — the effective pairwise projection of the master environmental operator $\mathcal{S}_\Sigma(\mathcal{E})$ under the two-branch chronometric kinetic completion $\Lambda_T^4\mathcal{P}(\xi)-V(\phi)=-V(\phi)+\frac{2k}{3\Lambda_T^2}X|X|^{1/2}+\frac{X|X|}{\Lambda_T^4}$ ($\mathcal{P}'(\xi)=k\sqrt{\xi}+2\xi$, $k\simeq 16.03$, alongside the unit-term high-gradient benchmark $P=X-V+X|X|/\Lambda_T^4$), with machine-checked benchmarks. The robust
-      empirical finding — the saturation scale $\rho_T \approx 20$
-      g/cm³ and the resulting screening hierarchy — is anchored to this operator structure. The chameleon and DBI mechanisms remain candidate alternative completions.
-    </p>
-  </div>
+ <div class="callout callout-info">
+ <p><strong>Note on Theoretical Development</strong></p>
+ <p>
+ Paper 0 assigns local screening to the nested two-body operator $\mathcal{R}(s)=\mathcal{S}_\Sigma(X_{\rm env})^2\,y(s)$ — the effective pairwise projection of the master environmental operator $\mathcal{S}_\Sigma(\mathcal{E})$ under the two-branch chronometric kinetic completion $\Lambda_T^4\mathcal{P}(\xi)-V(\phi)=-V(\phi)+\frac{2k}{3\Lambda_T^2}X|X|^{1/2}+\frac{X|X|}{\Lambda_T^4}$ ($\mathcal{P}'(\xi)=k\sqrt{\xi}+2\xi$, $k\simeq 16.03$, alongside the unit-term high-gradient benchmark $P=X-V+X|X|/\Lambda_T^4$), with machine-checked benchmarks. The robust
+ empirical finding — the saturation scale $\rho_T \approx 20$
+ g/cm³ and the resulting screening hierarchy — is anchored to this operator structure. The chameleon and DBI mechanisms remain candidate alternative completions.
+ </p>
+ </div>
 
-  <h2>Appendix B: Key Computational Definitions and Reference Tables</h2>
+ <h2>Appendix B: Key Computational Definitions and Reference Tables</h2>
 
-  <h3>B.1 The TEP Mapping Kernel</h3>
-  <p>
-    The core of the TEP analysis is the mapping from halo mass and redshift
-    to the observable mass-to-light inference response $R_{\rm ML}$. The implementation
-    follows directly from the theoretical framework in Appendix A. The galaxy-sector kernel is $K_{\rm gal} = \kappa_{\rm gal}\ln 10/(2.5\,n_{\rm ref}) \approx 1.26\times10^6$, transferring the prespecified canonical magnitude-sector response benchmark $\kappa_{\rm gal}$ to the stellar-population sector using the reference exponent $n_{\rm ref}=0.7$. From
-    <code>scripts/utils/tep_model.py</code>:
-  </p>
-  <div class="code-block">
-    <pre><code class="language-python">def get_potential_depth_from_log_mh(log_Mh):
+ <h3>B.1 The TEP Mapping Kernel</h3>
+ <p>
+ The core of the TEP analysis is the mapping from halo mass and redshift
+ to the observable mass-to-light inference response $R_{\rm ML}$. The implementation
+ follows directly from the theoretical framework in Appendix A. The galaxy-sector kernel is $K_{\rm gal} = \kappa_{\rm gal}\ln 10/(2.5\,n_{\rm ref}) \approx 1.26\times10^6$, transferring the prespecified canonical magnitude-sector response benchmark $\kappa_{\rm gal}$ to the stellar-population sector using the reference exponent $n_{\rm ref}=0.7$. From
+ <code>scripts/utils/tep_model.py</code>:
+ </p>
+ <div class="code-block">
+ <pre><code class="language-python">def get_potential_depth_from_log_mh(log_Mh):
   """Compute the positive dimensionless virial depth Psi = |Phi|/c^2 at z=0."""
   return 1.6e-7 * (10**log_Mh / 1e12)**(2/3)
 
@@ -1345,511 +1336,511 @@ def compute_ml_response(log_Mh, z, kappa=None):
   """Compute the observable mass-to-light response from halo mass and redshift."""
   psi = get_potential_depth_from_log_mh(log_Mh)
   return compute_ml_response_from_depth(psi, z, kappa=kappa)</code></pre>
-  </div>
+ </div>
 
-  <h3>B.2 Differential Central-versus-Halo Temporal Structure</h3>
-  <p>
-    As discussed in §4.4, differential potential depth between galactic centers and outskirts naturally produces differential inference-channel responses ($R_{\rm ML}^{\rm cen} > R_{\rm ML}^{\rm halo}$). However, because $R_{\rm ML}$ is an observer-side inference response rather than physical matter-frame proper time $\tau_\star$, physical accretion integrals require the full scalar-tensor metric history $\tau_\star = \int A(\phi)\,dt$ and are deferred to dedicated relativistic core models.
-  </p>
+ <h3>B.2 Differential Central-versus-Halo Temporal Structure</h3>
+ <p>
+ As discussed in §4.4, differential potential depth between galactic centers and outskirts naturally produces differential inference-channel responses ($R_{\rm ML}^{\rm cen} > R_{\rm ML}^{\rm halo}$). However, because $R_{\rm ML}$ is an observer-side inference response rather than physical matter-frame proper time $\tau_\star$, physical accretion integrals require the full scalar-tensor metric history $\tau_\star = \int A(\phi)\,dt$ and are deferred to dedicated relativistic core models.
+ </p>
 </div>
 
 <div class="appendix">
-  <h3>B.3 Spectroscopic Replication Tables</h3>
-  <p>
-    This appendix contains the full per-bin spectroscopic and cross-field
-    replication tables referenced in §3.7. All results are classified as
-    consistency checks on L1 and L3 (not independent lines of evidence)
-    because they share the $M_*$-derived $R_{\rm ML}$ predictor.
-  </p>
+ <h3>B.3 Spectroscopic Replication Tables</h3>
+ <p>
+ This appendix contains the full per-bin spectroscopic and cross-field
+ replication tables referenced in §3.7. All results are classified as
+ consistency checks on L1 and L3 (not independent lines of evidence)
+ because they share the $M_*$-derived $R_{\rm ML}$ predictor.
+ </p>
 
-  <h4>B.3.1 JADES DR4 UV Luminosity Correlations</h4>
-  <div class="data-table">
-    <table>
-      <caption>
-        Table B1: JADES DR4 Spectroscopic Sample — $\rho(R_{\rm ML},
-        M_{\rm UV})$ (negative = deeper potential → brighter UV;
-        D'Eugenio et al. 2025)
-      </caption>
-      <thead>
-        <tr>
-          <th>Sample</th>
-          <th>$N$</th>
-          <th>Spearman $\rho$</th>
-          <th>$p$-value</th>
-          <th>Result</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Full sample (flags A/B)</td>
-          <td>1,345</td>
-          <td>$+0.046$</td>
-          <td>$0.095$</td>
-          <td>Weak; not significant</td>
-        </tr>
-        <tr>
-          <td>$z &gt; 7$ subsample</td>
-          <td>114</td>
-          <td>$-0.277$</td>
-          <td>$2.9 \times 10^{-3}$</td>
-          <td>Moderate; deeper potential → brighter UV</td>
-        </tr>
-        <tr>
-          <td>$z &gt; 8$ subsample</td>
-          <td>40</td>
-          <td>$-0.640$</td>
-          <td>$8.9 \times 10^{-6}$</td>
-          <td>Strong at high-$z$</td>
-        </tr>
-        <tr>
-          <td>Cross-survey sign check (vs UNCOVER)</td>
-          <td>—</td>
-          <td>Consistent</td>
-          <td>—</td>
-          <td>Both surveys: deeper potential → brighter/dustier</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    <strong
-      >Note on the $z > 7$ correlation ($\rho = -0.277$, $N =
-      114$):</strong
-    >
-    The moderate negative correlation at $z > 7$ indicates that deeper
-    potentials (higher $R_{\rm ML}$) are associated with brighter UV
-    emission in the JADES spectroscopic sample. $M_{\rm UV}$ is measured
-    directly from observed photometric fluxes in the rest-frame UV band;
-    it is not derived from SED-fitted stellar mass, and $R_{\rm ML}$ is
-    computed from the halo mass proxy (§2.3.1). These are independent
-    measurement chains using different photometric bands and different
-    models. The correlation strengthens at $z > 8$ ($\rho = -0.640$),
-    consistent with the TEP prediction that the response grows with
-    redshift. The result is consistent with (and not independent of) L1;
-    it is listed as a robustness check, not a new line of evidence.
-  </p>
-  <h4>B.3.2 DJA NIRSpec Merged v4.4 Cross-Survey Correlations</h4>
-  <p>
-    This table is a supplementary external reference drawn from
-    the DJA merged-catalog analysis used in earlier manuscript iterations.
-    It is included for context and is not part of the primary evidence
-    count.
-  </p>
-  <div class="data-table">
-    <table>
-      <caption>
-        Table B2: DJA NIRSpec Merged v4.4 — external cross-survey
-        reference for $\rho(R_{\rm ML}, \log M_*)$ across 50+ JWST
-        programs (Brammer et al.; de Graaff et al. 2024a)
-      </caption>
-      <thead>
-        <tr>
-          <th>Sample</th>
-          <th>$N$</th>
-          <th>Spearman $\rho$</th>
-          <th>$p$-value</th>
-          <th>Result</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Full sample (z&gt;5, grade≥3)</td>
-          <td>2,653</td>
-          <td>$+0.787$</td>
-          <td>$&lt;10^{-300}$</td>
-          <td>Strong across all surveys</td>
-        </tr>
-        <tr>
-          <td>$z &gt; 7$ subsample</td>
-          <td>498</td>
-          <td>$+0.854$</td>
-          <td>$4.2 \times 10^{-143}$</td>
-          <td>Strong; well-powered</td>
-        </tr>
-        <tr>
-          <td>$z &gt; 9$ subsample</td>
-          <td>67</td>
-          <td>$+0.869$</td>
-          <td>$1.6 \times 10^{-21}$</td>
-          <td>Strong; adequately powered</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    Also: the current DJA–CEERS spectroscopic crossmatch remains supportive but
-    supplementary. In the current run it yields $\rho(R_{\rm ML}, E(B-V)) =
-    +0.630$ for $N = 1{,}499$ dust-measured CEERS sources ($p =
-    1.0 \times 10^{-166}$), while $R_{\rm ML}$ and $\log M_*$ are themselves
-    coupled in the same sample ($\rho = +0.340$, $N = 10{,}483$). This
-    analysis is therefore classified as a field-level consistency check rather
-    than as part of the primary evidence count.
-  </p>
+ <h4>B.3.1 JADES DR4 UV Luminosity Correlations</h4>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table B1: JADES DR4 Spectroscopic Sample — $\rho(R_{\rm ML},
+ M_{\rm UV})$ (negative = deeper potential → brighter UV;
+ D'Eugenio et al. 2025)
+ </caption>
+ <thead>
+ <tr>
+ <th>Sample</th>
+ <th>$N$</th>
+ <th>Spearman $\rho$</th>
+ <th>$p$-value</th>
+ <th>Result</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Full sample (flags A/B)</td>
+ <td>1,345</td>
+ <td>$+0.046$</td>
+ <td>$0.095$</td>
+ <td>Weak; not significant</td>
+ </tr>
+ <tr>
+ <td>$z &gt; 7$ subsample</td>
+ <td>114</td>
+ <td>$-0.277$</td>
+ <td>$2.9 \times 10^{-3}$</td>
+ <td>Moderate; deeper potential → brighter UV</td>
+ </tr>
+ <tr>
+ <td>$z &gt; 8$ subsample</td>
+ <td>40</td>
+ <td>$-0.640$</td>
+ <td>$8.9 \times 10^{-6}$</td>
+ <td>Strong at high-$z$</td>
+ </tr>
+ <tr>
+ <td>Cross-survey sign check (vs UNCOVER)</td>
+ <td>—</td>
+ <td>Consistent</td>
+ <td>—</td>
+ <td>Both surveys: deeper potential → brighter/dustier</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ <p>
+ <strong
+ >Note on the $z > 7$ correlation ($\rho = -0.277$, $N =
+ 114$):</strong
+ >
+ The moderate negative correlation at $z > 7$ indicates that deeper
+ potentials (higher $R_{\rm ML}$) are associated with brighter UV
+ emission in the JADES spectroscopic sample. $M_{\rm UV}$ is measured
+ directly from observed photometric fluxes in the rest-frame UV band;
+ it is not derived from SED-fitted stellar mass, and $R_{\rm ML}$ is
+ computed from the halo mass proxy (§2.3.1). These are independent
+ measurement chains using different photometric bands and different
+ models. The correlation strengthens at $z > 8$ ($\rho = -0.640$),
+ consistent with the TEP prediction that the response grows with
+ redshift. The result is consistent with (and not independent of) L1;
+ it is listed as a robustness check, not a new line of evidence.
+ </p>
+ <h4>B.3.2 DJA NIRSpec Merged v4.4 Cross-Survey Correlations</h4>
+ <p>
+ This table is a supplementary external reference drawn from
+ the DJA merged-catalog analysis used in earlier manuscript iterations.
+ It is included for context and is not part of the primary evidence
+ count.
+ </p>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table B2: DJA NIRSpec Merged v4.4 — external cross-survey
+ reference for $\rho(R_{\rm ML}, \log M_*)$ across 50+ JWST
+ programs (Brammer et al.; de Graaff et al. 2024a)
+ </caption>
+ <thead>
+ <tr>
+ <th>Sample</th>
+ <th>$N$</th>
+ <th>Spearman $\rho$</th>
+ <th>$p$-value</th>
+ <th>Result</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Full sample (z&gt;5, grade≥3)</td>
+ <td>2,653</td>
+ <td>$+0.787$</td>
+ <td>$&lt;10^{-300}$</td>
+ <td>Strong across all surveys</td>
+ </tr>
+ <tr>
+ <td>$z &gt; 7$ subsample</td>
+ <td>498</td>
+ <td>$+0.854$</td>
+ <td>$4.2 \times 10^{-143}$</td>
+ <td>Strong; well-powered</td>
+ </tr>
+ <tr>
+ <td>$z &gt; 9$ subsample</td>
+ <td>67</td>
+ <td>$+0.869$</td>
+ <td>$1.6 \times 10^{-21}$</td>
+ <td>Strong; adequately powered</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ <p>
+ Also: the current DJA–CEERS spectroscopic crossmatch remains supportive but
+ supplementary. In the current run it yields $\rho(R_{\rm ML}, E(B-V)) =
+ +0.630$ for $N = 1{,}499$ dust-measured CEERS sources ($p =
+ 1.0 \times 10^{-166}$), while $R_{\rm ML}$ and $\log M_*$ are themselves
+ coupled in the same sample ($\rho = +0.340$, $N = 10{,}483$). This
+ analysis is therefore classified as a field-level consistency check rather
+ than as part of the primary evidence count.
+ </p>
 
-  <h4>B.3.3 UNCOVER DR4 Full SPS (MegaScience, Prospector-β) — Redshift-Binned Dust and Spec-z</h4>
-  <div class="data-table">
-    <table>
-      <caption>
-        Table B3: UNCOVER DR4 Full SPS (Prospector-β, 20-band
-        MegaScience) — Redshift-binned dust signal and spec-z
-        confirmation (Wang et al. 2024; Suess et al. 2024; Price et al.
-        2025)
-      </caption>
-      <thead>
-        <tr>
-          <th>Sample / Observable</th>
-          <th>$N$</th>
-          <th>Spearman $\rho$</th>
-          <th>$p$-value</th>
-          <th>Interpretation</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Photometric: dust2, $z = 4$–$5$</td>
-          <td>938</td>
-          <td>$-0.018$</td>
-          <td>$0.58$</td>
-          <td>
-            <strong>Null</strong> — no signal below AGB threshold
-          </td>
-        </tr>
-        <tr>
-          <td>Photometric: dust2, $z = 5$–$6$</td>
-          <td>505</td>
-          <td>$+0.002$</td>
-          <td>$0.97$</td>
-          <td>Null</td>
-        </tr>
-        <tr>
-          <td>Photometric: dust2, $z = 6$–$7$</td>
-          <td>325</td>
-          <td>$-0.033$</td>
-          <td>$0.56$</td>
-          <td>Null</td>
-        </tr>
-        <tr>
-          <td>Photometric: dust2, $z = 7$–$8$</td>
-          <td>129</td>
-          <td>$+0.319$</td>
-          <td>$2.2 \times 10^{-4}$</td>
-          <td>Signal emerges at $z &gt; 7$</td>
-        </tr>
-        <tr>
-          <td>Photometric: dust2, $z = 8$–$9$</td>
-          <td>66</td>
-          <td>$+0.631$</td>
-          <td>$1.4 \times 10^{-8}$</td>
-          <td>Strong signal at $z &gt; 8$</td>
-        </tr>
-        <tr>
-          <td>Photometric: dust2, $z &gt; 7$ (combined)</td>
-          <td>860</td>
-          <td>$+0.170$</td>
-          <td>$5.3 \times 10^{-7}$</td>
-          <td>Significant combined signal</td>
-        </tr>
-        <tr>
-          <td>Spec-z Prospector: dust2, $z &gt; 2$ (qual$\ge 2$)</td>
-          <td>161</td>
-          <td>$+0.529$</td>
-          <td>$5.4 \times 10^{-13}$</td>
-          <td>Strong; spec-z precision strongly constrains tested artifacts from photo-z scatter</td>
-        </tr>
-        <tr>
-          <td>Spec-z Prospector: dust2, $z &gt; 4$</td>
-          <td>53</td>
-          <td>$+0.590$</td>
-          <td>$3.3 \times 10^{-6}$</td>
-          <td>Strong at high-$z$ with spec-z</td>
-        </tr>
-        <tr>
-          <td>Spec-z Prospector: dust2, $z &gt; 5$</td>
-          <td>35</td>
-          <td>$+0.664$</td>
-          <td>$1.4 \times 10^{-5}$</td>
-          <td>Strong but small-$N$</td>
-        </tr>
-        <tr>
-          <td>Photometric: dust2, $z = 9$–$12$</td>
-          <td>122</td>
-          <td>$+0.092$</td>
-          <td>$0.32$</td>
-          <td>
-            <strong>Null at highest-$z$</strong> — current audit
-            indicates compressed dust posteriors and inflated
-            redshift uncertainties rather than simple sample
-            collapse
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+ <h4>B.3.3 UNCOVER DR4 Full SPS (MegaScience, Prospector-β) — Redshift-Binned Dust and Spec-z</h4>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table B3: UNCOVER DR4 Full SPS (Prospector-β, 20-band
+ MegaScience) — Redshift-binned dust signal and spec-z
+ confirmation (Wang et al. 2024; Suess et al. 2024; Price et al.
+ 2025)
+ </caption>
+ <thead>
+ <tr>
+ <th>Sample / Observable</th>
+ <th>$N$</th>
+ <th>Spearman $\rho$</th>
+ <th>$p$-value</th>
+ <th>Interpretation</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Photometric: dust2, $z = 4$–$5$</td>
+ <td>938</td>
+ <td>$-0.018$</td>
+ <td>$0.58$</td>
+ <td>
+ <strong>Null</strong> — no signal below AGB threshold
+ </td>
+ </tr>
+ <tr>
+ <td>Photometric: dust2, $z = 5$–$6$</td>
+ <td>505</td>
+ <td>$+0.002$</td>
+ <td>$0.97$</td>
+ <td>Null</td>
+ </tr>
+ <tr>
+ <td>Photometric: dust2, $z = 6$–$7$</td>
+ <td>325</td>
+ <td>$-0.033$</td>
+ <td>$0.56$</td>
+ <td>Null</td>
+ </tr>
+ <tr>
+ <td>Photometric: dust2, $z = 7$–$8$</td>
+ <td>129</td>
+ <td>$+0.319$</td>
+ <td>$2.2 \times 10^{-4}$</td>
+ <td>Signal emerges at $z &gt; 7$</td>
+ </tr>
+ <tr>
+ <td>Photometric: dust2, $z = 8$–$9$</td>
+ <td>66</td>
+ <td>$+0.631$</td>
+ <td>$1.4 \times 10^{-8}$</td>
+ <td>Strong signal at $z &gt; 8$</td>
+ </tr>
+ <tr>
+ <td>Photometric: dust2, $z &gt; 7$ (combined)</td>
+ <td>860</td>
+ <td>$+0.170$</td>
+ <td>$5.3 \times 10^{-7}$</td>
+ <td>Significant combined signal</td>
+ </tr>
+ <tr>
+ <td>Spec-z Prospector: dust2, $z &gt; 2$ (qual$\ge 2$)</td>
+ <td>161</td>
+ <td>$+0.529$</td>
+ <td>$5.4 \times 10^{-13}$</td>
+ <td>Strong; spec-z precision strongly constrains tested artifacts from photo-z scatter</td>
+ </tr>
+ <tr>
+ <td>Spec-z Prospector: dust2, $z &gt; 4$</td>
+ <td>53</td>
+ <td>$+0.590$</td>
+ <td>$3.3 \times 10^{-6}$</td>
+ <td>Strong at high-$z$ with spec-z</td>
+ </tr>
+ <tr>
+ <td>Spec-z Prospector: dust2, $z &gt; 5$</td>
+ <td>35</td>
+ <td>$+0.664$</td>
+ <td>$1.4 \times 10^{-5}$</td>
+ <td>Strong but small-$N$</td>
+ </tr>
+ <tr>
+ <td>Photometric: dust2, $z = 9$–$12$</td>
+ <td>122</td>
+ <td>$+0.092$</td>
+ <td>$0.32$</td>
+ <td>
+ <strong>Null at highest-$z$</strong> — current audit
+ indicates compressed dust posteriors and inflated
+ redshift uncertainties rather than simple sample
+ collapse
+ </td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
 
-  <h3>B.4 COSMOS2025 and GOODS-S Cross-Field Replication</h3>
-  <div class="data-table">
-    <table>
-      <caption>
-        Table B4a: COSMOS2025 — LePHARE $E(B-V)$ dust signal by redshift
-        bin (Shuntov et al. 2025; 0.54 deg² blank field)
-      </caption>
-      <thead>
-        <tr>
-          <th>Redshift bin</th>
-          <th>$N$</th>
-          <th>Spearman $\rho(R_{\rm ML}, E(B-V))$</th>
-          <th>$p$-value</th>
-          <th>Interpretation</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>$z = 4$–$5$</td>
-          <td>31,573</td>
-          <td>$+0.324$</td>
-          <td>$&lt;10^{-300}$</td>
-          <td>Moderate signal; mass-dominated regime</td>
-        </tr>
-        <tr>
-          <td>$z = 5$–$6$</td>
-          <td>5,358</td>
-          <td>$+0.386$</td>
-          <td>$2.0 \times 10^{-189}$</td>
-          <td>Growing signal</td>
-        </tr>
-        <tr>
-          <td>$z = 6$–$7$</td>
-          <td>4,684</td>
-          <td>$+0.547$</td>
-          <td>$&lt;10^{-300}$</td>
-          <td>Strong signal</td>
-        </tr>
-        <tr>
-          <td>$z = 7$–$8$</td>
-          <td>4,590</td>
-          <td>$+0.579$</td>
-          <td>$&lt;10^{-300}$</td>
-          <td>Strong; well-powered</td>
-        </tr>
-        <tr>
-          <td>$z = 8$–$9$</td>
-          <td>1,121</td>
-          <td>$+0.741$</td>
-          <td>$5.0 \times 10^{-199}$</td>
-          <td>Strong</td>
-        </tr>
-        <tr>
-          <td>$z = 9$–$10$</td>
-          <td>959</td>
-          <td>$+0.602$</td>
-          <td>$2.1 \times 10^{-95}$</td>
-          <td>Strong at $z > 9$</td>
-        </tr>
-        <tr>
-          <td>$z = 10$–$13$</td>
-          <td>508</td>
-          <td>$+0.740$</td>
-          <td>$3.3 \times 10^{-89}$</td>
-          <td>Strongest signal at cosmic dawn</td>
-        </tr>
-        <tr>
-          <td>$z > 7$ (combined)</td>
-          <td>7,249</td>
-          <td>$+0.620$</td>
-          <td>$&lt;10^{-300}$</td>
-          <td>Strong; $N = 7{,}249$</td>
-        </tr>
-        <tr>
-          <td>$z > 8$ (combined)</td>
-          <td>2,659</td>
-          <td>$+0.732$</td>
-          <td>$&lt;10^{-300}$</td>
-          <td>Strong; $N = 2{,}659$</td>
-        </tr>
-        <tr>
-          <td>Partial $\rho$ ($z > 4$, controlling $M_*$, $z$)</td>
-          <td>48,861</td>
-          <td>$+0.200$</td>
-          <td>$&lt;10^{-300}$</td>
-          <td>
-            Signal survives mass+redshift control but is weaker than
-            the raw blank-field trend
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="data-table">
-    <table>
-      <caption>
-        Table B4b: COSMOS2025 blank-field follow-up and supplementary
-        morphology checks
-      </caption>
-      <thead>
-        <tr>
-          <th>Observable / Field</th>
-          <th>Sample</th>
-          <th>$N$</th>
-          <th>Statistic</th>
-          <th>$p$-value</th>
-          <th>Note</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>log sSFR (COSMOS2025)</td>
-          <td>$z = 4$–$7$</td>
-          <td>42,361</td>
-          <td>partial $\rho = +0.008$</td>
-          <td>$0.11$</td>
-          <td>
-            95% CI $[-0.001, +0.016]$; weighted debiased $\rho =
-            +0.023$ ($p = 3.6 \times 10^{-5}$)
-          </td>
-        </tr>
-        <tr>
-          <td>log sSFR (COSMOS2025)</td>
-          <td>$z = 7$–$8$</td>
-          <td>4,590</td>
-          <td>partial $\rho = -0.002$</td>
-          <td>$0.87$</td>
-          <td>
-            95% CI $[-0.031, +0.026]$; weighted debiased $\rho =
-            -0.066$ ($p = 9.6 \times 10^{-5}$)
-          </td>
-        </tr>
-        <tr>
-          <td>log sSFR (COSMOS2025)</td>
-          <td>$z = 8$–$9$</td>
-          <td>1,121</td>
-          <td>partial $\rho = +0.078$</td>
-          <td>$9.1 \times 10^{-3}$</td>
-          <td>
-            95% CI $[+0.012, +0.133]$; weighted debiased $\rho =
-            -0.034$ ($p = 0.32$)
-          </td>
-        </tr>
-        <tr>
-          <td>log sSFR (COSMOS2025)</td>
-          <td>$z = 9$–$13$</td>
-          <td>1,467</td>
-          <td>partial $\rho = -0.096$</td>
-          <td>$2.3 \times 10^{-4}$</td>
-          <td>
-            95% CI $[-0.153, -0.053]$; weighted debiased $\rho =
-            -0.070$ ($p = 0.027$)
-          </td>
-        </tr>
-        <tr>
-          <td colspan="6">
-            <em
-              >Steiger Z-test (z&gt;9–13 vs z=4–7): Z = -3.92, p =
-              8.8 × 10<sup>−5</sup>. The matched blank-field bin
-              at $z = 8$–9 is positive in the unweighted partial
-              ($+0.078$) but is not supportive once the mass
-              measurement bias is debiased and quality-weighted
-              ($-0.034$, $p = 0.32$), and the broader ultrahigh-$z$
-              $z = 9$–13 analysis is negative. This blank-field sSFR
-              analysis is therefore classified as an auxiliary
-              diagnostic rather than an independent L3
-              replication.</em
-            >
-          </td>
-        </tr>
-        <tr>
-          <td>$E(B-V)$ dust (COSMOS2025)</td>
-          <td>$z = 9$–$13$</td>
-          <td>1,467</td>
-          <td>partial $\rho = +0.074$</td>
-          <td>$4.3 \times 10^{-3}$</td>
-          <td>95% CI $[+0.019, +0.117]$</td>
-        </tr>
-        <tr>
-          <td>
-            $r_{\rm half,F277W}$ (JADES DR5 direct-mass morphology)
-          </td>
-          <td>$z &gt; 7$</td>
-          <td>384</td>
-          <td>non-significant</td>
-          <td>>0.05</td>
-          <td>
-            Preferred direct-mass sample; controlled for direct
-            $\log M_*$ and redshift
-          </td>
-        </tr>
-        <tr>
-          <td>
-            $r_{\rm half,F444W}$ (JADES DR5 direct-mass morphology)
-          </td>
-          <td>$z &gt; 7$</td>
-          <td>384</td>
-          <td>non-significant</td>
-          <td>>0.05</td>
-          <td>
-            Independent size proxy in the same preferred direct-mass
-            sample
-          </td>
-        </tr>
-        <tr>
-          <td>Gini (JADES DR5 direct-mass morphology)</td>
-          <td>$z &gt; 7$</td>
-          <td>384</td>
-          <td>partial $\rho = +0.191$</td>
-          <td>$1.6 \times 10^{-4}$</td>
-          <td>
-            Higher central concentration at larger $R_{\rm ML}$ in the
-            preferred direct-mass sample
-          </td>
-        </tr>
-        <tr>
-          <td>$\sigma_\star$ (JADES DR5 direct-mass morphology)</td>
-          <td>$z &gt; 7$</td>
-          <td>384</td>
-          <td>non-significant</td>
-          <td>>0.05</td>
-          <td>
-            Strongest controlled structural support in the preferred
-            direct-mass sample
-          </td>
-        </tr>
-        <tr>
-          <td>FWHM (GOODS-S crossmatch)</td>
-          <td>$z &gt; 4$</td>
-          <td>588</td>
-          <td>raw $\rho = -0.176$</td>
-          <td>$1.7 \times 10^{-5}$</td>
-          <td>Smaller apparent sizes at higher $R_{\rm ML}$</td>
-        </tr>
-        <tr>
-          <td>$R_{\rm KRON}$ (GOODS-S crossmatch)</td>
-          <td>$z &gt; 4$</td>
-          <td>588</td>
-          <td>raw $\rho = -0.159$</td>
-          <td>$1.0 \times 10^{-4}$</td>
-          <td>
-            Consistent size-type trend in supplementary GOODS-S
-            comparison
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+ <h3>B.4 COSMOS2025 and GOODS-S Cross-Field Replication</h3>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table B4a: COSMOS2025 — LePHARE $E(B-V)$ dust signal by redshift
+ bin (Shuntov et al. 2025; 0.54 deg² blank field)
+ </caption>
+ <thead>
+ <tr>
+ <th>Redshift bin</th>
+ <th>$N$</th>
+ <th>Spearman $\rho(R_{\rm ML}, E(B-V))$</th>
+ <th>$p$-value</th>
+ <th>Interpretation</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>$z = 4$–$5$</td>
+ <td>31,573</td>
+ <td>$+0.324$</td>
+ <td>$&lt;10^{-300}$</td>
+ <td>Moderate signal; mass-dominated regime</td>
+ </tr>
+ <tr>
+ <td>$z = 5$–$6$</td>
+ <td>5,358</td>
+ <td>$+0.386$</td>
+ <td>$2.0 \times 10^{-189}$</td>
+ <td>Growing signal</td>
+ </tr>
+ <tr>
+ <td>$z = 6$–$7$</td>
+ <td>4,684</td>
+ <td>$+0.547$</td>
+ <td>$&lt;10^{-300}$</td>
+ <td>Strong signal</td>
+ </tr>
+ <tr>
+ <td>$z = 7$–$8$</td>
+ <td>4,590</td>
+ <td>$+0.579$</td>
+ <td>$&lt;10^{-300}$</td>
+ <td>Strong; well-powered</td>
+ </tr>
+ <tr>
+ <td>$z = 8$–$9$</td>
+ <td>1,121</td>
+ <td>$+0.741$</td>
+ <td>$5.0 \times 10^{-199}$</td>
+ <td>Strong</td>
+ </tr>
+ <tr>
+ <td>$z = 9$–$10$</td>
+ <td>959</td>
+ <td>$+0.602$</td>
+ <td>$2.1 \times 10^{-95}$</td>
+ <td>Strong at $z > 9$</td>
+ </tr>
+ <tr>
+ <td>$z = 10$–$13$</td>
+ <td>508</td>
+ <td>$+0.740$</td>
+ <td>$3.3 \times 10^{-89}$</td>
+ <td>Strongest signal at cosmic dawn</td>
+ </tr>
+ <tr>
+ <td>$z > 7$ (combined)</td>
+ <td>7,249</td>
+ <td>$+0.620$</td>
+ <td>$&lt;10^{-300}$</td>
+ <td>Strong; $N = 7{,}249$</td>
+ </tr>
+ <tr>
+ <td>$z > 8$ (combined)</td>
+ <td>2,659</td>
+ <td>$+0.732$</td>
+ <td>$&lt;10^{-300}$</td>
+ <td>Strong; $N = 2{,}659$</td>
+ </tr>
+ <tr>
+ <td>Partial $\rho$ ($z > 4$, controlling $M_*$, $z$)</td>
+ <td>48,861</td>
+ <td>$+0.200$</td>
+ <td>$&lt;10^{-300}$</td>
+ <td>
+ Signal survives mass+redshift control but is weaker than
+ the raw blank-field trend
+ </td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="data-table">
+ <table>
+ <caption>
+ Table B4b: COSMOS2025 blank-field follow-up and supplementary
+ morphology checks
+ </caption>
+ <thead>
+ <tr>
+ <th>Observable / Field</th>
+ <th>Sample</th>
+ <th>$N$</th>
+ <th>Statistic</th>
+ <th>$p$-value</th>
+ <th>Note</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>log sSFR (COSMOS2025)</td>
+ <td>$z = 4$–$7$</td>
+ <td>42,361</td>
+ <td>partial $\rho = +0.008$</td>
+ <td>$0.11$</td>
+ <td>
+ 95% CI $[-0.001, +0.016]$; weighted debiased $\rho =
+ +0.023$ ($p = 3.6 \times 10^{-5}$)
+ </td>
+ </tr>
+ <tr>
+ <td>log sSFR (COSMOS2025)</td>
+ <td>$z = 7$–$8$</td>
+ <td>4,590</td>
+ <td>partial $\rho = -0.002$</td>
+ <td>$0.87$</td>
+ <td>
+ 95% CI $[-0.031, +0.026]$; weighted debiased $\rho =
+ -0.066$ ($p = 9.6 \times 10^{-5}$)
+ </td>
+ </tr>
+ <tr>
+ <td>log sSFR (COSMOS2025)</td>
+ <td>$z = 8$–$9$</td>
+ <td>1,121</td>
+ <td>partial $\rho = +0.078$</td>
+ <td>$9.1 \times 10^{-3}$</td>
+ <td>
+ 95% CI $[+0.012, +0.133]$; weighted debiased $\rho =
+ -0.034$ ($p = 0.32$)
+ </td>
+ </tr>
+ <tr>
+ <td>log sSFR (COSMOS2025)</td>
+ <td>$z = 9$–$13$</td>
+ <td>1,467</td>
+ <td>partial $\rho = -0.096$</td>
+ <td>$2.3 \times 10^{-4}$</td>
+ <td>
+ 95% CI $[-0.153, -0.053]$; weighted debiased $\rho =
+ -0.070$ ($p = 0.027$)
+ </td>
+ </tr>
+ <tr>
+ <td colspan="6">
+ <em
+ >Steiger Z-test (z&gt;9–13 vs z=4–7): Z = -3.92, p =
+ 8.8 × 10<sup>−5</sup>. The matched blank-field bin
+ at $z = 8$–9 is positive in the unweighted partial
+ ($+0.078$) but is not supportive once the mass
+ measurement bias is debiased and quality-weighted
+ ($-0.034$, $p = 0.32$), and the broader ultrahigh-$z$
+ $z = 9$–13 analysis is negative. This blank-field sSFR
+ analysis is therefore classified as an auxiliary
+ diagnostic rather than an independent L3
+ replication.</em
+ >
+ </td>
+ </tr>
+ <tr>
+ <td>$E(B-V)$ dust (COSMOS2025)</td>
+ <td>$z = 9$–$13$</td>
+ <td>1,467</td>
+ <td>partial $\rho = +0.074$</td>
+ <td>$4.3 \times 10^{-3}$</td>
+ <td>95% CI $[+0.019, +0.117]$</td>
+ </tr>
+ <tr>
+ <td>
+ $r_{\rm half,F277W}$ (JADES DR5 direct-mass morphology)
+ </td>
+ <td>$z &gt; 7$</td>
+ <td>384</td>
+ <td>non-significant</td>
+ <td>>0.05</td>
+ <td>
+ Preferred direct-mass sample; controlled for direct
+ $\log M_*$ and redshift
+ </td>
+ </tr>
+ <tr>
+ <td>
+ $r_{\rm half,F444W}$ (JADES DR5 direct-mass morphology)
+ </td>
+ <td>$z &gt; 7$</td>
+ <td>384</td>
+ <td>non-significant</td>
+ <td>>0.05</td>
+ <td>
+ Independent size proxy in the same preferred direct-mass
+ sample
+ </td>
+ </tr>
+ <tr>
+ <td>Gini (JADES DR5 direct-mass morphology)</td>
+ <td>$z &gt; 7$</td>
+ <td>384</td>
+ <td>partial $\rho = +0.191$</td>
+ <td>$1.6 \times 10^{-4}$</td>
+ <td>
+ Higher central concentration at larger $R_{\rm ML}$ in the
+ preferred direct-mass sample
+ </td>
+ </tr>
+ <tr>
+ <td>$\sigma_\star$ (JADES DR5 direct-mass morphology)</td>
+ <td>$z &gt; 7$</td>
+ <td>384</td>
+ <td>non-significant</td>
+ <td>>0.05</td>
+ <td>
+ Strongest controlled structural support in the preferred
+ direct-mass sample
+ </td>
+ </tr>
+ <tr>
+ <td>FWHM (GOODS-S crossmatch)</td>
+ <td>$z &gt; 4$</td>
+ <td>588</td>
+ <td>raw $\rho = -0.176$</td>
+ <td>$1.7 \times 10^{-5}$</td>
+ <td>Smaller apparent sizes at higher $R_{\rm ML}$</td>
+ </tr>
+ <tr>
+ <td>$R_{\rm KRON}$ (GOODS-S crossmatch)</td>
+ <td>$z &gt; 4$</td>
+ <td>588</td>
+ <td>raw $\rho = -0.159$</td>
+ <td>$1.0 \times 10^{-4}$</td>
+ <td>
+ Consistent size-type trend in supplementary GOODS-S
+ comparison
+ </td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
 
-  <h3>B.5 DJA NIRSpec Balmer Decrement</h3>
-  <p>The attenuation proxy is the H$\alpha$+[N II] blend divided by H$\beta$. The response predictor uses SED mass and spectroscopic redshift. The confidence intervals resample galaxies and recalculate the partial rank correlation with the same controls. The full sample and the $z=2$–$4$ bin show a positive partial association. Each higher-redshift bin has an interval that spans zero.</p>
-  <div class="data-table">
-    <table>
-      <caption>Table B5. DJA Balmer-ratio associations</caption>
-      <thead>
-        <tr><th>Sample</th><th>$N$</th><th>Raw $\rho$</th><th>Partial $\rho$</th><th>Partial $p$</th><th>Partial bootstrap 95% CI</th><th>Median ratio</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>z=2-4</td><td>1,603</td><td>$+0.589$</td><td>$+0.158$</td><td>2.2e-10</td><td>$[+0.103,+0.207]$</td><td>3.52</td></tr>
-        <tr><td>z=4-5</td><td>712</td><td>$+0.447$</td><td>$+0.065$</td><td>0.083</td><td>$[-0.001,+0.134]$</td><td>3.08</td></tr>
-        <tr><td>z=5-6</td><td>584</td><td>$+0.351$</td><td>$+0.009$</td><td>0.83</td><td>$[-0.080,+0.086]$</td><td>3.03</td></tr>
-        <tr><td>z=6-7</td><td>286</td><td>$+0.428$</td><td>$+0.069$</td><td>0.25</td><td>$[-0.056,+0.182]$</td><td>3.27</td></tr>
-        <tr><td>z &gt; 2</td><td>3,259</td><td>$+0.491$</td><td>$+0.119$</td><td>1.1e-11</td><td>$[+0.082,+0.153]$</td><td>3.27</td></tr>
-      </tbody>
-    </table>
-  </div>
+ <h3>B.5 DJA NIRSpec Balmer Decrement</h3>
+ <p>The attenuation proxy is the H$\alpha$+[N II] blend divided by H$\beta$. The response predictor uses SED mass and spectroscopic redshift. The confidence intervals resample galaxies and recalculate the partial rank correlation with the same controls. The full sample and the $z=2$–$4$ bin show a positive partial association. Each higher-redshift bin has an interval that spans zero.</p>
+ <div class="data-table">
+ <table>
+ <caption>Table B5. DJA Balmer-ratio associations</caption>
+ <thead>
+ <tr><th>Sample</th><th>$N$</th><th>Raw $\rho$</th><th>Partial $\rho$</th><th>Partial $p$</th><th>Partial bootstrap 95% CI</th><th>Median ratio</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>z=2-4</td><td>1,603</td><td>$+0.589$</td><td>$+0.158$</td><td>2.2e-10</td><td>$[+0.103,+0.207]$</td><td>3.52</td></tr>
+ <tr><td>z=4-5</td><td>712</td><td>$+0.447$</td><td>$+0.065$</td><td>0.083</td><td>$[-0.001,+0.134]$</td><td>3.08</td></tr>
+ <tr><td>z=5-6</td><td>584</td><td>$+0.351$</td><td>$+0.009$</td><td>0.83</td><td>$[-0.080,+0.086]$</td><td>3.03</td></tr>
+ <tr><td>z=6-7</td><td>286</td><td>$+0.428$</td><td>$+0.069$</td><td>0.25</td><td>$[-0.056,+0.182]$</td><td>3.27</td></tr>
+ <tr><td>z &gt; 2</td><td>3,259</td><td>$+0.491$</td><td>$+0.119$</td><td>1.1e-11</td><td>$[+0.082,+0.153]$</td><td>3.27</td></tr>
+ </tbody>
+ </table>
+ </div>
 </div>
